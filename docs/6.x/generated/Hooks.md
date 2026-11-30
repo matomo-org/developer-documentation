@@ -4974,14 +4974,14 @@ Callback Signature:
 
 ### Tracker.end
 
-*Defined in [Piwik/Tracker](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker.php) in line [135](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker.php#L135)*
+*Defined in [Piwik/Plugins/QueuedTracking/Commands/Process](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/QueuedTracking/Commands/Process.php) in line [141](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/QueuedTracking/Commands/Process.php#L141)*
 
 
 
 
 ### Tracker.end
 
-*Defined in [Piwik/Plugins/QueuedTracking/Commands/Process](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/QueuedTracking/Commands/Process.php) in line [141](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/QueuedTracking/Commands/Process.php#L141)*
+*Defined in [Piwik/Tracker](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker.php) in line [144](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker.php#L144)*
 
 
 
@@ -5050,7 +5050,7 @@ Callback Signature:
 
 ### Tracker.isBotRequest
 
-*Defined in [Piwik/Tracker](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker.php) in line [179](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker.php#L179)*
+*Defined in [Piwik/Tracker](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker.php) in line [197](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker.php#L197)*
 
 Allows overwriting the Bot detection done using Device Detector
 Use this event if you want to have a request handled as bot request instead of a normal visit
