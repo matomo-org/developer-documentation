@@ -47,7 +47,7 @@ Add `requireConsentForRestrictedData()` to your tracking code on every page:
 var _paq = window._paq = window._paq || [];
 
 // Measure every visitor under the compliance exemption from the first page view.
-// Cookies, and the data the exemption withholds, wait for the visitor's consent.
+// The data the exemption withholds waits for the visitor's consent.
 _paq.push(['requireConsentForRestrictedData']);
 
 _paq.push(['trackPageView']);
@@ -64,7 +64,8 @@ _paq.push(['enableLinkTracking']);
 `requireConsentForRestrictedData()`:
 
 * **sends tracking requests straight away.** Nothing is held back waiting for the visitor to decide.
-* **withholds cookies until the visitor gives consent or accepts cookies**, as `requireCookieConsent()` does. Call it *instead of* `requireCookieConsent()`, not as well as it. If the visitor accepted cookies on an earlier page view, the cookies are not removed again. Visitors who don't consent are therefore measured without cookies: a website that set cookies for every visitor under the exemption will recognise fewer returning visitors once it switches to this call.
+* **leaves your cookies as they are.** An exemption that lets you measure a visitor without their consent ordinarily covers the cookies that measurement uses, so this call does not withhold them and visitors who don't consent are still recognised when they come back. If your exemption does not cover them, call `requireCookieConsent()` as well: the two answer for one thing each and can be combined.
+* **does not change anything else about cookies.** `disableCookies()` still works alongside it if your website tracks without cookies entirely.
 * **is processed before other queued commands**, wherever you push it in `_paq`.
 * **must not be combined with `requireConsent()`.** `requireConsent()` sends nothing until consent is given, and it takes priority if both are called. The tracker logs a console error if it sees both.
 * **lets campaign parameters through once the visitor consents**, if you also call `disableCampaignParameters()`. Before consent, they are still removed.
@@ -75,7 +76,7 @@ This call is also what makes the tracker's consent-aware behaviour apply. A page
 
 In your container, edit the **Matomo Configuration** variable and select **Require consent for data restricted by a compliance policy**. You don't need to add `requireConsentForRestrictedData()` to your website yourself.
 
-This option cannot be combined with *Require Consent*, *Require Cookie Consent* or *Disable Cookies* on the same variable. If you don't see it, check that none of those is selected.
+This option cannot be combined with *Require Consent* on the same variable, and you won't see it while that is selected. *Require Cookie Consent* and *Disable Cookies* can be selected alongside it, for a website whose exemption does not cover its cookies.
 
 ## Step 3: report consent when the visitor gives it
 
@@ -121,7 +122,7 @@ On a website using Hybrid Tracking, "reject" and "opt out" mean different things
 
 | Visitor action | Method | Result |
 |---|---|---|
-| Rejects, or withdraws consent | `forgetConsentGiven()` | Consent stops being reported and the `mtm_measurement_consent` and `mtm_consent` cookies are deleted. If the visitor accepted cookies separately (`rememberCookieConsentGiven()`), cookies stay on. Otherwise Matomo's tracking cookies are deleted too, and the visitor continues without cookies, with a new visitor ID. The visitor is still measured under the compliance exemption. |
+| Rejects, or withdraws consent | `forgetConsentGiven()` | Consent stops being reported and the `mtm_measurement_consent` and `mtm_consent` cookies are deleted. Your tracking cookies are left alone, so the visitor keeps their visitor ID: consent to cookies is a separate answer, withdrawn with `forgetCookieConsentGiven()`. The visitor is still measured under the compliance exemption. |
 | Opts out of tracking | `optUserOut()` | Nothing more is measured for this visitor. |
 | Reverses an opt-out | `forgetUserOptOut()` | Measurement resumes under the compliance exemption. This does not report consent. |
 
