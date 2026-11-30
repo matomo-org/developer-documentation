@@ -172,7 +172,8 @@ An `event` is passed to the `activate` method which lets you for example:
 
  * access the instance of your experiment via `event.experiment`, 
  * redirect users via `event.redirect(url)`,
- * define a function that is supposed to be executed as soon as the DOM is ready via `event.onReady(callback)`.
+ * define a function that is supposed to be executed as soon as the DOM is ready via `event.onReady(callback)`,
+ * apply a variation's CSS immediately without waiting for the DOM to be ready via `event.addStyle(css, nonce)`.
 
 If you access the DOM using jQuery or another library, make sure that this library was already loaded when the experiment gets activated.
 
@@ -243,6 +244,51 @@ a problem where first the original color is shown for a few milliseconds before 
 variation. This is known as flickering or flashing of content.
 
 To prevent this flickering, it is important to place the experiment tracking code at the right position in your website source code. 
+
+#### Use the optional anti-flicker snippet
+
+If flickering persists, you can use the optional anti-flicker snippet available on the **Embed code** step when setting up your experiment in Matomo.
+
+Place the snippet near the top of your page's `<head>`, before `matomo.js`. The snippet temporarily hides the page until it has loaded and the variations have been applied, or until a timeout of two seconds is reached, whichever occurs first.
+
+```
+<script>
+  (function () {
+    var id = 'matomo-abtesting-hide';
+    if (document.getElementById(id)) { return; }
+    var style = document.createElement('style');
+    style.id = id;
+    var script = document.currentScript;
+    if (script && script.nonce) { style.setAttribute('nonce', script.nonce); }
+    style.appendChild(document.createTextNode('body { opacity: 0 !important; }'));
+    document.head.appendChild(style);
+    setTimeout(function () {
+      if (style.parentNode) { style.parentNode.removeChild(style); }
+    }, 2000);
+  })();
+</script>
+```
+To hide only the part of the page being tested, replace `body` in the snippet with the CSS selector for the relevant element.
+
+You can also reduce flickering by using `event.addStyle()` within the variation's activate method. This applies CSS immediately without waiting for the DOM to be ready.
+
+```
+{
+    name: 'blue',
+    activate: function(event) {
+        event.addStyle('#btn { color: blue; }');
+    }
+}
+```
+#### Running experiments through Matomo Tag Manager
+
+The optional anti-flicker snippet does not help prevent flickering when running experiments through Matomo Tag Manager, as these experiments start after the page has loaded.
+
+### Content Security Policy (CSP)
+
+If your website uses a nonce-based Content Security Policy, add the page's nonce to the anti-flicker snippet's `<script>` tag. The snippet passes the nonce to the style element it creates.
+
+When using `event.addStyle()`, pass the page's nonce as the second argument: `event.addStyle(css, nonce)`.
 
 ## Single Page Applications
 
@@ -330,6 +376,17 @@ Alternatively you can use CSS classes to change multiple CSS styles at once:
   }
 }
 ```
+You can also use event.addStyle() to apply a variation's CSS immediately without waiting for the DOM to be ready:
+
+```
+{
+    name: 'blue',
+    activate: function(event) {
+        event.addStyle('#btn { color: blue; font-size: 15px; }');
+    }
+}
+```
+If your website uses a nonce-based Content Security Policy (CSP), pass the page's nonce as the second argument to `event.addStyle(css, nonce)`.
 
 #### Use Vanilla JavaScript instead of jQuery or other libraries
 
@@ -351,11 +408,6 @@ and that code for experiments not visible above the fold will be executed afterw
 #### Consider embedding the experiment without _paq.push
 
 Read more about this option in [Custom experiment implementation without _paq.push](#how-do-i-implement-an-experiment-without-using-_paqpush).
-
-#### Hide the body until the variations are executed
-
-If you have a persistent flashing that you cannot resolve, you might want to consider hiding the entire `<body>`
-until your experiment is executed. This should be usually not needed but it can be a solution if the other options didn't help.
 
 ## Finishing an experiment
 
