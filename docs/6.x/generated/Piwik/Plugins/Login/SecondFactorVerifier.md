@@ -5,7 +5,7 @@ SecondFactorVerifier
 
 Requires the current user to confirm a sensitive action with their second factor, e.g.
 
-Unlike a password confirmation done through PasswordVerifier, a second-factor confirmation is not
+Unlike a password confirmation done through [PasswordVerifier](/api-reference/Piwik/Plugins/Login/PasswordVerifier), a second-factor confirmation is not
 valid for a period of time: each confirmation is used up by the first request using it, is only valid for the
 action it was requested for, and only reaches the browser that entered the code. Users without a second factor
 are not asked for one.

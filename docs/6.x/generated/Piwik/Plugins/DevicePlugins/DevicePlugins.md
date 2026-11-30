@@ -325,8 +325,8 @@ INI config value.
 
 - It does not return anything or a mixed result.
 - It throws one of the following exceptions:
-    - `Piwik\Exception\DI\DependencyException`
-    - `Piwik\Exception\DI\NotFoundException`
+    - [`Piwik\Exception\DI\DependencyException`](../../../Piwik/Exception/DI/DependencyException.md)
+    - [`Piwik\Exception\DI\NotFoundException`](../../../Piwik/Exception/DI/NotFoundException.md)
 
 <a name="getpluginnamefrombacktrace" id="getpluginnamefrombacktrace"></a>
 <a name="getPluginNameFromBacktrace" id="getPluginNameFromBacktrace"></a>

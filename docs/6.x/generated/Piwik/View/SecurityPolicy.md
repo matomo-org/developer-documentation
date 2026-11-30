@@ -3,7 +3,10 @@
 SecurityPolicy
 ==============
 
-Content Security Policy HTTP Header management class
+Content Security Policy HTTP Header management class.
+
+Plugins extend the Content-Security-Policy by decorating the `Piwik\View\SecurityPolicy` DI entry with `DI::decorate()`
+in their `config/config.php` and calling [addPolicy()](/api-reference/Piwik/View/SecurityPolicy#addpolicy) on the previous instance.
 
 Methods
 -------
@@ -26,10 +29,10 @@ Appends a policy to a directive.
 #### Signature
 
 -  It accepts the following parameter(s):
-    - `$directive`
-      
-    - `$value`
-      
+    - `$directive` (`string`) &mdash;
+       The directive name, e.g. `default-src`.
+    - `$value` (`string`) &mdash;
+       The source expression to append, e.g. a host name.
 - It does not return anything or a mixed result.
 
 <a name="removedirective" id="removedirective"></a>
@@ -41,8 +44,8 @@ Removes a directive.
 #### Signature
 
 -  It accepts the following parameter(s):
-    - `$directive`
-      
+    - `$directive` (`string`) &mdash;
+       The directive name, e.g. `default-src`.
 - It does not return anything or a mixed result.
 
 <a name="overridepolicy" id="overridepolicy"></a>
@@ -54,10 +57,10 @@ Overrides a directive.
 #### Signature
 
 -  It accepts the following parameter(s):
-    - `$directive`
-      
-    - `$value`
-      
+    - `$directive` (`string`) &mdash;
+       The directive name, e.g. `default-src`.
+    - `$value` (`string`) &mdash;
+       The new value of the directive.
 - It does not return anything or a mixed result.
 
 <a name="disable" id="disable"></a>

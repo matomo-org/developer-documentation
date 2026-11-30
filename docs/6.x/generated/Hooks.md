@@ -33,19 +33,21 @@ Callback Signature:
 
 ### Access.Capability.addCapabilities
 
-*Defined in [Piwik/Access/CapabilitiesProvider](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Access/CapabilitiesProvider.php) in line [45](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Access/CapabilitiesProvider.php#L45)*
+*Defined in [Piwik/Access/CapabilitiesProvider](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Access/CapabilitiesProvider.php) in line [46](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Access/CapabilitiesProvider.php#L46)*
 
-Triggered to add new capabilities. **Example**
+Triggered to add new capabilities. Plugins can use this event to register their own
+capabilities, which can then be granted to users per website. **Example**
 
     public function addCapabilities(&$capabilities)
     {
-        $capabilities[] = new MyNewCapability();
+        $capabilities[] = new MyCapability();
     }
 
 Callback Signature:
 <pre><code>function(&amp;$capabilities)</code></pre>
 
-- \Capability `&$capabilities` An array of capabilities
+- [Capability](/api-reference/Piwik/Access/Capability) `&$capabilities` An array of capabilities. Passed by reference, add
+                                                new capability instances to it.
 
 Usages:
 
@@ -54,7 +56,7 @@ Usages:
 
 ### Access.Capability.filterCapabilities
 
-*Defined in [Piwik/Access/CapabilitiesProvider](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Access/CapabilitiesProvider.php) in line [64](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Access/CapabilitiesProvider.php#L64)*
+*Defined in [Piwik/Access/CapabilitiesProvider](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Access/CapabilitiesProvider.php) in line [65](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Access/CapabilitiesProvider.php#L65)*
 
 Triggered to filter / restrict capabilities. **Example**
 
@@ -70,7 +72,7 @@ Triggered to filter / restrict capabilities. **Example**
 Callback Signature:
 <pre><code>function(&amp;$capabilities)</code></pre>
 
-- \Capability `&$capabilities` An array of capabilities
+- [Capability](/api-reference/Piwik/Access/Capability) `&$capabilities` An array of capabilities
 
 
 ### Access.modifyUserAccess
@@ -2788,7 +2790,7 @@ Callback Signature:
 
 ### MeasurableSettings.updated
 
-*Defined in [Piwik/Settings/Measurable/MeasurableSettings](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Settings/Measurable/MeasurableSettings.php) in line [137](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Settings/Measurable/MeasurableSettings.php#L137)*
+*Defined in [Piwik/Settings/Measurable/MeasurableSettings](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Settings/Measurable/MeasurableSettings.php) in line [148](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Settings/Measurable/MeasurableSettings.php#L148)*
 
 Triggered after a plugin settings have been updated. **Example**
 
@@ -4396,7 +4398,7 @@ Callback Signature:
 
 ### SystemSettings.updated
 
-*Defined in [Piwik/Settings/Plugin/SystemSettings](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Settings/Plugin/SystemSettings.php) in line [104](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Settings/Plugin/SystemSettings.php#L104)*
+*Defined in [Piwik/Settings/Plugin/SystemSettings](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Settings/Plugin/SystemSettings.php) in line [106](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Settings/Plugin/SystemSettings.php#L106)*
 
 Triggered after system settings have been updated. **Example**
 
@@ -5339,7 +5341,7 @@ Usages:
 
 ### UserSettings.updated
 
-*Defined in [Piwik/Settings/Plugin/UserSettings](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Settings/Plugin/UserSettings.php) in line [87](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Settings/Plugin/UserSettings.php#L87)*
+*Defined in [Piwik/Settings/Plugin/UserSettings](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Settings/Plugin/UserSettings.php) in line [88](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Settings/Plugin/UserSettings.php#L88)*
 
 Triggered after user settings have been updated. **Example**
 

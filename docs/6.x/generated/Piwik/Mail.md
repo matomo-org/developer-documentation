@@ -71,7 +71,7 @@ Sets the default sender
 
 - It does not return anything or a mixed result.
 - It throws one of the following exceptions:
-    - `Piwik\Exception\DI\NotFoundException`
+    - [`Piwik\Exception\DI\NotFoundException`](../Piwik/Exception/DI/NotFoundException.md)
 
 <a name="getfrom" id="getfrom"></a>
 <a name="getFrom" id="getFrom"></a>
@@ -104,8 +104,8 @@ Returns the address the mail will be sent from
       
 - It does not return anything or a mixed result.
 - It throws one of the following exceptions:
-    - `Piwik\Exception\DI\DependencyException`
-    - `Piwik\Exception\DI\NotFoundException`
+    - [`Piwik\Exception\DI\DependencyException`](../Piwik/Exception/DI/DependencyException.md)
+    - [`Piwik\Exception\DI\NotFoundException`](../Piwik/Exception/DI/NotFoundException.md)
 
 <a name="setbodyhtml" id="setbodyhtml"></a>
 <a name="setBodyHtml" id="setBodyHtml"></a>
@@ -325,8 +325,8 @@ If the send email process throws an exception, we catch it and log it
 
 - It returns a `void` value.
 - It throws one of the following exceptions:
-    - `Piwik\Exception\DI\NotFoundException`
-    - `Piwik\Exception\DI\DependencyException`
+    - [`Piwik\Exception\DI\NotFoundException`](../Piwik/Exception/DI/NotFoundException.md)
+    - [`Piwik\Exception\DI\DependencyException`](../Piwik/Exception/DI/DependencyException.md)
 
 <a name="setsmtpdebug" id="setsmtpdebug"></a>
 <a name="setSmtpDebug" id="setSmtpDebug"></a>

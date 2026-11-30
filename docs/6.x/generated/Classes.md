@@ -5,6 +5,7 @@ This is a complete list of available classes:
 
 - [`API\Request`](Piwik/API/Request.md) &mdash; Dispatches API requests to the appropriate API method.
 - [`Access`](Piwik/Access.md) &mdash; Singleton that manages user access to Piwik resources.
+- [`Access\Capability`](Piwik/Access/Capability.md) &mdash; Base class for capabilities that plugins add using the `Access.Capability.addCapabilities` event.
 - [`Archive`](Piwik/Archive.md) &mdash; The **Archive** class is used to query cached analytics statistics (termed "archive data").
 - [`ArchiveProcessor`](Piwik/ArchiveProcessor.md) &mdash; Used by [Archiver](/api-reference/Piwik/Plugin/Archiver) instances to insert and aggregate archive data.
 - [`ArchiveProcessor\Parameters`](Piwik/ArchiveProcessor/Parameters.md) &mdash; Contains the analytics parameters for the reports that are currently being archived.
@@ -27,6 +28,7 @@ This is a complete list of available classes:
 - [`Columns\Updater`](Piwik/Columns/Updater.md) &mdash; Class that handles dimension updates
 - [`Common`](Piwik/Common.md) &mdash; Contains helper methods used by both Piwik Core and the Piwik Tracking engine.
 - [`Config`](Piwik/Config.md) &mdash; Singleton that provides read & write access to Piwik's INI configuration.
+- [`Container\StaticContainer`](Piwik/Container/StaticContainer.md) &mdash; Static access to the DI container.
 - [`DI`](Piwik/DI.md) &mdash; Proxy class for using DI related methods
 - [`DataAccess\LogAggregator`](Piwik/DataAccess/LogAggregator.md) &mdash; Contains methods that calculate metrics by aggregating log data (visits, actions, conversions, ecommerce items).
 - [`DataTable`](Piwik/DataTable.md) &mdash; The primary data structure used to store analytics data in Piwik.
@@ -70,6 +72,8 @@ This is a complete list of available classes:
 - [`Date`](Piwik/Date.md) &mdash; Utility class that wraps date/time related PHP functions.
 - [`Db`](Piwik/Db.md) &mdash; Contains SQL related helper functions for Piwik's MySQL database.
 - [`DbHelper`](Piwik/DbHelper.md) &mdash; Contains database related helper functions.
+- [`Exception\DI\DependencyException`](Piwik/Exception/DI/DependencyException.md) &mdash; Thrown when a container entry exists but cannot be created, e.g.
+- [`Exception\DI\NotFoundException`](Piwik/Exception/DI/NotFoundException.md) &mdash; Thrown when no container entry is registered under the requested name.
 - [`Filesystem`](Piwik/Filesystem.md) &mdash; Contains helper functions that deal with the filesystem.
 - [`FrontController`](Piwik/FrontController.md) &mdash; This singleton dispatches requests to the appropriate plugin Controller.
 - [`Http`](Piwik/Http.md) &mdash; Contains HTTP client related helper methods that can retrieve content from remote servers and optionally save to a local file.
@@ -80,6 +84,7 @@ This is a complete list of available classes:
 - [`Intl\Data\Provider\RegionDataProvider`](Piwik/Intl/Data/Provider/RegionDataProvider.md) &mdash; Provides region related data (continents, countries, etc.).
 - [`Log`](Piwik/Log.md) &mdash; Logging utility class.
 - [`Mail`](Piwik/Mail.md) &mdash; Class for sending mails
+- [`Mail\Transport`](Piwik/Mail/Transport.md) &mdash; Sends mails.
 - [`Menu\MenuAbstract`](Piwik/Menu/MenuAbstract.md) &mdash; Base class for classes that manage one of Piwik's menus.
 - [`Menu\MenuAdmin`](Piwik/Menu/MenuAdmin.md) &mdash; Contains menu entries for the Admin menu.
 - [`Menu\MenuTop`](Piwik/Menu/MenuTop.md) &mdash; Contains menu entries for the Top menu (the menu at the very top of the page).
@@ -114,11 +119,17 @@ This is a complete list of available classes:
 - [`Plugin\Tasks`](Piwik/Plugin/Tasks.md) &mdash; Base class for all Tasks declarations.
 - [`Plugin\ViewDataTable`](Piwik/Plugin/ViewDataTable.md) &mdash; The base class of all report visualizations.
 - [`Plugin\Visualization`](Piwik/Plugin/Visualization.md) &mdash; The base class for report visualizations that output HTML and use JavaScript.
+- [`Plugins\AIAgents\API`](Piwik/Plugins/AIAgents/API.md) &mdash; Provides reporting API methods for distinguishing AI agent traffic from human traffic.
 - [`Plugins\AIAgents\Columns\Metrics\AIAgentMetric`](Piwik/Plugins/AIAgents/Columns/Metrics/AIAgentMetric.md) &mdash; Processed metric for AIAgents.get API method which just copies VisitsSummary.get metrics as differently named metrics.
+- [`Plugins\AIProviders\API`](Piwik/Plugins/AIProviders/API.md) &mdash; Exposes AI provider configuration methods for the Matomo administration UI.
+- [`Plugins\API\API`](Piwik/Plugins/API/API.md) &mdash; This API is the <a href='https://matomo.org/docs/analytics-api/metadata/' rel='noreferrer' target='_blank'>Metadata API</a>: it gives information about all other available APIs methods, as well as providing human readable and more complete outputs than normal API methods.
+- [`Plugins\Actions\API`](Piwik/Plugins/Actions/API.md) &mdash; The Actions API lets you request reports for all your Visitor Actions: Page URLs, Page titles, Events, Content Tracking, File Downloads and Clicks on external websites.
 - [`Plugins\Actions\Columns\Metrics\AveragePageGenerationTime`](Piwik/Plugins/Actions/Columns/Metrics/AveragePageGenerationTime.md) &mdash; The average amount of time it takes to generate a page.
 - [`Plugins\Actions\Columns\Metrics\AverageTimeOnPage`](Piwik/Plugins/Actions/Columns/Metrics/AverageTimeOnPage.md) &mdash; The average amount of time spent on a page.
 - [`Plugins\Actions\Columns\Metrics\BounceRate`](Piwik/Plugins/Actions/Columns/Metrics/BounceRate.md) &mdash; The bounce rate for individual pages.
 - [`Plugins\Actions\Columns\Metrics\ExitRate`](Piwik/Plugins/Actions/Columns/Metrics/ExitRate.md) &mdash; Percent of visits that finished on this page.
+- [`Plugins\Annotations\API`](Piwik/Plugins/Annotations/API.md) &mdash; Provides API methods to create, update, delete, and query annotations.
+- [`Plugins\Bandwidth\API`](Piwik/Plugins/Bandwidth/API.md) &mdash; Exposes reporting API endpoints for aggregated bandwidth metrics.
 - [`Plugins\Bandwidth\Columns\Metrics\AvgBandwidth`](Piwik/Plugins/Bandwidth/Columns/Metrics/AvgBandwidth.md) &mdash; The average amount bandwidth per page.
 - [`Plugins\Bandwidth\Columns\Metrics\Base`](Piwik/Plugins/Bandwidth/Columns/Metrics/Base.md)
 - [`Plugins\Bandwidth\Columns\Metrics\DownloadBandwidth`](Piwik/Plugins/Bandwidth/Columns/Metrics/DownloadBandwidth.md) &mdash; The total amount bandwidth used for downloads.
@@ -128,6 +139,7 @@ This is a complete list of available classes:
 - [`Plugins\Bandwidth\Columns\Metrics\OverallBandwidth`](Piwik/Plugins/Bandwidth/Columns/Metrics/OverallBandwidth.md) &mdash; The total amount bandwidth used.
 - [`Plugins\Bandwidth\Columns\Metrics\PageviewBandwidth`](Piwik/Plugins/Bandwidth/Columns/Metrics/PageviewBandwidth.md) &mdash; The total amount bandwidth used for page views.
 - [`Plugins\Bandwidth\Columns\Metrics\SumBandwidth`](Piwik/Plugins/Bandwidth/Columns/Metrics/SumBandwidth.md) &mdash; The sum amount bandwidth of a pages.
+- [`Plugins\BotTracking\API`](Piwik/Plugins/BotTracking/API.md) &mdash; Provides API methods for bot and AI chatbot reporting.
 - [`Plugins\BotTracking\Columns\Metrics\AIChatbotRequests`](Piwik/Plugins/BotTracking/Columns/Metrics/AIChatbotRequests.md) &mdash; Column metric for the AI-chatbot request count on the Human/AI-Favoured Pages reports.
 - [`Plugins\BotTracking\Columns\Metrics\AIChatbotTrafficRatio`](Piwik/Plugins/BotTracking/Columns/Metrics/AIChatbotTrafficRatio.md)
 - [`Plugins\BotTracking\Columns\Metrics\AcquiredVisits`](Piwik/Plugins/BotTracking/Columns/Metrics/AcquiredVisits.md)
@@ -142,7 +154,9 @@ This is a complete list of available classes:
 - [`Plugins\BotTracking\Columns\Metrics\ServerError5xxRequests`](Piwik/Plugins/BotTracking/Columns/Metrics/ServerError5xxRequests.md)
 - [`Plugins\BotTracking\Columns\Metrics\TotalBrokenRequests`](Piwik/Plugins/BotTracking/Columns/Metrics/TotalBrokenRequests.md)
 - [`Plugins\BotTracking\Columns\Metrics\UniqueHumanPageviews`](Piwik/Plugins/BotTracking/Columns/Metrics/UniqueHumanPageviews.md) &mdash; Column metric for the human-side pageview count on the Human/AI-Favoured Pages reports.
+- [`Plugins\Contents\API`](Piwik/Plugins/Contents/API.md) &mdash; The Contents API exposes content tracking reports grouped by content name and content piece.
 - [`Plugins\Contents\Columns\Metrics\InteractionRate`](Piwik/Plugins/Contents/Columns/Metrics/InteractionRate.md) &mdash; The content interaction rate.
+- [`Plugins\CoreAdminHome\API`](Piwik/Plugins/CoreAdminHome/API.md) &mdash; Provides administrative API methods for scheduling, archiving, tracking failures, and opt-out code generation.
 - [`Plugins\CoreHome\Columns\Metrics\ActionsPerVisit`](Piwik/Plugins/CoreHome/Columns/Metrics/ActionsPerVisit.md) &mdash; The average number of actions per visit.
 - [`Plugins\CoreHome\Columns\Metrics\AverageTimeOnSite`](Piwik/Plugins/CoreHome/Columns/Metrics/AverageTimeOnSite.md) &mdash; The average number of seconds spent on the site per visit.
 - [`Plugins\CoreHome\Columns\Metrics\BounceRate`](Piwik/Plugins/CoreHome/Columns/Metrics/BounceRate.md) &mdash; The percentage of visits that leave the site without visiting another page.
@@ -152,6 +166,7 @@ This is a complete list of available classes:
 - [`Plugins\CoreHome\Columns\Metrics\PercentOfReportTotal`](Piwik/Plugins/CoreHome/Columns/Metrics/PercentOfReportTotal.md) &mdash; Percent of the report total for a metric.
 - [`Plugins\CoreHome\Columns\Metrics\VisitsPercent`](Piwik/Plugins/CoreHome/Columns/Metrics/VisitsPercent.md) &mdash; Percent of visits in the whole table.
 - [`Plugins\CoreHome\SystemSummary\Item`](Piwik/Plugins/CoreHome/SystemSummary/Item.md) &mdash; This class can be used to add a new entry / item to the system summary widget.
+- [`Plugins\CorePluginsAdmin\API`](Piwik/Plugins/CorePluginsAdmin/API.md) &mdash; Provides API methods for reading and updating plugin settings.
 - [`Plugins\CoreVisualizations\Metrics\Formatter\Numeric`](Piwik/Plugins/CoreVisualizations/Metrics/Formatter/Numeric.md) &mdash; A metrics formatter that prettifies metric values without returning string values.
 - [`Plugins\CoreVisualizations\Visualizations\Cloud\Config`](Piwik/Plugins/CoreVisualizations/Visualizations/Cloud/Config.md) &mdash; DataTable Visualization that derives from HtmlTable and sets show_extra_columns to true.
 - [`Plugins\CoreVisualizations\Visualizations\Graph\Config`](Piwik/Plugins/CoreVisualizations/Visualizations/Graph/Config.md) &mdash; DataTable Visualization that derives from HtmlTable and sets show_extra_columns to true.
@@ -159,14 +174,29 @@ This is a complete list of available classes:
 - [`Plugins\CoreVisualizations\Visualizations\JqplotGraph\Config`](Piwik/Plugins/CoreVisualizations/Visualizations/JqplotGraph/Config.md) &mdash; DataTable Visualization that derives from HtmlTable and sets show_extra_columns to true.
 - [`Plugins\CoreVisualizations\Visualizations\JqplotGraph\Evolution\Config`](Piwik/Plugins/CoreVisualizations/Visualizations/JqplotGraph/Evolution/Config.md) &mdash; DataTable Visualization that derives from HtmlTable and sets show_extra_columns to true.
 - [`Plugins\CoreVisualizations\Visualizations\Sparklines\Config`](Piwik/Plugins/CoreVisualizations/Visualizations/Sparklines/Config.md) &mdash; DataTable Visualization that derives from Sparklines.
+- [`Plugins\CustomAlerts\API`](Piwik/Plugins/CustomAlerts/API.md) &mdash; Exposes Custom Alerts API endpoints for managing alert definitions and reading triggered alert data.
+- [`Plugins\CustomDimensions\API`](Piwik/Plugins/CustomDimensions/API.md) &mdash; The Custom Dimensions API lets you manage and access reports for your configured Custom Dimensions.
 - [`Plugins\CustomDimensions\Columns\Metrics\AverageTimeOnDimension`](Piwik/Plugins/CustomDimensions/Columns/Metrics/AverageTimeOnDimension.md) &mdash; The average amount of time spent on a dimension.
 - [`Plugins\CustomDimensions\Dimension\Name`](Piwik/Plugins/CustomDimensions/Dimension/Name.md)
+- [`Plugins\CustomJsTracker\API`](Piwik/Plugins/CustomJsTracker/API.md) &mdash; Provides API methods for custom JavaScript tracker configuration.
 - [`Plugins\CustomJsTracker\TrackerUpdater`](Piwik/Plugins/CustomJsTracker/TrackerUpdater.md) &mdash; Updates the Piwik JavaScript Tracker "piwik.js" in case plugins extend the tracker.
+- [`Plugins\CustomVariables\API`](Piwik/Plugins/CustomVariables/API.md) &mdash; Exposes reporting API endpoints for Custom Variables names, values, and slot usage.
+- [`Plugins\DBStats\API`](Piwik/Plugins/DBStats/API.md) &mdash; DBStats API is used to request the overall status of the Mysql tables in use by Matomo.
+- [`Plugins\Dashboard\API`](Piwik/Plugins/Dashboard/API.md) &mdash; The Dashboard API lets you manage user dashboards and retrieve their widget configurations.
+- [`Plugins\DevicePlugins\API`](Piwik/Plugins/DevicePlugins/API.md) &mdash; The DevicePlugins API lets you access reports about device plugins such as browser plugins.
 - [`Plugins\DevicePlugins\DevicePlugins`](Piwik/Plugins/DevicePlugins/DevicePlugins.md)
+- [`Plugins\DevicesDetection\API`](Piwik/Plugins/DevicesDetection/API.md) &mdash; The DevicesDetection API lets you access reports about your visitors' device types, brands, models, operating systems, and browsers.
 - [`Plugins\Diagnostics\DiagnosticService`](Piwik/Plugins/Diagnostics/DiagnosticService.md) &mdash; Runs the Piwik diagnostics.
 - [`Plugins\Diagnostics\Diagnostic\DiagnosticResult`](Piwik/Plugins/Diagnostics/Diagnostic/DiagnosticResult.md) &mdash; The result of a diagnostic.
 - [`Plugins\Diagnostics\Diagnostic\DiagnosticResultItem`](Piwik/Plugins/Diagnostics/Diagnostic/DiagnosticResultItem.md)
+- [`Plugins\Events\API`](Piwik/Plugins/Events/API.md) &mdash; The Events API lets you request reports about your users' Custom Events.
 - [`Plugins\Events\Columns\Metrics\AverageEventValue`](Piwik/Plugins/Events/Columns/Metrics/AverageEventValue.md) &mdash; The average value for a triggered event.
+- [`Plugins\ExampleAPI\API`](Piwik/Plugins/ExampleAPI/API.md) &mdash; The ExampleAPI is useful to developers building a custom Matomo plugin.
+- [`Plugins\ExamplePlugin\API`](Piwik/Plugins/ExamplePlugin/API.md) &mdash; API for plugin ExamplePlugin
+- [`Plugins\ExampleReport\API`](Piwik/Plugins/ExampleReport/API.md) &mdash; API for plugin ExampleReport
+- [`Plugins\ExampleUI\API`](Piwik/Plugins/ExampleUI/API.md) &mdash; ExampleUI API is also an example API useful if you are developing a Matomo plugin.
+- [`Plugins\Feedback\API`](Piwik/Plugins/Feedback/API.md) &mdash; Provides API methods for submitting product feedback and managing feedback reminders.
+- [`Plugins\Goals\API`](Piwik/Plugins/Goals/API.md) &mdash; Goals API lets you Manage existing goals, via "updateGoal" and "deleteGoal", create new Goals via "addGoal", or list existing Goals for one or several websites via "getGoals"
 - [`Plugins\Goals\Columns\Metrics\AverageOrderRevenue`](Piwik/Plugins/Goals/Columns/Metrics/AverageOrderRevenue.md) &mdash; The average value for each order.
 - [`Plugins\Goals\Columns\Metrics\AveragePrice`](Piwik/Plugins/Goals/Columns/Metrics/AveragePrice.md) &mdash; The average price for each ecommerce order or abandoned cart.
 - [`Plugins\Goals\Columns\Metrics\AverageQuantity`](Piwik/Plugins/Goals/Columns/Metrics/AverageQuantity.md) &mdash; The average amount of products in each order or abandoned cart.
@@ -187,14 +217,27 @@ This is a complete list of available classes:
 - [`Plugins\Goals\Columns\Metrics\GoalSpecific\RevenuePerVisit`](Piwik/Plugins/Goals/Columns/Metrics/GoalSpecific/RevenuePerVisit.md) &mdash; Revenue per visit for a specific goal.
 - [`Plugins\Goals\Columns\Metrics\ProductConversionRate`](Piwik/Plugins/Goals/Columns/Metrics/ProductConversionRate.md) &mdash; The conversion rate for ecommerce orders.
 - [`Plugins\Goals\Columns\Metrics\RevenuePerVisit`](Piwik/Plugins/Goals/Columns/Metrics/RevenuePerVisit.md) &mdash; The amount of revenue per visit (or per conversion if there are no visits).
+- [`Plugins\ImageGraph\API`](Piwik/Plugins/ImageGraph/API.md) &mdash; The ImageGraph.get API call lets you generate beautiful static PNG Graphs for any existing Matomo report.
+- [`Plugins\Insights\API`](Piwik/Plugins/Insights/API.md) &mdash; Provides API methods for insight and mover/shaker comparisons between report periods.
+- [`Plugins\LanguagesManager\API`](Piwik/Plugins/LanguagesManager/API.md) &mdash; The LanguagesManager API lets you access existing Matomo translations, and change Users languages preferences.
+- [`Plugins\Live\API`](Piwik/Plugins/Live/API.md) &mdash; The Live! API lets you access complete visit level information about your visitors.
 - [`Plugins\Live\ProfileSummaryProvider`](Piwik/Plugins/Live/ProfileSummaryProvider.md)
 - [`Plugins\Live\ProfileSummary\ProfileSummaryAbstract`](Piwik/Plugins/Live/ProfileSummary/ProfileSummaryAbstract.md) &mdash; Class ProfileSummaryAbstract
 - [`Plugins\Live\Visitor`](Piwik/Plugins/Live/Visitor.md)
 - [`Plugins\Live\VisitorDetailsAbstract`](Piwik/Plugins/Live/VisitorDetailsAbstract.md) &mdash; Class VisitorDetailsAbstract
 - [`Plugins\Live\Visualizations\VisitorLog\Config`](Piwik/Plugins/Live/Visualizations/VisitorLog/Config.md) &mdash; DataTable Visualization that derives from HtmlTable and sets show_extra_columns to true.
+- [`Plugins\LogViewer\API`](Piwik/Plugins/LogViewer/API.md) &mdash; API endpoints for browsing Matomo log entries and log reader settings.
+- [`Plugins\Login\API`](Piwik/Plugins/Login/API.md) &mdash; Provides API methods for login-related administration tasks.
+- [`Plugins\Login\PasswordVerifier`](Piwik/Plugins/Login/PasswordVerifier.md) &mdash; Verifies the password of the current user and requires a recent verification before sensitive actions.
 - [`Plugins\Login\SecondFactorVerifier`](Piwik/Plugins/Login/SecondFactorVerifier.md) &mdash; Requires the current user to confirm a sensitive action with their second factor, e.g.
+- [`Plugins\MarketingCampaignsReporting\API`](Piwik/Plugins/MarketingCampaignsReporting/API.md) &mdash; Exposes reporting API endpoints for marketing campaign dimensions and drill-down reports.
+- [`Plugins\Marketplace\API`](Piwik/Plugins/Marketplace/API.md) &mdash; The Marketplace API lets you manage your license key so you can download & install in one-click <a target="_blank" rel="noreferrer" href="https://matomo.org/recommends/premium-plugins/">paid premium plugins</a> you have subscribed to.
+- [`Plugins\MobileMessaging\API`](Piwik/Plugins/MobileMessaging/API.md) &mdash; The MobileMessaging API lets you manage SMS credentials, phone number verification, and SMS account settings.
 - [`Plugins\MobileMessaging\SMSProvider`](Piwik/Plugins/MobileMessaging/SMSProvider.md) &mdash; The SMSProvider abstract class is used as a base class for SMS provider implementations.
+- [`Plugins\MultiSites\API`](Piwik/Plugins/MultiSites/API.md) &mdash; The MultiSites API lets you request the key metrics (visits, page views, revenue) for all Websites in Matomo.
 - [`Plugins\MultiSites\Columns\Metrics\EcommerceOnlyEvolutionMetric`](Piwik/Plugins/MultiSites/Columns/Metrics/EcommerceOnlyEvolutionMetric.md) &mdash; Ecommerce evolution metric adapter.
+- [`Plugins\Overlay\API`](Piwik/Plugins/Overlay/API.md) &mdash; The Overlay API exposes translation data and overlay-specific page transition reports.
+- [`Plugins\PagePerformance\API`](Piwik/Plugins/PagePerformance/API.md) &mdash; Provides reporting API methods for aggregated page performance metrics.
 - [`Plugins\PagePerformance\Columns\Metrics\AveragePageLoadTime`](Piwik/Plugins/PagePerformance/Columns/Metrics/AveragePageLoadTime.md) &mdash; The average amount of time it took loading a page completely.
 - [`Plugins\PagePerformance\Columns\Metrics\AveragePerformanceMetric`](Piwik/Plugins/PagePerformance/Columns/Metrics/AveragePerformanceMetric.md) &mdash; The average amount for a certain performance metric.
 - [`Plugins\PagePerformance\Columns\Metrics\AverageTimeDomCompletion`](Piwik/Plugins/PagePerformance/Columns/Metrics/AverageTimeDomCompletion.md) &mdash; The average amount of time the browser needs to load media any Javascript listening for the DOMContentLoaded event.
@@ -203,16 +246,41 @@ This is a complete list of available classes:
 - [`Plugins\PagePerformance\Columns\Metrics\AverageTimeOnLoad`](Piwik/Plugins/PagePerformance/Columns/Metrics/AverageTimeOnLoad.md) &mdash; The average amount of time browser needs to execute javascript waiting for window.load event.
 - [`Plugins\PagePerformance\Columns\Metrics\AverageTimeServer`](Piwik/Plugins/PagePerformance/Columns/Metrics/AverageTimeServer.md) &mdash; The average amount of time the server needs to start serving a page.
 - [`Plugins\PagePerformance\Columns\Metrics\AverageTimeTransfer`](Piwik/Plugins/PagePerformance/Columns/Metrics/AverageTimeTransfer.md) &mdash; The average amount of time it takes to transfer a page.
+- [`Plugins\PrivacyManager\API`](Piwik/Plugins/PrivacyManager/API.md) &mdash; The PrivacyManager API lets you manage GDPR workflows, anonymization settings, and privacy compliance controls.
+- [`Plugins\ProfessionalServices\API`](Piwik/Plugins/ProfessionalServices/API.md) &mdash; Provides API methods for Professional Services widgets and prompts.
+- [`Plugins\Provider\API`](Piwik/Plugins/Provider/API.md) &mdash; Exposes reporting endpoints for visitor internet provider and ISP data.
+- [`Plugins\QueuedTracking\Settings\NumWorkers`](Piwik/Plugins/QueuedTracking/Settings/NumWorkers.md) &mdash; Defines Settings for QueuedTracking.
+- [`Plugins\Referrers\API`](Piwik/Plugins/Referrers/API.md) &mdash; The Referrers API lets you access reports about websites, search engines, keywords, social networks, AI assistants, and campaigns used to access your website.
 - [`Plugins\Referrers\Columns\Metrics\VisitorsFromReferrerPercent`](Piwik/Plugins/Referrers/Columns/Metrics/VisitorsFromReferrerPercent.md)
+- [`Plugins\Resolution\API`](Piwik/Plugins/Resolution/API.md) &mdash; Provides API methods for screen resolution and device configuration reports.
+- [`Plugins\ScheduledReports\API`](Piwik/Plugins/ScheduledReports/API.md) &mdash; The ScheduledReports API lets you manage Scheduled Email reports, as well as generate, download or email any existing report.
+- [`Plugins\SegmentEditor\API`](Piwik/Plugins/SegmentEditor/API.md) &mdash; The SegmentEditor API lets you add, update, delete custom Segments, and list saved segments.
+- [`Plugins\SitesManager\API`](Piwik/Plugins/SitesManager/API.md) &mdash; The SitesManager API gives you full control on Websites in Matomo (create, update and delete), and many methods to retrieve websites based on various attributes.
+- [`Plugins\TagManager\API`](Piwik/Plugins/TagManager/API.md) &mdash; Exposes the Tag Manager API for managing containers, versions, tags, triggers, and variables.
 - [`Plugins\TagManager\MenuTagManager`](Piwik/Plugins/TagManager/MenuTagManager.md) &mdash; Contains menu entries for the Tag Manager menu.
 - [`Plugins\TagManager\Template\BaseTemplate`](Piwik/Plugins/TagManager/Template/BaseTemplate.md)
 - [`Plugins\TagManager\Template\Tag\BaseTag`](Piwik/Plugins/TagManager/Template/Tag/BaseTag.md)
 - [`Plugins\TagManager\Template\Trigger\BaseTrigger`](Piwik/Plugins/TagManager/Template/Trigger/BaseTrigger.md)
 - [`Plugins\TagManager\Template\Variable\BaseVariable`](Piwik/Plugins/TagManager/Template/Variable/BaseVariable.md)
+- [`Plugins\Tour\API`](Piwik/Plugins/Tour/API.md) &mdash; Provides API methods for Tour challenges and engagement levels.
 - [`Plugins\Tour\Engagement\Challenge`](Piwik/Plugins/Tour/Engagement/Challenge.md) &mdash; Defines a new challenge which a super user needs to complete in order to become a "Matomo expert".
+- [`Plugins\TrackingSpamPrevention\Settings\BlockCloudsSetting`](Piwik/Plugins/TrackingSpamPrevention/Settings/BlockCloudsSetting.md)
+- [`Plugins\TrackingSpamPrevention\Settings\DefaultOrganisationListSetting`](Piwik/Plugins/TrackingSpamPrevention/Settings/DefaultOrganisationListSetting.md) &mdash; Shows the default organisation block list read-only while it is the list in use.
+- [`Plugins\Transitions\API`](Piwik/Plugins/Transitions/API.md) &mdash; Provides API methods for transition reports around a specific page action.
+- [`Plugins\TreemapVisualization\API`](Piwik/Plugins/TreemapVisualization/API.md) &mdash; Exposes report data formatted for the Treemap visualization.
 - [`Plugins\TreemapVisualization\TreemapConfig`](Piwik/Plugins/TreemapVisualization/TreemapConfig.md) &mdash; DataTable Visualization that derives from HtmlTable and sets show_extra_columns to true.
+- [`Plugins\TwoFactorAuth\API`](Piwik/Plugins/TwoFactorAuth/API.md) &mdash; Provides API methods for managing two-factor authentication.
+- [`Plugins\UserCountry\API`](Piwik/Plugins/UserCountry/API.md) &mdash; The UserCountry API lets you access reports about your visitors' Countries and Continents.
+- [`Plugins\UserId\API`](Piwik/Plugins/UserId/API.md) &mdash; Provides API methods for User ID reports.
+- [`Plugins\UserLanguage\API`](Piwik/Plugins/UserLanguage/API.md) &mdash; The UserLanguage API lets you access reports about your Visitors language setting
+- [`Plugins\UsersManager\API`](Piwik/Plugins/UsersManager/API.md) &mdash; The UsersManager API lets you Manage Users and their permissions to access specific websites.
 - [`Plugins\UsersManager\UserPreferences`](Piwik/Plugins/UsersManager/UserPreferences.md)
+- [`Plugins\VisitFrequency\API`](Piwik/Plugins/VisitFrequency/API.md) &mdash; VisitFrequency API lets you access a list of metrics related to Returning Visitors.
 - [`Plugins\VisitFrequency\Columns\Metrics\ReturningMetric`](Piwik/Plugins/VisitFrequency/Columns/Metrics/ReturningMetric.md) &mdash; Processed metric for VisitFrequency.get API method which just copies VisitsSummary.get metrics as differently named metrics.
+- [`Plugins\VisitTime\API`](Piwik/Plugins/VisitTime/API.md) &mdash; VisitTime API lets you access reports by Hour (Server time), and by Hour Local Time of your visitors.
+- [`Plugins\VisitorInterest\API`](Piwik/Plugins/VisitorInterest/API.md) &mdash; VisitorInterest API lets you access visitor engagement distribution reports, including visits by pages viewed, visit duration, days since last visit, and visit count.
+- [`Plugins\VisitsSummary\API`](Piwik/Plugins/VisitsSummary/API.md) &mdash; VisitsSummary API lets you access the core web analytics metrics (visits, unique visitors, count of actions (page views & downloads & clicks on outlinks), time on site, bounces and converted visits.
+- [`Plugins\WebsiteMeasurable\Settings\Urls`](Piwik/Plugins/WebsiteMeasurable/Settings/Urls.md)
 - [`RankingQuery`](Piwik/RankingQuery.md) &mdash; The ranking query class wraps an arbitrary SQL query with more SQL that limits the number of results while aggregating the rest in an a new "Others" row.
 - [`Report\ReportWidgetConfig`](Piwik/Report/ReportWidgetConfig.md) &mdash; Defines a widget config that is used to render a report.
 - [`Report\ReportWidgetFactory`](Piwik/Report/ReportWidgetFactory.md) &mdash; Report widget factory.
@@ -232,8 +300,11 @@ This is a complete list of available classes:
 - [`Settings\FieldConfig`](Piwik/Settings/FieldConfig.md) &mdash; Lets you configure a form field.
 - [`Settings\FieldConfig\ArrayField`](Piwik/Settings/FieldConfig/ArrayField.md) &mdash; Lets you configure a field for a field array.
 - [`Settings\FieldConfig\MultiPair`](Piwik/Settings/FieldConfig/MultiPair.md) &mdash; Lets you configure a multi pair field.
+- [`Settings\Measurable\MeasurableProperty`](Piwik/Settings/Measurable/MeasurableProperty.md) &mdash; Describes a Measurable property for a measurable type such as a website, a mobile app, .
+- [`Settings\Measurable\MeasurableSetting`](Piwik/Settings/Measurable/MeasurableSetting.md) &mdash; Describes a Measurable setting for a measurable type such as a website, a mobile app, .
 - [`Settings\Plugin\SystemConfigSetting`](Piwik/Settings/Plugin/SystemConfigSetting.md) &mdash; Describes a system wide setting.
 - [`Settings\Plugin\SystemSetting`](Piwik/Settings/Plugin/SystemSetting.md) &mdash; Describes a system wide setting.
+- [`Settings\Plugin\UserSetting`](Piwik/Settings/Plugin/UserSetting.md) &mdash; Describes a per user setting.
 - [`Settings\Setting`](Piwik/Settings/Setting.md) &mdash; Base setting type class.
 - [`Settings\Settings`](Piwik/Settings/Settings.md) &mdash; Base class of all settings providers.
 - [`Singleton`](Piwik/Singleton.md) &mdash; The singleton base class restricts the instantiation of derived classes to one object only.
@@ -256,7 +327,7 @@ This is a complete list of available classes:
 - [`ViewDataTable\Config`](Piwik/ViewDataTable/Config.md) &mdash; Contains base display properties for [ViewDataTable](/api-reference/Piwik/Plugin/ViewDataTable)s.
 - [`ViewDataTable\Factory`](Piwik/ViewDataTable/Factory.md) &mdash; Provides a means of creating [ViewDataTable](/api-reference/Piwik/Plugin/ViewDataTable) instances by ID.
 - [`ViewDataTable\RequestConfig`](Piwik/ViewDataTable/RequestConfig.md) &mdash; Contains base request properties for [ViewDataTable](/api-reference/Piwik/Plugin/ViewDataTable) instances.
-- [`View\SecurityPolicy`](Piwik/View/SecurityPolicy.md) &mdash; Content Security Policy HTTP Header management class
+- [`View\SecurityPolicy`](Piwik/View/SecurityPolicy.md) &mdash; Content Security Policy HTTP Header management class.
 - [`View\UIControl`](Piwik/View/UIControl.md) &mdash; Base type of UI controls.
 - [`Widget\Widget`](Piwik/Widget/Widget.md) &mdash; Defines a new widget.
 - [`Widget\WidgetConfig`](Piwik/Widget/WidgetConfig.md) &mdash; Configures a widget.
