@@ -1561,7 +1561,7 @@ Callback Signature:
 
 ### CoreAdminHome.mailSettingsUpdated
 
-*Defined in [Piwik/Plugins/CoreAdminHome/Controller](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreAdminHome/Controller.php) in line [254](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreAdminHome/Controller.php#L254)*
+*Defined in [Piwik/Plugins/CoreAdminHome/Controller](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreAdminHome/Controller.php) in line [249](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreAdminHome/Controller.php#L249)*
 
 Triggered after the email server settings were saved on the general settings page. The event is posted once for each save, also if no value changed. It is not posted when
 the save fails. It never contains the password.
