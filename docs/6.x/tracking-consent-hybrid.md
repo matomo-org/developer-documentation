@@ -64,7 +64,8 @@ _paq.push(['enableLinkTracking']);
 `requireConsentForRestrictedData()`:
 
 * **sends tracking requests straight away.** Nothing is held back waiting for the visitor to decide.
-* **leaves your cookies as they are.** An exemption that lets you measure a visitor without their consent ordinarily covers the cookies that measurement uses, so this call does not withhold them and visitors who don't consent are still recognised when they come back. If your exemption does not cover them, call `requireCookieConsent()` as well: the two answer for one thing each and can be combined.
+* **leaves your cookies as they are.** An exemption that lets you measure a visitor without their consent ordinarily covers the cookies that measurement uses, so this call does not withhold them and visitors who don't consent are still recognised when they come back. If your exemption does not cover them, call `requireCookieConsent()` as well: the two answer for one thing each and can be combined, in either order.
+* **does not treat consent to being measured as consent to cookies.** On a website that also calls `requireCookieConsent()`, `setConsentGiven()` and `rememberConsentGiven()` leave cookies withheld; only `setCookieConsentGiven()` or `rememberCookieConsentGiven()` turn them on. Ask for both in your banner if that is what the visitor agreed to.
 * **does not change anything else about cookies.** `disableCookies()` still works alongside it if your website tracks without cookies entirely.
 * **is processed before other queued commands**, wherever you push it in `_paq`.
 * **must not be combined with `requireConsent()`.** `requireConsent()` sends nothing until consent is given, and it takes priority if both are called. The tracker logs a console error if it sees both.
@@ -92,6 +93,8 @@ _paq.push(['setConsentGiven']);
 
 * `rememberConsentGiven( hoursToExpire )` stores the consent in a first-party cookie named `mtm_measurement_consent`, so later page views report it without calling the method again. As with the other consent cookies, it expires after 30 years unless you pass an expiry in hours.
 * `setConsentGiven()` reports consent for the current page view only. If your consent manager stores the decision itself, call `setConsentGiven()` on every page view where the visitor has consented.
+
+If you also call `requireCookieConsent()` and the visitor has not accepted cookies, Matomo cannot store the consent either, so `rememberConsentGiven()` does not survive the page view. Call `setConsentGiven()` on every page view until cookie consent is given, as any website tracking without cookies already has to.
 
 Neither method requires `requireConsent()`. Requests already queued on the page carry the consent once it is given.
 
