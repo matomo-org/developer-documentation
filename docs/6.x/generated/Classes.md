@@ -74,9 +74,16 @@ This is a complete list of available classes:
 - [`DbHelper`](Piwik/DbHelper.md) &mdash; Contains database related helper functions.
 - [`Exception\DI\DependencyException`](Piwik/Exception/DI/DependencyException.md) &mdash; Thrown when a container entry exists but cannot be created, e.g.
 - [`Exception\DI\NotFoundException`](Piwik/Exception/DI/NotFoundException.md) &mdash; Thrown when no container entry is registered under the requested name.
+- [`Exception\InvalidRequestParameterException`](Piwik/Exception/InvalidRequestParameterException.md) &mdash; Exception for a tracking request with an invalid parameter value.
+- [`Exception\NoPrivilegesException`](Piwik/Exception/NoPrivilegesException.md) &mdash; Exception for a user who lacks the privileges for an action.
+- [`Exception\ThingNotFoundException`](Piwik/Exception/ThingNotFoundException.md) &mdash; Exception for a requested entity that does not exist.
+- [`Exception\UnexpectedWebsiteFoundException`](Piwik/Exception/UnexpectedWebsiteFoundException.md) &mdash; Exception for a website (idSite) that does not exist or was not expected.
 - [`Filesystem`](Piwik/Filesystem.md) &mdash; Contains helper functions that deal with the filesystem.
 - [`FrontController`](Piwik/FrontController.md) &mdash; This singleton dispatches requests to the appropriate plugin Controller.
 - [`Http`](Piwik/Http.md) &mdash; Contains HTTP client related helper methods that can retrieve content from remote servers and optionally save to a local file.
+- [`Http\BadRequestException`](Piwik/Http/BadRequestException.md) &mdash; Exception for an invalid request.
+- [`Http\EgressBlockedException`](Piwik/Http/EgressBlockedException.md) &mdash; Thrown when the SSRF-safe fetch path in {@see \Piwik\Http} refuses a request: a non-public target, or an unmet precondition (curl, an http(s) scheme, no forward proxy).
+- [`Http\JsonResponse`](Piwik/Http/JsonResponse.md) &mdash; Marks a controller action as always returning a JSON response.
 - [`Http\SecurityHeaders`](Piwik/Http/SecurityHeaders.md) &mdash; Sends the response headers for a data response: one that carries data rather than application UI.
 - [`IP`](Piwik/IP.md) &mdash; Contains IP address helper functions (for both IPv4 and IPv6).
 - [`Intl\Data\Provider\CurrencyDataProvider`](Piwik/Intl/Data/Provider/CurrencyDataProvider.md) &mdash; Provides currency data.
@@ -223,6 +230,7 @@ This is a complete list of available classes:
 - [`Report\ReportWidgetConfig`](Piwik/Report/ReportWidgetConfig.md) &mdash; Defines a widget config that is used to render a report.
 - [`Report\ReportWidgetFactory`](Piwik/Report/ReportWidgetFactory.md) &mdash; Report widget factory.
 - [`Request`](Piwik/Request.md) &mdash; Provides (type safe) access methods for request parameters.
+- [`Scheduler\RetryableException`](Piwik/Scheduler/RetryableException.md) &mdash; Exception a scheduled task can throw to indicate that the task is safe to retry.
 - [`Scheduler\Schedule\Daily`](Piwik/Scheduler/Schedule/Daily.md) &mdash; Daily class is used to schedule tasks every day.
 - [`Scheduler\Schedule\Hourly`](Piwik/Scheduler/Schedule/Hourly.md) &mdash; Hourly class is used to schedule tasks every hour.
 - [`Scheduler\Schedule\Monthly`](Piwik/Scheduler/Schedule/Monthly.md) &mdash; Monthly class is used to schedule tasks every month.
@@ -260,6 +268,14 @@ This is a complete list of available classes:
 - [`Updates`](Piwik/Updates.md) &mdash; Base class for update scripts.
 - [`Url`](Piwik/Url.md) &mdash; Provides URL related helper methods.
 - [`UrlHelper`](Piwik/UrlHelper.md) &mdash; Contains less commonly needed URL helper methods.
+- [`Validators\BaseValidator`](Piwik/Validators/BaseValidator.md) &mdash; Base class for validators.
+- [`Validators\CharacterLength`](Piwik/Validators/CharacterLength.md) &mdash; Validator that fails when a string or number has fewer characters than the minimum or more than the maximum.
+- [`Validators\Email`](Piwik/Validators/Email.md) &mdash; Validator that fails for a value that is not a valid email address.
+- [`Validators\Exception`](Piwik/Validators/Exception.md) &mdash; Exception thrown by validators when a value is invalid.
+- [`Validators\NotEmpty`](Piwik/Validators/NotEmpty.md) &mdash; Validator that fails for a value PHP's `empty()` treats as empty, which includes `0`, `'0'` and an empty array.
+- [`Validators\NumberRange`](Piwik/Validators/NumberRange.md) &mdash; Validator that fails for a non-numeric value or a number outside the optional minimum and maximum.
+- [`Validators\UrlLike`](Piwik/Validators/UrlLike.md) &mdash; Validator that fails for a value that does not look like a URL.
+- [`Validators\WhitelistedValue`](Piwik/Validators/WhitelistedValue.md) &mdash; Validator that fails for a value that is not one of the allowed values.
 - [`Version`](Piwik/Version.md) &mdash; Matomo version information.
 - [`View`](Piwik/View.md) &mdash; Encapsulates and manages a [Twig](https://twig.sensiolabs.org/) template.
 - [`ViewDataTable\Config`](Piwik/ViewDataTable/Config.md) &mdash; Contains base display properties for [ViewDataTable](/api-reference/Piwik/Plugin/ViewDataTable)s.

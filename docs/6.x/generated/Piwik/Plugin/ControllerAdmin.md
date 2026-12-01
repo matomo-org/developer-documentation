@@ -411,7 +411,7 @@ Sets general period variables on a view, including:
       
 - It returns a `void` value.
 - It throws one of the following exceptions:
-    - `Piwik\Http\BadRequestException` &mdash; if the current period is invalid.
+    - [`Piwik\Http\BadRequestException`](../../Piwik/Http/BadRequestException.md) &mdash; if the current period is invalid.
 
 <a name="redirecttoindex" id="redirecttoindex"></a>
 <a name="redirectToIndex" id="redirectToIndex"></a>

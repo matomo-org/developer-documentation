@@ -94,7 +94,7 @@ Index
 
 - [`build()`](Piwik/Archive.md#build) &mdash; *Method in class* [`Archive`](Piwik/Archive.md)
 - [`BaseFilter`](Piwik/DataTable/BaseFilter.md) &mdash; *Class in namespace* [`Piwik\DataTable`](Piwik/DataTable)- [`BeautifyRangeLabels`](Piwik/DataTable/Filter/BeautifyRangeLabels.md) &mdash; *Class in namespace* `Piwik\DataTable\Filter`- [`beautify()`](Piwik/DataTable/Filter/BeautifyRangeLabels.md#beautify) &mdash; *Method in class* [`BeautifyRangeLabels`](Piwik/DataTable/Filter/BeautifyRangeLabels.md)
-- [`BeautifyTimeRangeLabels`](Piwik/DataTable/Filter/BeautifyTimeRangeLabels.md) &mdash; *Class in namespace* `Piwik\DataTable\Filter`- [`beforeFormat()`](Piwik/Plugin/Metric.md#beforeformat) &mdash; *Method in class* [`Metric`](Piwik/Plugin/Metric.md)
+- [`BeautifyTimeRangeLabels`](Piwik/DataTable/Filter/BeautifyTimeRangeLabels.md) &mdash; *Class in namespace* `Piwik\DataTable\Filter`- [`BadRequestException`](Piwik/Http/BadRequestException.md) &mdash; *Class in namespace* [`Piwik\Http`](Piwik/Http)- [`beforeFormat()`](Piwik/Plugin/Metric.md#beforeformat) &mdash; *Method in class* [`Metric`](Piwik/Plugin/Metric.md)
 - [`beforeCompute()`](Piwik/Plugin/ProcessedMetric.md#beforecompute) &mdash; *Method in class* [`ProcessedMetric`](Piwik/Plugin/ProcessedMetric.md)
 - [`beforeLoadDataTable()`](Piwik/Plugin/Visualization.md#beforeloaddatatable) &mdash; *Method in class* [`Visualization`](Piwik/Plugin/Visualization.md)
 - [`beforeGenericFiltersAreAppliedToLoadedDataTable()`](Piwik/Plugin/Visualization.md#beforegenericfiltersareappliedtoloadeddatatable) &mdash; *Method in class* [`Visualization`](Piwik/Plugin/Visualization.md)
@@ -102,7 +102,7 @@ Index
 - [`BounceRate`](Piwik/Plugins/Actions/Columns/Metrics/BounceRate.md) &mdash; *Class in namespace* `Piwik\Plugins\Actions\Columns\Metrics`- [`Base`](Piwik/Plugins/Bandwidth/Columns/Metrics/Base.md) &mdash; *Class in namespace* `Piwik\Plugins\Bandwidth\Columns\Metrics`- [`BounceRate`](Piwik/Plugins/CoreHome/Columns/Metrics/BounceRate.md) &mdash; *Class in namespace* `Piwik\Plugins\CoreHome\Columns\Metrics`- [`beforeComputeSubtable()`](Piwik/Plugins/CoreHome/Columns/Metrics/EvolutionMetric.md#beforecomputesubtable) &mdash; *Method in class* [`EvolutionMetric`](Piwik/Plugins/CoreHome/Columns/Metrics/EvolutionMetric.md)
 - [`BaseTemplate`](Piwik/Plugins/TagManager/Template/BaseTemplate.md) &mdash; *Class in namespace* `Piwik\Plugins\TagManager\Template`- [`BaseTag`](Piwik/Plugins/TagManager/Template/Tag/BaseTag.md) &mdash; *Class in namespace* `Piwik\Plugins\TagManager\Template\Tag`- [`BaseTrigger`](Piwik/Plugins/TagManager/Template/Trigger/BaseTrigger.md) &mdash; *Class in namespace* `Piwik\Plugins\TagManager\Template\Trigger`- [`BaseVariable`](Piwik/Plugins/TagManager/Template/Variable/BaseVariable.md) &mdash; *Class in namespace* `Piwik\Plugins\TagManager\Template\Variable`- [`boundSql()`](Piwik/Updater/Migration/Db/Factory.md#boundsql) &mdash; *Method in class* [`Factory`](Piwik/Updater/Migration/Db/Factory.md)
 - [`batchInsert()`](Piwik/Updater/Migration/Db/Factory.md#batchinsert) &mdash; *Method in class* [`Factory`](Piwik/Updater/Migration/Db/Factory.md)
-- [`build()`](Piwik/ViewDataTable/Factory.md#build) &mdash; *Method in class* [`Factory`](Piwik/ViewDataTable/Factory.md)
+- [`BaseValidator`](Piwik/Validators/BaseValidator.md) &mdash; *Class in namespace* `Piwik\Validators`- [`build()`](Piwik/ViewDataTable/Factory.md#build) &mdash; *Method in class* [`Factory`](Piwik/ViewDataTable/Factory.md)
 
 ## C
 
@@ -181,7 +181,8 @@ Index
 - [`changeColumnType()`](Piwik/Updater/Migration/Db/Factory.md#changecolumntype) &mdash; *Method in class* [`Factory`](Piwik/Updater/Migration/Db/Factory.md)
 - [`changeColumnTypes()`](Piwik/Updater/Migration/Db/Factory.md#changecolumntypes) &mdash; *Method in class* [`Factory`](Piwik/Updater/Migration/Db/Factory.md)
 - [`$config`](Piwik/Updater/Migration/Factory.md#$config) &mdash; *Property in class* [`Factory`](Piwik/Updater/Migration/Factory.md)
-- [`Config`](Piwik/ViewDataTable/Config.md) &mdash; *Class in namespace* `Piwik\ViewDataTable`- [`$clientSideProperties`](Piwik/ViewDataTable/Config.md#$clientsideproperties) &mdash; *Property in class* [`Config`](Piwik/ViewDataTable/Config.md)
+- [`check()`](Piwik/Validators/BaseValidator.md#check) &mdash; *Method in class* [`BaseValidator`](Piwik/Validators/BaseValidator.md)
+- [`CharacterLength`](Piwik/Validators/CharacterLength.md) &mdash; *Class in namespace* `Piwik\Validators`- [`Config`](Piwik/ViewDataTable/Config.md) &mdash; *Class in namespace* `Piwik\ViewDataTable`- [`$clientSideProperties`](Piwik/ViewDataTable/Config.md#$clientsideproperties) &mdash; *Property in class* [`Config`](Piwik/ViewDataTable/Config.md)
 - [`$columns_to_display`](Piwik/ViewDataTable/Config.md#$columns_to_display) &mdash; *Property in class* [`Config`](Piwik/ViewDataTable/Config.md)
 - [`$custom_parameters`](Piwik/ViewDataTable/Config.md#$custom_parameters) &mdash; *Property in class* [`Config`](Piwik/ViewDataTable/Config.md)
 - [`$controllerName`](Piwik/ViewDataTable/Config.md#$controllername) &mdash; *Property in class* [`Config`](Piwik/ViewDataTable/Config.md)
@@ -266,7 +267,7 @@ Index
 - [`ExcludeLowPopulation`](Piwik/DataTable/Filter/ExcludeLowPopulation.md) &mdash; *Class in namespace* `Piwik\DataTable\Filter`- [`enableRecursiveSort()`](Piwik/DataTable/Map.md#enablerecursivesort) &mdash; *Method in class* [`Map`](Piwik/DataTable/Map.md)
 - [`exec()`](Piwik/Db.md#exec) &mdash; *Method in class* [`Db`](Piwik/Db.md)
 - [`enableQueryLog()`](Piwik/Db.md#enablequerylog) &mdash; *Method in class* [`Db`](Piwik/Db.md)
-- [`error()`](Piwik/Log.md#error) &mdash; *Method in class* [`Log`](Piwik/Log.md)
+- [`EgressBlockedException`](Piwik/Http/EgressBlockedException.md) &mdash; *Class in namespace* [`Piwik\Http`](Piwik/Http)- [`error()`](Piwik/Log.md#error) &mdash; *Method in class* [`Log`](Piwik/Log.md)
 - [`editUrl()`](Piwik/Menu/MenuAbstract.md#editurl) &mdash; *Method in class* [`MenuAbstract`](Piwik/Menu/MenuAbstract.md)
 - [`ExitRate`](Piwik/Plugins/Actions/Columns/Metrics/ExitRate.md) &mdash; *Class in namespace* `Piwik\Plugins\Actions\Columns\Metrics`- [`EvolutionMetric`](Piwik/Plugins/CoreHome/Columns/Metrics/EvolutionMetric.md) &mdash; *Class in namespace* `Piwik\Plugins\CoreHome\Columns\Metrics`- [`execute()`](Piwik/Plugins/Diagnostics/Diagnostic/Diagnostic.md#execute) &mdash; *Method in class* [`Diagnostic`](Piwik/Plugins/Diagnostics/Diagnostic/Diagnostic.md)
 - [`extendVisitorDetails()`](Piwik/Plugins/Live/VisitorDetailsAbstract.md#extendvisitordetails) &mdash; *Method in class* [`VisitorDetailsAbstract`](Piwik/Plugins/Live/VisitorDetailsAbstract.md)
@@ -276,7 +277,7 @@ Index
 - [`executeMigration()`](Piwik/Updater.md#executemigration) &mdash; *Method in class* [`Updater`](Piwik/Updater.md)
 - [`exec()`](Piwik/Updater/Migration.md#exec) &mdash; *Method in class* [`Migration`](Piwik/Updater/Migration.md)
 - [`exec()`](Piwik/Updater/Migration/Custom.md#exec) &mdash; *Method in class* [`Custom`](Piwik/Updater/Migration/Custom.md)
-- [`$export_parameters_to_modify`](Piwik/ViewDataTable/Config.md#$export_parameters_to_modify) &mdash; *Property in class* [`Config`](Piwik/ViewDataTable/Config.md)
+- [`Email`](Piwik/Validators/Email.md) &mdash; *Class in namespace* `Piwik\Validators`- [`Exception`](Piwik/Validators/Exception.md) &mdash; *Class in namespace* `Piwik\Validators`- [`$export_parameters_to_modify`](Piwik/ViewDataTable/Config.md#$export_parameters_to_modify) &mdash; *Property in class* [`Config`](Piwik/ViewDataTable/Config.md)
 - [`$enable_sort`](Piwik/ViewDataTable/Config.md#$enable_sort) &mdash; *Property in class* [`Config`](Piwik/ViewDataTable/Config.md)
 - [`$expanded`](Piwik/ViewDataTable/RequestConfig.md#$expanded) &mdash; *Property in class* [`RequestConfig`](Piwik/ViewDataTable/RequestConfig.md)
 - [`$export_parameters_to_modify`](Piwik/ViewDataTable/RequestConfig.md#$export_parameters_to_modify) &mdash; *Property in class* [`RequestConfig`](Piwik/ViewDataTable/RequestConfig.md)
@@ -857,7 +858,7 @@ Index
 - [`hash()`](Piwik/Auth/Password.md#hash) &mdash; *Method in class* [`Password`](Piwik/Auth/Password.md)
 - [`hasTable()`](Piwik/DataTable/Map.md#hastable) &mdash; *Method in class* [`Map`](Piwik/DataTable/Map.md)
 - [`hasColumn()`](Piwik/DataTable/Row.md#hascolumn) &mdash; *Method in class* [`Row`](Piwik/DataTable/Row.md)
-- [`Http`](Piwik/Http.md) &mdash; *Class in namespace* `Piwik`- [`Html`](Piwik/Metrics/Formatter/Html.md) &mdash; *Class in namespace* [`Piwik\Metrics\Formatter`](Piwik/Metrics/Formatter)- [`hasNoClear()`](Piwik/Notification.md#hasnoclear) &mdash; *Method in class* [`Notification`](Piwik/Notification.md)
+- [`Http`](Piwik/Http.md) &mdash; *Class in namespace* `Piwik`- [`HttpCodeException`](Piwik/Http/HttpCodeException.md) &mdash; *Class in namespace* [`Piwik\Http`](Piwik/Http)- [`Html`](Piwik/Metrics/Formatter/Html.md) &mdash; *Class in namespace* [`Piwik\Metrics\Formatter`](Piwik/Metrics/Formatter)- [`hasNoClear()`](Piwik/Notification.md#hasnoclear) &mdash; *Method in class* [`Notification`](Piwik/Notification.md)
 - [`hasUserSuperUserAccessOrIsTheUser()`](Piwik/Piwik.md#hasusersuperuseraccessoristheuser) &mdash; *Method in class* [`Piwik`](Piwik/Piwik.md)
 - [`hasTheUserSuperUserAccess()`](Piwik/Piwik.md#hastheusersuperuseraccess) &mdash; *Method in class* [`Piwik`](Piwik/Piwik.md)
 - [`hasUserSuperUserAccess()`](Piwik/Piwik.md#hasusersuperuseraccess) &mdash; *Method in class* [`Piwik`](Piwik/Piwik.md)
@@ -895,7 +896,7 @@ Index
 - [`isToday()`](Piwik/Date.md#istoday) &mdash; *Method in class* [`Date`](Piwik/Date.md)
 - [`isLockPrivilegeGranted()`](Piwik/Db.md#islockprivilegegranted) &mdash; *Method in class* [`Db`](Piwik/Db.md)
 - [`isQueryLogEnabled()`](Piwik/Db.md#isquerylogenabled) &mdash; *Method in class* [`Db`](Piwik/Db.md)
-- [`IP`](Piwik/IP.md) &mdash; *Class in namespace* `Piwik`- [`info()`](Piwik/Log.md#info) &mdash; *Method in class* [`Log`](Piwik/Log.md)
+- [`InvalidRequestParameterException`](Piwik/Exception/InvalidRequestParameterException.md) &mdash; *Class in namespace* `Piwik\Exception`- [`IP`](Piwik/IP.md) &mdash; *Class in namespace* `Piwik`- [`info()`](Piwik/Log.md#info) &mdash; *Method in class* [`Log`](Piwik/Log.md)
 - [`isSmtpDebugEnabled()`](Piwik/Mail.md#issmtpdebugenabled) &mdash; *Method in class* [`Mail`](Piwik/Mail.md)
 - [`isReferrerHostValid()`](Piwik/Nonce.md#isreferrerhostvalid) &mdash; *Method in class* [`Nonce`](Piwik/Nonce.md)
 - [`isMultiplePeriod()`](Piwik/Period.md#ismultipleperiod) &mdash; *Method in class* [`Period`](Piwik/Period.md)
@@ -973,7 +974,7 @@ Index
 
 ## J
 
-- [`Join`](Piwik/Columns/Join.md) &mdash; *Class in namespace* `Piwik\Columns`- [`jsonSerialize()`](Piwik/Plugins/Diagnostics/Diagnostic/DiagnosticResult.md#jsonserialize) &mdash; *Method in class* [`DiagnosticResult`](Piwik/Plugins/Diagnostics/Diagnostic/DiagnosticResult.md)
+- [`Join`](Piwik/Columns/Join.md) &mdash; *Class in namespace* `Piwik\Columns`- [`JsonResponse`](Piwik/Http/JsonResponse.md) &mdash; *Class in namespace* [`Piwik\Http`](Piwik/Http)- [`jsonSerialize()`](Piwik/Plugins/Diagnostics/Diagnostic/DiagnosticResult.md#jsonserialize) &mdash; *Method in class* [`DiagnosticResult`](Piwik/Plugins/Diagnostics/Diagnostic/DiagnosticResult.md)
 - [`jsonSerialize()`](Piwik/Plugins/Diagnostics/Diagnostic/DiagnosticResultItem.md#jsonserialize) &mdash; *Method in class* [`DiagnosticResultItem`](Piwik/Plugins/Diagnostics/Diagnostic/DiagnosticResultItem.md)
 - [`$jsClass`](Piwik/View/UIControl.md#$jsclass) &mdash; *Property in class* [`UIControl`](Piwik/View/UIControl.md)
 - [`$jsNamespace`](Piwik/View/UIControl.md#$jsnamespace) &mdash; *Property in class* [`UIControl`](Piwik/View/UIControl.md)
@@ -1021,9 +1022,9 @@ Index
 - [`$namePlural`](Piwik/Columns/Dimension.md#$nameplural) &mdash; *Property in class* [`Dimension`](Piwik/Columns/Dimension.md)
 - [`$now`](Piwik/Date.md#$now) &mdash; *Property in class* [`Date`](Piwik/Date.md)
 - [`now()`](Piwik/Date.md#now) &mdash; *Method in class* [`Date`](Piwik/Date.md)
-- [`NotFoundException`](Piwik/Exception/DI/NotFoundException.md) &mdash; *Class in namespace* `Piwik\Exception\DI`- [`NoAccessException`](Piwik/NoAccessException.md) &mdash; *Class in namespace* `Piwik`- [`Nonce`](Piwik/Nonce.md) &mdash; *Class in namespace* `Piwik`- [`Notification`](Piwik/Notification.md) &mdash; *Class in namespace* `Piwik`- [`notify()`](Piwik/Notification/Manager.md#notify) &mdash; *Method in class* [`Manager`](Piwik/Notification/Manager.md)
+- [`NotFoundException`](Piwik/Exception/DI/NotFoundException.md) &mdash; *Class in namespace* `Piwik\Exception\DI`- [`NoPrivilegesException`](Piwik/Exception/NoPrivilegesException.md) &mdash; *Class in namespace* `Piwik\Exception`- [`NoAccessException`](Piwik/NoAccessException.md) &mdash; *Class in namespace* `Piwik`- [`Nonce`](Piwik/Nonce.md) &mdash; *Class in namespace* `Piwik`- [`Notification`](Piwik/Notification.md) &mdash; *Class in namespace* `Piwik`- [`notify()`](Piwik/Notification/Manager.md#notify) &mdash; *Method in class* [`Manager`](Piwik/Notification/Manager.md)
 - [`$name`](Piwik/Plugin/Report.md#$name) &mdash; *Property in class* [`Report`](Piwik/Plugin/Report.md)
-- [`Numeric`](Piwik/Plugins/CoreVisualizations/Metrics/Formatter/Numeric.md) &mdash; *Class in namespace* `Piwik\Plugins\CoreVisualizations\Metrics\Formatter`- [`Name`](Piwik/Plugins/CustomDimensions/Dimension/Name.md) &mdash; *Class in namespace* `Piwik\Plugins\CustomDimensions\Dimension`- [`nextPreviewVersion()`](Piwik/Version.md#nextpreviewversion) &mdash; *Method in class* [`Version`](Piwik/Version.md)
+- [`Numeric`](Piwik/Plugins/CoreVisualizations/Metrics/Formatter/Numeric.md) &mdash; *Class in namespace* `Piwik\Plugins\CoreVisualizations\Metrics\Formatter`- [`Name`](Piwik/Plugins/CustomDimensions/Dimension/Name.md) &mdash; *Class in namespace* `Piwik\Plugins\CustomDimensions\Dimension`- [`NotEmpty`](Piwik/Validators/NotEmpty.md) &mdash; *Class in namespace* `Piwik\Validators`- [`NumberRange`](Piwik/Validators/NumberRange.md) &mdash; *Class in namespace* `Piwik\Validators`- [`nextPreviewVersion()`](Piwik/Version.md#nextpreviewversion) &mdash; *Method in class* [`Version`](Piwik/Version.md)
 - [`$no_data_message`](Piwik/ViewDataTable/Config.md#$no_data_message) &mdash; *Property in class* [`Config`](Piwik/ViewDataTable/Config.md)
 
 ## O
@@ -1117,7 +1118,7 @@ Index
 - [`requireSecondFactorConfirmed()`](Piwik/Plugins/Login/SecondFactorVerifier.md#requiresecondfactorconfirmed) &mdash; *Method in class* [`SecondFactorVerifier`](Piwik/Plugins/Login/SecondFactorVerifier.md)
 - [`requestConfirmation()`](Piwik/Plugins/Login/SecondFactorVerifier.md#requestconfirmation) &mdash; *Method in class* [`SecondFactorVerifier`](Piwik/Plugins/Login/SecondFactorVerifier.md)
 - [`$RESERVED_SETTING_NAMES`](Piwik/Plugins/TagManager/Template/BaseTemplate.md#$reserved_setting_names) &mdash; *Property in class* [`BaseTemplate`](Piwik/Plugins/TagManager/Template/BaseTemplate.md)
-- [`ReturningMetric`](Piwik/Plugins/VisitFrequency/Columns/Metrics/ReturningMetric.md) &mdash; *Class in namespace* `Piwik\Plugins\VisitFrequency\Columns\Metrics`- [`RankingQuery`](Piwik/RankingQuery.md) &mdash; *Class in namespace* `Piwik`- [`ReportWidgetConfig`](Piwik/Report/ReportWidgetConfig.md) &mdash; *Class in namespace* `Piwik\Report`- [`ReportWidgetFactory`](Piwik/Report/ReportWidgetFactory.md) &mdash; *Class in namespace* `Piwik\Report`- [`Request`](Piwik/Request.md) &mdash; *Class in namespace* `Piwik`- [`rescheduleTask()`](Piwik/Scheduler/Scheduler.md#rescheduletask) &mdash; *Method in class* [`Scheduler`](Piwik/Scheduler/Scheduler.md)
+- [`ReturningMetric`](Piwik/Plugins/VisitFrequency/Columns/Metrics/ReturningMetric.md) &mdash; *Class in namespace* `Piwik\Plugins\VisitFrequency\Columns\Metrics`- [`RankingQuery`](Piwik/RankingQuery.md) &mdash; *Class in namespace* `Piwik`- [`ReportWidgetConfig`](Piwik/Report/ReportWidgetConfig.md) &mdash; *Class in namespace* `Piwik\Report`- [`ReportWidgetFactory`](Piwik/Report/ReportWidgetFactory.md) &mdash; *Class in namespace* `Piwik\Report`- [`Request`](Piwik/Request.md) &mdash; *Class in namespace* `Piwik`- [`RetryableException`](Piwik/Scheduler/RetryableException.md) &mdash; *Class in namespace* `Piwik\Scheduler`- [`rescheduleTask()`](Piwik/Scheduler/Scheduler.md#rescheduletask) &mdash; *Method in class* [`Scheduler`](Piwik/Scheduler/Scheduler.md)
 - [`rescheduleTaskAndRunTomorrow()`](Piwik/Scheduler/Scheduler.md#rescheduletaskandruntomorrow) &mdash; *Method in class* [`Scheduler`](Piwik/Scheduler/Scheduler.md)
 - [`remove()`](Piwik/Segment/SegmentsList.md#remove) &mdash; *Method in class* [`SegmentsList`](Piwik/Segment/SegmentsList.md)
 - [`reset()`](Piwik/Translation/Translator.md#reset) &mdash; *Method in class* [`Translator`](Piwik/Translation/Translator.md)
@@ -1355,7 +1356,7 @@ Index
 - [`Truncate`](Piwik/DataTable/Filter/Truncate.md) &mdash; *Class in namespace* `Piwik\DataTable\Filter`- [`toString()`](Piwik/Date.md#tostring) &mdash; *Method in class* [`Date`](Piwik/Date.md)
 - [`today()`](Piwik/Date.md#today) &mdash; *Method in class* [`Date`](Piwik/Date.md)
 - [`tomorrow()`](Piwik/Date.md#tomorrow) &mdash; *Method in class* [`Date`](Piwik/Date.md)
-- [`Transport`](Piwik/Mail/Transport.md) &mdash; *Class in namespace* [`Piwik\Mail`](Piwik/Mail)- [`$title`](Piwik/Notification.md#$title) &mdash; *Property in class* [`Notification`](Piwik/Notification.md)
+- [`ThingNotFoundException`](Piwik/Exception/ThingNotFoundException.md) &mdash; *Class in namespace* `Piwik\Exception`- [`Transport`](Piwik/Mail/Transport.md) &mdash; *Class in namespace* [`Piwik\Mail`](Piwik/Mail)- [`$title`](Piwik/Notification.md#$title) &mdash; *Property in class* [`Notification`](Piwik/Notification.md)
 - [`$type`](Piwik/Notification.md#$type) &mdash; *Property in class* [`Notification`](Piwik/Notification.md)
 - [`toString()`](Piwik/Period.md#tostring) &mdash; *Method in class* [`Period`](Piwik/Period.md)
 - [`translate()`](Piwik/Piwik.md#translate) &mdash; *Method in class* [`Piwik`](Piwik/Piwik.md)
@@ -1381,7 +1382,7 @@ Index
 - [`unsanitizeInputValue()`](Piwik/Common.md#unsanitizeinputvalue) &mdash; *Method in class* [`Common`](Piwik/Common.md)
 - [`unsanitizeInputValues()`](Piwik/Common.md#unsanitizeinputvalues) &mdash; *Method in class* [`Common`](Piwik/Common.md)
 - [`unlockAllTables()`](Piwik/Db.md#unlockalltables) &mdash; *Method in class* [`Db`](Piwik/Db.md)
-- [`unlinkRecursive()`](Piwik/Filesystem.md#unlinkrecursive) &mdash; *Method in class* [`Filesystem`](Piwik/Filesystem.md)
+- [`UnexpectedWebsiteFoundException`](Piwik/Exception/UnexpectedWebsiteFoundException.md) &mdash; *Class in namespace* `Piwik\Exception`- [`unlinkRecursive()`](Piwik/Filesystem.md#unlinkrecursive) &mdash; *Method in class* [`Filesystem`](Piwik/Filesystem.md)
 - [`uninstall()`](Piwik/Plugin.md#uninstall) &mdash; *Method in class* [`Plugin`](Piwik/Plugin.md)
 - [`uninstall()`](Piwik/Plugin/Dimension/VisitDimension.md#uninstall) &mdash; *Method in class* [`VisitDimension`](Piwik/Plugin/Dimension/VisitDimension.md)
 - [`urlForDefaultAction()`](Piwik/Plugin/Menu.md#urlfordefaultaction) &mdash; *Method in class* [`Menu`](Piwik/Plugin/Menu.md)
@@ -1393,7 +1394,7 @@ Index
 - [`$uiControl`](Piwik/Settings/FieldConfig/ArrayField.md#$uicontrol) &mdash; *Property in class* [`ArrayField`](Piwik/Settings/FieldConfig/ArrayField.md)
 - [`$uiControl`](Piwik/Settings/FieldConfig/MultiPair.md#$uicontrol) &mdash; *Property in class* [`MultiPair`](Piwik/Settings/FieldConfig/MultiPair.md)
 - [`UserSetting`](Piwik/Settings/Plugin/UserSetting.md) &mdash; *Class in namespace* `Piwik\Settings\Plugin`- [`Updater`](Piwik/Updater.md) &mdash; *Class in namespace* `Piwik`- [`uninstall()`](Piwik/Updater/Migration/Plugin/Factory.md#uninstall) &mdash; *Method in class* [`Factory`](Piwik/Updater/Migration/Plugin/Factory.md)
-- [`Updates`](Piwik/Updates.md) &mdash; *Class in namespace* `Piwik`- [`Url`](Piwik/Url.md) &mdash; *Class in namespace* `Piwik`- [`UrlHelper`](Piwik/UrlHelper.md) &mdash; *Class in namespace* `Piwik`- [`UIControl`](Piwik/View/UIControl.md) &mdash; *Class in namespace* [`Piwik\View`](Piwik/View)
+- [`Updates`](Piwik/Updates.md) &mdash; *Class in namespace* `Piwik`- [`Url`](Piwik/Url.md) &mdash; *Class in namespace* `Piwik`- [`UrlHelper`](Piwik/UrlHelper.md) &mdash; *Class in namespace* `Piwik`- [`UrlLike`](Piwik/Validators/UrlLike.md) &mdash; *Class in namespace* `Piwik\Validators`- [`UIControl`](Piwik/View/UIControl.md) &mdash; *Class in namespace* [`Piwik\View`](Piwik/View)
 ## V
 
 - [`verify()`](Piwik/Auth/Password.md#verify) &mdash; *Method in class* [`Password`](Piwik/Auth/Password.md)
@@ -1405,6 +1406,13 @@ Index
 - [`VisitDimension`](Piwik/Plugin/Dimension/VisitDimension.md) &mdash; *Class in namespace* `Piwik\Plugin\Dimension`- [`ViewDataTable`](Piwik/Plugin/ViewDataTable.md) &mdash; *Class in namespace* [`Piwik\Plugin`](Piwik/Plugin)- [`Visualization`](Piwik/Plugin/Visualization.md) &mdash; *Class in namespace* [`Piwik\Plugin`](Piwik/Plugin)- [`VisitsPercent`](Piwik/Plugins/CoreHome/Columns/Metrics/VisitsPercent.md) &mdash; *Class in namespace* `Piwik\Plugins\CoreHome\Columns\Metrics`- [`Visitor`](Piwik/Plugins/Live/Visitor.md) &mdash; *Class in namespace* `Piwik\Plugins\Live`- [`VisitorDetailsAbstract`](Piwik/Plugins/Live/VisitorDetailsAbstract.md) &mdash; *Class in namespace* `Piwik\Plugins\Live`- [`verifyCredential()`](Piwik/Plugins/MobileMessaging/SMSProvider.md#verifycredential) &mdash; *Method in class* [`SMSProvider`](Piwik/Plugins/MobileMessaging/SMSProvider.md)
 - [`VisitorsFromReferrerPercent`](Piwik/Plugins/Referrers/Columns/Metrics/VisitorsFromReferrerPercent.md) &mdash; *Class in namespace* `Piwik\Plugins\Referrers\Columns\Metrics`- [`$validate`](Piwik/Settings/FieldConfig.md#$validate) &mdash; *Property in class* [`FieldConfig`](Piwik/Settings/FieldConfig.md)
 - [`$validators`](Piwik/Settings/FieldConfig.md#$validators) &mdash; *Property in class* [`FieldConfig`](Piwik/Settings/FieldConfig.md)
+- [`validate()`](Piwik/Validators/BaseValidator.md#validate) &mdash; *Method in class* [`BaseValidator`](Piwik/Validators/BaseValidator.md)
+- [`validate()`](Piwik/Validators/CharacterLength.md#validate) &mdash; *Method in class* [`CharacterLength`](Piwik/Validators/CharacterLength.md)
+- [`validate()`](Piwik/Validators/Email.md#validate) &mdash; *Method in class* [`Email`](Piwik/Validators/Email.md)
+- [`validate()`](Piwik/Validators/NotEmpty.md#validate) &mdash; *Method in class* [`NotEmpty`](Piwik/Validators/NotEmpty.md)
+- [`validate()`](Piwik/Validators/NumberRange.md#validate) &mdash; *Method in class* [`NumberRange`](Piwik/Validators/NumberRange.md)
+- [`validate()`](Piwik/Validators/UrlLike.md#validate) &mdash; *Method in class* [`UrlLike`](Piwik/Validators/UrlLike.md)
+- [`validate()`](Piwik/Validators/WhitelistedValue.md#validate) &mdash; *Method in class* [`WhitelistedValue`](Piwik/Validators/WhitelistedValue.md)
 - [`Version`](Piwik/Version.md) &mdash; *Class in namespace* `Piwik`- [`View`](Piwik/View.md) &mdash; *Class in namespace* `Piwik`- [`ViewInterface`](Piwik/View/ViewInterface.md) &mdash; *Class in namespace* [`Piwik\View`](Piwik/View)
 ## W
 
@@ -1416,7 +1424,7 @@ Index
 - [`weekly()`](Piwik/Plugin/Tasks.md#weekly) &mdash; *Method in class* [`Tasks`](Piwik/Plugin/Tasks.md)
 - [`Weekly`](Piwik/Scheduler/Schedule/Weekly.md) &mdash; *Class in namespace* `Piwik\Scheduler\Schedule`- [`willBeArchived()`](Piwik/Segment.md#willbearchived) &mdash; *Method in class* [`Segment`](Piwik/Segment.md)
 - [`wasDetected()`](Piwik/SiteContentDetector.md#wasdetected) &mdash; *Method in class* [`SiteContentDetector`](Piwik/SiteContentDetector.md)
-- [`Widget`](Piwik/Widget/Widget.md) &mdash; *Class in namespace* `Piwik\Widget`- [`WidgetConfig`](Piwik/Widget/WidgetConfig.md) &mdash; *Class in namespace* `Piwik\Widget`- [`WidgetContainerConfig`](Piwik/Widget/WidgetContainerConfig.md) &mdash; *Class in namespace* `Piwik\Widget`- [`WidgetsList`](Piwik/Widget/WidgetsList.md) &mdash; *Class in namespace* `Piwik\Widget`
+- [`WhitelistedValue`](Piwik/Validators/WhitelistedValue.md) &mdash; *Class in namespace* `Piwik\Validators`- [`Widget`](Piwik/Widget/Widget.md) &mdash; *Class in namespace* `Piwik\Widget`- [`WidgetConfig`](Piwik/Widget/WidgetConfig.md) &mdash; *Class in namespace* `Piwik\Widget`- [`WidgetContainerConfig`](Piwik/Widget/WidgetContainerConfig.md) &mdash; *Class in namespace* `Piwik\Widget`- [`WidgetsList`](Piwik/Widget/WidgetsList.md) &mdash; *Class in namespace* `Piwik\Widget`
 ## Y
 
 - [`yesterday()`](Piwik/Date.md#yesterday) &mdash; *Method in class* [`Date`](Piwik/Date.md)
@@ -1480,6 +1488,10 @@ Index
 - [`__construct()`](Piwik/DataTable/Row.md#__construct) &mdash; *Method in class* [`Row`](Piwik/DataTable/Row.md)
 - [`__toString()`](Piwik/DataTable/Row.md#__tostring) &mdash; *Method in class* [`Row`](Piwik/DataTable/Row.md)
 - [`__toString()`](Piwik/Date.md#__tostring) &mdash; *Method in class* [`Date`](Piwik/Date.md)
+- [`__construct()`](Piwik/Exception/NoPrivilegesException.md#__construct) &mdash; *Method in class* [`NoPrivilegesException`](Piwik/Exception/NoPrivilegesException.md)
+- [`__construct()`](Piwik/Exception/ThingNotFoundException.md#__construct) &mdash; *Method in class* [`ThingNotFoundException`](Piwik/Exception/ThingNotFoundException.md)
+- [`__construct()`](Piwik/Exception/UnexpectedWebsiteFoundException.md#__construct) &mdash; *Method in class* [`UnexpectedWebsiteFoundException`](Piwik/Exception/UnexpectedWebsiteFoundException.md)
+- [`__construct()`](Piwik/Http/BadRequestException.md#__construct) &mdash; *Method in class* [`BadRequestException`](Piwik/Http/BadRequestException.md)
 - [`__construct()`](Piwik/Mail.md#__construct) &mdash; *Method in class* [`Mail`](Piwik/Mail.md)
 - [`__construct()`](Piwik/NoAccessException.md#__construct) &mdash; *Method in class* [`NoAccessException`](Piwik/NoAccessException.md)
 - [`__construct()`](Piwik/Notification.md#__construct) &mdash; *Method in class* [`Notification`](Piwik/Notification.md)
@@ -1521,6 +1533,9 @@ Index
 - [`__toString()`](Piwik/Updater/Migration.md#__tostring) &mdash; *Method in class* [`Migration`](Piwik/Updater/Migration.md)
 - [`__construct()`](Piwik/Updater/Migration/Custom.md#__construct) &mdash; *Method in class* [`Custom`](Piwik/Updater/Migration/Custom.md)
 - [`__toString()`](Piwik/Updater/Migration/Custom.md#__tostring) &mdash; *Method in class* [`Custom`](Piwik/Updater/Migration/Custom.md)
+- [`__construct()`](Piwik/Validators/CharacterLength.md#__construct) &mdash; *Method in class* [`CharacterLength`](Piwik/Validators/CharacterLength.md)
+- [`__construct()`](Piwik/Validators/NumberRange.md#__construct) &mdash; *Method in class* [`NumberRange`](Piwik/Validators/NumberRange.md)
+- [`__construct()`](Piwik/Validators/WhitelistedValue.md#__construct) &mdash; *Method in class* [`WhitelistedValue`](Piwik/Validators/WhitelistedValue.md)
 - [`__construct()`](Piwik/View.md#__construct) &mdash; *Method in class* [`View`](Piwik/View.md)
 - [`__set()`](Piwik/View.md#__set) &mdash; *Method in class* [`View`](Piwik/View.md)
 - [`__get()`](Piwik/View.md#__get) &mdash; *Method in class* [`View`](Piwik/View.md)

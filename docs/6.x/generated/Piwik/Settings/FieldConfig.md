@@ -272,4 +272,4 @@ The core comes with a set of various validators that can be used.
 
 #### Signature
 
-- It is a `Piwik\Validators\BaseValidator` value.
+- It is a [`BaseValidator[]`](../../Piwik/Validators/BaseValidator.md) value.

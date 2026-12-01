@@ -74,7 +74,7 @@ The class defines the following methods:
     - `$idsite` (`int`) &mdash;
        The ID of the site we want data for.
 - It throws one of the following exceptions:
-    - `Piwik\Exception\UnexpectedWebsiteFoundException`
+    - [`Piwik\Exception\UnexpectedWebsiteFoundException`](../Piwik/Exception/UnexpectedWebsiteFoundException.md)
 
 <a name="setsites" id="setsites"></a>
 <a name="setSites" id="setSites"></a>

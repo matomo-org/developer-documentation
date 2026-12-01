@@ -118,6 +118,7 @@ This is a complete list of available namespaces:
 - [`Piwik\Updater\Migration\Config`](Piwik/Updater/Migration/Config)
 - [`Piwik\Updater\Migration\Db`](Piwik/Updater/Migration/Db)
 - [`Piwik\Updater\Migration\Plugin`](Piwik/Updater/Migration/Plugin)
+- [`Piwik\Validators`](Piwik/Validators)
 - [`Piwik\View`](Piwik/View)
 - [`Piwik\ViewDataTable`](Piwik/ViewDataTable)
 - [`Piwik\Widget`](Piwik/Widget)
