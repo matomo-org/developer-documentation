@@ -67,6 +67,10 @@ class IncludeFilePostprocessor implements MarkdownParserInterface
             return 'remote file inclusion disabled';
         }
 
+        if (!$this->isUrlAllowed($url)) {
+            return 'Error while retrieving ' . htmlentities($url);
+        }
+
         try {
 			$content = @file_get_contents($url);
 			if ($content) {
@@ -83,6 +87,42 @@ class IncludeFilePostprocessor implements MarkdownParserInterface
         }
 
         return $content;
+    }
+
+    /**
+     * Restricts {@include} to plain http(s) URLs resolving to a public IP address, so the
+     * directive cannot be used to read local files (file://, php://, phar://, ...) or to
+     * reach internal/private network services (SSRF).
+     */
+    private function isUrlAllowed($url)
+    {
+        $parts = parse_url($url);
+        if (!$parts || empty($parts['scheme']) || empty($parts['host'])) {
+            return false;
+        }
+
+        $scheme = strtolower($parts['scheme']);
+        if ($scheme !== 'http' && $scheme !== 'https') {
+            return false;
+        }
+
+        $host = $parts['host'];
+        $ips = [$host];
+        if (!filter_var($host, FILTER_VALIDATE_IP)) {
+            $resolved = @gethostbynamel($host);
+            if (empty($resolved)) {
+                return false;
+            }
+            $ips = $resolved;
+        }
+
+        foreach ($ips as $ip) {
+            if (!filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     private function replaceUniqueIdsWithFileContent($html, array $replacements)
