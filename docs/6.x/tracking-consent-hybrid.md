@@ -98,7 +98,7 @@ If you also call `requireCookieConsent()` and the visitor has not accepted cooki
 
 Neither method requires `requireConsent()`. Requests already queued on the page carry the consent once it is given.
 
-`setConsentGiven()` and `rememberConsentGiven()` turn cookies on for the rest of the page view, even on a website that calls `disableCookies()`. On such a website the consent is not carried to the next page view either, so call `setConsentGiven()` on every page view where the visitor has consented, and only if setting cookies after consent is acceptable for your website.
+On a website using Hybrid Tracking, neither method turns cookies on: consent to being measured is not an answer about cookies. A website that calls `disableCookies()` therefore stays cookieless after consent, and because the consent cannot be stored it is not carried to the next page view either, so call `setConsentGiven()` on every page view where the visitor has consented.
 
 For example, with a consent manager that runs a callback when the visitor decides:
 
@@ -152,7 +152,9 @@ A visitor often gives consent after the first page view has already been tracked
 
 Visits are only split this way on a website where a policy restricts something for consent to lift. Visit length is decided by the usual visit timeout. There is no separate setting for Hybrid Tracking.
 
-Data withheld before consent is not kept, so it cannot be recovered afterwards.
+Data withheld before consent is not kept by Matomo, so it cannot be recovered afterwards.
+
+Your visitor's attribution cookie is a separate matter. Hybrid Tracking leaves your cookies as they are, so that cookie is written on the arrival page view, before consent is given, and a conversion in a later visit is credited from it. The request that first carries the consent updates it with the campaign the policy had withheld, so that later conversion is credited to the campaign rather than to the referring website. A referrer stored before consent is sent with the consented requests that follow it; what the policy withholds is still decided per visit on the server.
 
 ## Where consent is stored
 
