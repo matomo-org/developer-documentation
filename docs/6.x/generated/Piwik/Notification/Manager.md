@@ -17,7 +17,8 @@ The class defines the following methods:
 ### `notify()`
 
 Posts a notification that will be shown in Piwik's status bar. If a notification with the same ID
-has been posted and has not been closed/removed, it will be replaced with `$notification`.
+has been posted and has not been closed/removed, it will be replaced with `$notification`. If
+`$notification` has already expired, the earlier one is removed and nothing is posted.
 
 #### Signature
 
@@ -29,5 +30,5 @@ has been posted and has not been closed/removed, it will be replaced with `$noti
 
 - *Returns:*  `bool` &mdash;
     true if the notification was added, false if it was ignored because there were too many
-                  pending ones.
+                  pending ones or it has expired.
 

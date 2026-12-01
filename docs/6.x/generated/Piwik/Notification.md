@@ -72,6 +72,7 @@ This class defines the following properties:
 - [`$context`](#$context) &mdash; The notification's context (message type).
 - [`$priority`](#$priority) &mdash; The notification's priority.
 - [`$raw`](#$raw) &mdash; If true, the message will not be escaped before being outputted as HTML.
+- [`$expiresAt`](#$expiresat) &mdash; A Unix timestamp from which the notification is no longer posted or shown, or `null` to show it until it is closed or removed.
 
 <a name="$title" id="$title"></a>
 <a name="title" id="title"></a>
@@ -148,6 +149,18 @@ If true, the message will not be escaped before being outputted as HTML. If you 
 #### Signature
 
 - It is a `bool` value.
+
+<a name="$expiresat" id="$expiresat"></a>
+<a name="expiresAt" id="expiresAt"></a>
+### `$expiresAt`
+
+A Unix timestamp from which the notification is no longer posted or shown, or `null` to show it until it is
+closed or removed.
+
+#### Signature
+
+- Its type is not specified.
+
 
 Methods
 -------

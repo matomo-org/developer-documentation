@@ -271,6 +271,7 @@ Index
 - [`enableQueryLog()`](Piwik/Db.md#enablequerylog) &mdash; *Method in class* [`Db`](Piwik/Db.md)
 - [`EgressBlockedException`](Piwik/Http/EgressBlockedException.md) &mdash; *Class in namespace* [`Piwik\Http`](Piwik/Http)- [`error()`](Piwik/Log.md#error) &mdash; *Method in class* [`Log`](Piwik/Log.md)
 - [`editUrl()`](Piwik/Menu/MenuAbstract.md#editurl) &mdash; *Method in class* [`MenuAbstract`](Piwik/Menu/MenuAbstract.md)
+- [`$expiresAt`](Piwik/Notification.md#$expiresat) &mdash; *Property in class* [`Notification`](Piwik/Notification.md)
 - [`ExitRate`](Piwik/Plugins/Actions/Columns/Metrics/ExitRate.md) &mdash; *Class in namespace* `Piwik\Plugins\Actions\Columns\Metrics`- [`EvolutionMetric`](Piwik/Plugins/CoreHome/Columns/Metrics/EvolutionMetric.md) &mdash; *Class in namespace* `Piwik\Plugins\CoreHome\Columns\Metrics`- [`execute()`](Piwik/Plugins/Diagnostics/Diagnostic/Diagnostic.md#execute) &mdash; *Method in class* [`Diagnostic`](Piwik/Plugins/Diagnostics/Diagnostic/Diagnostic.md)
 - [`extendVisitorDetails()`](Piwik/Plugins/Live/VisitorDetailsAbstract.md#extendvisitordetails) &mdash; *Method in class* [`VisitorDetailsAbstract`](Piwik/Plugins/Live/VisitorDetailsAbstract.md)
 - [`extendActionDetails()`](Piwik/Plugins/Live/VisitorDetailsAbstract.md#extendactiondetails) &mdash; *Method in class* [`VisitorDetailsAbstract`](Piwik/Plugins/Live/VisitorDetailsAbstract.md)
