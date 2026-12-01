@@ -10,9 +10,9 @@ class IncludeFilePostprocessorTest extends \PHPUnit_Framework_TestCase
      * @test
      * @dataProvider getDisallowedUrls
      */
-    public function isUrlAllowed_should_reject_non_public_http_urls($url)
+    public function resolvePublicIp_should_reject_non_public_http_urls($url)
     {
-        $this->assertFalse($this->isUrlAllowed($url));
+        $this->assertFalse($this->resolvePublicIp($url));
     }
 
     public function getDisallowedUrls()
@@ -32,9 +32,9 @@ class IncludeFilePostprocessorTest extends \PHPUnit_Framework_TestCase
      * @test
      * @dataProvider getAllowedUrls
      */
-    public function isUrlAllowed_should_accept_public_http_urls($url)
+    public function resolvePublicIp_should_accept_public_http_urls($url)
     {
-        $this->assertTrue($this->isUrlAllowed($url));
+        $this->assertNotSame(false, $this->resolvePublicIp($url));
     }
 
     public function getAllowedUrls()
@@ -45,13 +45,13 @@ class IncludeFilePostprocessorTest extends \PHPUnit_Framework_TestCase
         ];
     }
 
-    private function isUrlAllowed($url)
+    private function resolvePublicIp($url)
     {
         $parser = new IncludeFilePostprocessor($this->getMockForAbstractClass('helpers\Markdown\MarkdownParserInterface'));
 
-        $method = new \ReflectionMethod($parser, 'isUrlAllowed');
+        $method = new \ReflectionMethod($parser, 'resolvePublicIp');
         $method->setAccessible(true);
 
-        return $method->invoke($parser, $url);
+        return $method->invoke($parser, parse_url($url));
     }
 }
