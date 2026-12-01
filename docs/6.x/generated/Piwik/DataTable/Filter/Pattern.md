@@ -30,8 +30,8 @@ The class defines the following methods:
 -  It accepts the following parameter(s):
     - `$table` ([`DataTable`](../../../Piwik/DataTable.md)) &mdash;
       
-    - `$columnToFilter` (`string`) &mdash;
-       The column to match with the `$patternToSearch` pattern.
+    - `$columnToFilter` (`string`|`string[]`) &mdash;
+       One column for a DataTable, or the columns to match when filtering an array.
     - `$patternToSearch` (`string`) &mdash;
        The regex pattern to use.
     - `$invertedMatch` (`bool`) &mdash;
