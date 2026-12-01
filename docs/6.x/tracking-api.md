@@ -320,7 +320,7 @@ The HTTP status code of a tracking request tells whether it was tracked and whet
 | `400` | The request is invalid, eg an unknown site, a malformed parameter, a custom timestamp (`cdt`) outside the allowed range, or a parameter that requires a valid `token_auth`. | No |
 | `401`, `403` | The `token_auth` of a bulk request is missing or lacks the required access (see [Bulk tracking responses](#bulk-tracking-responses)), or a plugin rejected the request. | No, fix the `token_auth` first |
 | Other `4xx` | A plugin rejected the request, eg `404`, or `429` for a rate limit. | Only for `408` and `429`, after a delay |
-| `500` | A server error. The error is logged in the [configured log writers](#debugging-the-tracker). | Yes, after a delay |
+| `500` | A server error. The error is logged in PHP's error log and the [configured log writers](#debugging-the-tracker). | Yes, after a delay |
 | `503` | Matomo isn't installed yet, or tracking is disabled (`[Tracker] record_statistics = 0`). | Yes, after a delay |
 
 A tracking pixel (a `GET` request without `send_image=0`) is answered with the tracking image even when it fails, so it doesn't show a broken image. Other failed requests can have an empty or a plain text body, so check the status code rather than the body. Bulk requests are answered with JSON, see [Bulk tracking responses](#bulk-tracking-responses).
@@ -353,7 +353,7 @@ Since Matomo 3.10 to enable the profiling of SQL queries you additionally need t
     * If the requests are triggered from your app or software directly, you can output or log the output of tracking requests and to view the debug messages.
     * You can also [log messages to file or database](https://matomo.org/faq/troubleshooting/faq_115/) (requires at least Matomo 2.15.0).
 
-Server errors of tracking requests (answered with status code `500`) are logged in the log writers configured in `[log] log_writers`. Outside the tracker debug mode, tracking requests can't use the `screen` writer, so with the default configuration (`log_writers[] = screen`) Matomo doesn't log these errors anywhere. PHP still logs fatal errors in its own error log. To see the errors, add a `file`, `errorlog` or `syslog` writer. Since Matomo 6.1, Matomo no longer writes tracker errors to PHP's error log in addition, and error log records of tracking requests no longer include the request's query string as context, as it holds visitor data.
+Server errors of tracking requests (answered with a `5xx` status code) are written to PHP's error log, with sensitive values such as the database password masked, and logged in the log writers configured in `[log] log_writers`. Outside the tracker debug mode, tracking requests can't use the `screen` writer, so with the default configuration (`log_writers[] = screen`) PHP's error log is the only place they show up. To find them in Matomo's own log as well, add a `file` or `syslog` writer. Since Matomo 6.1, requests rejected with a `4xx` status code are no longer written to PHP's error log; they're only logged at `DEBUG` level. Error log records of tracking requests also no longer include the request's query string as context, as it holds visitor data.
 
 If you receive too many tracking requests and the log gets spammed by these requests or if you want to only debug some specific requests you can alternatively enable `debug_on_demand` in `config.ini.php`:
 
