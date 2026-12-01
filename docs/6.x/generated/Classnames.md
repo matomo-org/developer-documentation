@@ -68,6 +68,7 @@
 ## Date
 ## Db
 ## DbHelper
+## Development
 ## Exception\DI\DependencyException
 ## Exception\DI\NotFoundException
 ## Exception\InvalidRequestParameterException

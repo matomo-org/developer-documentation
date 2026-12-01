@@ -14,11 +14,13 @@ The class defines the following methods:
 
 - [`prefixTable()`](#prefixtable) &mdash; Returns a prefixed table name.
 - [`unprefixTable()`](#unprefixtable) &mdash; Removes the prefix from a table name and returns the result.
+- [`isPhpCliMode()`](#isphpclimode) &mdash; Returns true if PHP was invoked from command-line interface (shell).
 - [`sanitizeInputValues()`](#sanitizeinputvalues) &mdash; Sanitizes a string to help avoid XSS vulnerabilities.
 - [`unsanitizeInputValue()`](#unsanitizeinputvalue) &mdash; Unsanitizes a single input value and returns the result.
 - [`unsanitizeInputValues()`](#unsanitizeinputvalues) &mdash; Unsanitizes one or more values and returns the result.
 - [`getRequestVar()`](#getrequestvar) &mdash; Gets a sanitized request parameter by name from the `$_GET` and `$_POST` superglobals.
 - [`getSqlStringFieldsArray()`](#getsqlstringfieldsarray) &mdash; Returns a string with a comma separated list of placeholders for use in an SQL query.
+- [`sendHeader()`](#sendheader) &mdash; Sends an HTTP header, like PHP's header().
 - [`destroy()`](#destroy) &mdash; Marks an orphaned object for garbage collection.
 
 <a name="prefixtable" id="prefixtable"></a>
@@ -56,6 +58,20 @@ option.
 
 - *Returns:*  `string` &mdash;
     The unprefixed table name, eg "log_visit".
+
+<a name="isphpclimode" id="isphpclimode"></a>
+<a name="isPhpCliMode" id="isPhpCliMode"></a>
+### `isPhpCliMode()`
+
+Since Matomo added
+
+Returns true if PHP was invoked from command-line interface (shell).
+
+#### Signature
+
+
+- *Returns:*  `bool` &mdash;
+    True if PHP was invoked from the CLI, or as CGI without a remote address.
 
 <a name="sanitizeinputvalues" id="sanitizeinputvalues"></a>
 <a name="sanitizeInputValues" id="sanitizeInputValues"></a>
@@ -180,6 +196,21 @@ to fill the `IN (.
 
 - *Returns:*  `string` &mdash;
     The placeholder string, e.g. `"?, ?, ?"`.
+
+<a name="sendheader" id="sendheader"></a>
+<a name="sendHeader" id="sendHeader"></a>
+### `sendHeader()`
+
+Sends an HTTP header, like PHP's header(). Does nothing in CLI mode or if the headers were already sent.
+
+#### Signature
+
+-  It accepts the following parameter(s):
+    - `$header` (`string`) &mdash;
+       The header, eg, `'Content-Type: text/html'`.
+    - `$replace` (`bool`) &mdash;
+       Whether to replace an existing header of the same name or not.
+- It does not return anything or a mixed result.
 
 <a name="destroy" id="destroy"></a>
 <a name="destroy" id="destroy"></a>

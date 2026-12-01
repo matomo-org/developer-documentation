@@ -72,6 +72,7 @@ This is a complete list of available classes:
 - [`Date`](Piwik/Date.md) &mdash; Utility class that wraps date/time related PHP functions.
 - [`Db`](Piwik/Db.md) &mdash; Contains SQL related helper functions for Piwik's MySQL database.
 - [`DbHelper`](Piwik/DbHelper.md) &mdash; Contains database related helper functions.
+- [`Development`](Piwik/Development.md) &mdash; Development related checks and tools.
 - [`Exception\DI\DependencyException`](Piwik/Exception/DI/DependencyException.md) &mdash; Thrown when a container entry exists but cannot be created, e.g.
 - [`Exception\DI\NotFoundException`](Piwik/Exception/DI/NotFoundException.md) &mdash; Thrown when no container entry is registered under the requested name.
 - [`Exception\InvalidRequestParameterException`](Piwik/Exception/InvalidRequestParameterException.md) &mdash; Exception for a tracking request with an invalid parameter value.
