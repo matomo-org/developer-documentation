@@ -886,7 +886,7 @@ Callback Signature:
 
 ### Archiving.getIdSitesToMarkArchivesAsInvalidated
 
-*Defined in [Piwik/Plugins/PrivacyManager/Model/DataSubjects](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/Model/DataSubjects.php) in line [182](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/Model/DataSubjects.php#L182)*
+*Defined in [Piwik/Plugins/PrivacyManager/Model/DataSubjects](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/Model/DataSubjects.php) in line [195](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/Model/DataSubjects.php#L195)*
 
 
 
@@ -1821,7 +1821,7 @@ Usages:
 
 ### CustomJsTracker.updateTracker
 
-*Defined in [Piwik/Plugins/PrivacyManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/API.php) in line [685](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/API.php#L685)*
+*Defined in [Piwik/Plugins/PrivacyManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/API.php) in line [682](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/API.php#L682)*
 
 
 
@@ -3211,7 +3211,7 @@ Usages:
 
 ### PrivacyManager.compliancePolicySettingsUpdated
 
-*Defined in [Piwik/Plugins/PrivacyManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/API.php) in line [1273](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/API.php#L1273)*
+*Defined in [Piwik/Plugins/PrivacyManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/API.php) in line [1270](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/API.php#L1270)*
 
 
 
@@ -3221,7 +3221,7 @@ Callback Signature:
 
 ### PrivacyManager.consentAwareAnalyticsUpdated
 
-*Defined in [Piwik/Plugins/PrivacyManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/API.php) in line [1195](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/API.php#L1195)*
+*Defined in [Piwik/Plugins/PrivacyManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/API.php) in line [1192](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/API.php#L1192)*
 
 
 
@@ -3231,7 +3231,7 @@ Callback Signature:
 
 ### PrivacyManager.deleteDataSubjects
 
-*Defined in [Piwik/Plugins/PrivacyManager/Model/DataSubjects](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/Model/DataSubjects.php) in line [163](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/Model/DataSubjects.php#L163)*
+*Defined in [Piwik/Plugins/PrivacyManager/Model/DataSubjects](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/Model/DataSubjects.php) in line [176](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/Model/DataSubjects.php#L176)*
 
 Lets you delete data subjects to make your plugin GDPR compliant. This can be useful if you have developed a plugin which stores any data for visits but doesn't
 use any core logic to store this data. If core API's are used, for example log tables, then the data may
@@ -3256,7 +3256,7 @@ Callback Signature:
 
 ### PrivacyManager.deleteDataSubjectsForDeletedSites
 
-*Defined in [Piwik/Plugins/PrivacyManager/Model/DataSubjects](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/Model/DataSubjects.php) in line [101](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/Model/DataSubjects.php#L101)*
+*Defined in [Piwik/Plugins/PrivacyManager/Model/DataSubjects](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/Model/DataSubjects.php) in line [114](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/Model/DataSubjects.php#L114)*
 
 Lets you delete data subjects to make your plugin GDPR compliant. This can be useful if you have developed a plugin which stores any data for specific sites, not bound to a visit but doesn't
 use any core logic to store this data. If core API's are used, for example log tables, then the data may
@@ -3309,7 +3309,7 @@ Usages:
 
 ### PrivacyManager.exportDataSubjects
 
-*Defined in [Piwik/Plugins/PrivacyManager/Model/DataSubjects](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/Model/DataSubjects.php) in line [502](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/Model/DataSubjects.php#L502)*
+*Defined in [Piwik/Plugins/PrivacyManager/Model/DataSubjects](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/Model/DataSubjects.php) in line [515](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/Model/DataSubjects.php#L515)*
 
 Lets you enrich the data export for one or multiple data subjects to make your plugin GDPR compliant. This can be useful if you have developed a plugin which stores any data for visits but doesn't
 use any core logic to store this data. If core API's are used, for example log tables, then the data may
@@ -4690,7 +4690,7 @@ Usages:
 
 ### Template.afterGDPROverviewIntro
 
-*Defined in [Piwik/Plugins/PrivacyManager/Controller](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/Controller.php) in line [121](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/Controller.php#L121)*
+*Defined in [Piwik/Plugins/PrivacyManager/Controller](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/Controller.php) in line [122](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/Controller.php#L122)*
 
 
 
