@@ -126,7 +126,7 @@ On a website using Hybrid Tracking, "reject" and "opt out" mean different things
 | Visitor action | Method | Result |
 |---|---|---|
 | Rejects, or withdraws consent | `forgetConsentGiven()` | Consent stops being reported and the `mtm_measurement_consent` and `mtm_consent` cookies are deleted. Your tracking cookies are left alone, so the visitor keeps their visitor ID: consent to cookies is a separate answer, withdrawn with `forgetCookieConsentGiven()`. The visitor is still measured under the compliance exemption. |
-| Opts out of tracking | `optUserOut()` | Nothing more is measured for this visitor. |
+| Opts out of tracking | `optUserOut()` | Nothing more is measured for this visitor. Matomo's first-party cookies are still written on later page views, and no tracking request is sent — the same as on a website that does not use Hybrid Tracking. |
 | Reverses an opt-out | `forgetUserOptOut()` | Measurement resumes under the compliance exemption. This does not report consent. |
 
 Matomo records consent against the visit. If a visitor withdraws consent part way through a visit, the rest of that visit keeps the consented treatment, and the withdrawal takes full effect from their next visit. The tracker stops reporting consent immediately. Other open windows of the same website stop too when the consent was remembered with `rememberConsentGiven()`; a window where `setConsentGiven()` was called keeps reporting it until it is reloaded.
@@ -155,6 +155,12 @@ Visits are only split this way on a website where a policy restricts something f
 Data withheld before consent is not kept by Matomo, so it cannot be recovered afterwards.
 
 Your visitor's attribution cookie is a separate matter. Hybrid Tracking leaves your cookies as they are, so that cookie is written on the arrival page view, before consent is given, and a conversion in a later visit is credited from it. The request that first carries the consent updates it with the campaign the policy had withheld, so that later conversion is credited to the campaign rather than to the referring website. A referrer stored before consent is sent with the consented requests that follow it; what the policy withholds is still decided per visit on the server.
+
+### What a consenting visitor's counters include
+
+A visit recorded with consent reports the visitor's real visit count, visitor type and time since their first visit, counting the visits they made before they consented. That is the recognition across page views the exemption allows and the reason to keep cookies: without it every visit would look like a first one.
+
+Those counters are not data a compliance policy restricts, and the earlier visits themselves are not revealed — on a website whose policy disables the visits log, only the visits of visitors who gave consent are listed.
 
 ## Where consent is stored
 
