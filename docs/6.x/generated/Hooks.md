@@ -4985,7 +4985,7 @@ Callback Signature:
 
 ### Tracker.end
 
-*Defined in [Piwik/Tracker](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker.php) in line [144](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker.php#L144)*
+*Defined in [Piwik/Tracker](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker.php) in line [145](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker.php#L145)*
 
 
 
@@ -5054,7 +5054,7 @@ Callback Signature:
 
 ### Tracker.isBotRequest
 
-*Defined in [Piwik/Tracker](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker.php) in line [197](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker.php#L197)*
+*Defined in [Piwik/Tracker](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker.php) in line [198](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker.php#L198)*
 
 Allows overwriting the Bot detection done using Device Detector
 Use this event if you want to have a request handled as bot request instead of a normal visit
