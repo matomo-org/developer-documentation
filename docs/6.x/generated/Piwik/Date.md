@@ -45,6 +45,7 @@ Methods
 The class defines the following methods:
 
 - [`factory()`](#factory) &mdash; Creates a new Date instance using a string datetime value.
+- [`factoryInTimezone()`](#factoryintimezone) &mdash; Returns a UTC Date holding the local date and time of the given date string in the given timezone, ie the wall-clock time there rather than the UTC instant.
 - [`getDatetime()`](#getdatetime) &mdash; Returns the current timestamp as a string with the following format: `'YYYY-MM-DD HH:MM:SS'`.
 - [`getHourUTC()`](#gethourutc) &mdash; Returns the current hour in UTC timezone.
 - [`getDateStartUTC()`](#getdatestartutc)
@@ -110,6 +111,28 @@ result will be in UTC.
 - It throws one of the following exceptions:
     - [`Exception`](http://php.net/class.Exception) &mdash; If `$dateString` is in an invalid format or if the time is before
                   Tue, 06 Aug 1991.
+
+<a name="factoryintimezone" id="factoryintimezone"></a>
+<a name="factoryInTimezone" id="factoryInTimezone"></a>
+### `factoryInTimezone()`
+
+Returns a UTC Date holding the local date and time of the given date string in the given timezone, ie the
+wall-clock time there rather than the UTC instant.
+
+Only accepts `'now'`, `'today'`, `'yesterday'`, `'yesterdaySameTime'`, `'lastWeek'`, `'lastMonth'` and
+`'lastYear'` (the last three URL-decoded and case-insensitive, also with a space or hyphen, eg `'last week'`);
+throws for any other string.
+
+#### Signature
+
+-  It accepts the following parameter(s):
+    - `$dateString` (`string`) &mdash;
+       One of the strings above.
+    - `$timezone` (`string`) &mdash;
+       The timezone, eg, `'Europe/Berlin'`.
+
+- *Returns:*  [`Date`](../Piwik/Date.md) &mdash;
+    The date.
 
 <a name="getdatetime" id="getdatetime"></a>
 <a name="getDatetime" id="getDatetime"></a>

@@ -44,7 +44,7 @@ Generates a new dimension metric factory.
       
     - `$semanticType` (`string`|`null`) &mdash;
       
-- It returns a `Piwik\Plugin\ArchivedMetric` value.
+- It returns a [`ArchivedMetric`](../../Piwik/Plugin/ArchivedMetric.md) value.
 
 <a name="createcomputedmetric" id="createcomputedmetric"></a>
 <a name="createComputedMetric" id="createComputedMetric"></a>
@@ -59,7 +59,7 @@ Generates a new dimension metric factory.
       
     - `$aggregation`
       
-- It returns a `Piwik\Plugin\ComputedMetric` value.
+- It returns a [`ComputedMetric`](../../Piwik/Plugin/ComputedMetric.md) value.
 
 <a name="createmetric" id="createmetric"></a>
 <a name="createMetric" id="createMetric"></a>
@@ -70,5 +70,5 @@ Generates a new dimension metric factory.
 -  It accepts the following parameter(s):
     - `$aggregation`
       
-- It returns a `Piwik\Plugin\ArchivedMetric` value.
+- It returns a [`ArchivedMetric`](../../Piwik/Plugin/ArchivedMetric.md) value.
 

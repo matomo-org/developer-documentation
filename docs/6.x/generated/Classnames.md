@@ -6,6 +6,7 @@
 ## ArchiveProcessor
 ## ArchiveProcessor\Parameters
 ## ArchiveProcessor\Record
+## ArchiveProcessor\RecordBuilder
 ## Archive\ArchiveInvalidator
 ## AuthResult
 ## Auth\Password
@@ -26,6 +27,7 @@
 ## Config
 ## Container\StaticContainer
 ## DI
+## DataAccess\ArchivingDbAdapter
 ## DataAccess\LogAggregator
 ## DataTable
 ## DataTable\BaseFilter
@@ -101,12 +103,19 @@
 ## Notification\Manager
 ## Option
 ## Period
+## Period\Day
+## Period\Factory
+## Period\Month
 ## Period\Range
+## Period\Week
+## Period\Year
 ## Piwik
 ## Plugin
 ## Plugin\API
 ## Plugin\AggregatedMetric
+## Plugin\ArchivedMetric
 ## Plugin\Archiver
+## Plugin\ComputedMetric
 ## Plugin\Controller
 ## Plugin\ControllerAdmin
 ## Plugin\Dimension\ActionDimension

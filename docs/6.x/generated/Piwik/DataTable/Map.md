@@ -84,7 +84,9 @@ Returns the number of DataTables in this DataTable\Map.
 
 #### Signature
 
-- It returns a `int` value.
+
+- *Returns:*  `int` &mdash;
+    The number of rows or tables.
 
 <a name="queuefilter" id="queuefilter"></a>
 <a name="queueFilter" id="queueFilter"></a>
@@ -97,10 +99,10 @@ See [DataTable::queueFilter()](/api-reference/Piwik/DataTable#queuefilter) for m
 #### Signature
 
 -  It accepts the following parameter(s):
-    - `$className` (`string`|[`Closure`](http://php.net/class.Closure)) &mdash;
-       Filter name, eg. `'Limit'` or a Closure.
+    - `$className` (`string`|`callable`) &mdash;
+       The class name of the filter, eg. `'Limit'`, or a closure or array callable; a string is always used as a class name.
     - `$parameters` (`array`) &mdash;
-       Filter parameters, eg. `array(50, 10)`.
+       The parameters to give to the filter.
 - It does not return anything or a mixed result.
 
 <a name="applyqueuedfilters" id="applyqueuedfilters"></a>
@@ -122,10 +124,10 @@ Apply a filter to all tables contained by this instance.
 #### Signature
 
 -  It accepts the following parameter(s):
-    - `$className` (`string`|[`Closure`](http://php.net/class.Closure)) &mdash;
-       Name of filter class or a Closure.
+    - `$className` (`string`|`callable`) &mdash;
+       The class name of the filter, eg. `'Sort'`, or a closure or array callable; a string is always used as a class name.
     - `$parameters` (`array`) &mdash;
-       Parameters to pass to the filter.
+       The parameters to give to the filter.
 - It does not return anything or a mixed result.
 
 <a name="multifilter" id="multifilter"></a>
@@ -146,13 +148,13 @@ for that parameter.
 #### Signature
 
 -  It accepts the following parameter(s):
-    - `$otherTables` (`Piwik\DataTable\(Map`|`Piwik\DataTable\null)`) &mdash;
-       Other tables to invoke $filter with.
+    - `$otherTables` (`array`) &mdash;
+       The other tables to pass to the filter.
     - `$filter` (`callable`) &mdash;
-       A function like `function (DataTable $thisTable, $otherTable1, $otherTable2, ...) {}`.
+       A function like `function (DataTable $thisTable, $otherTable1, $otherTable2) {}`.
 
-- *Returns:*  `mixed[]` &mdash;
-    The return value of each `multiFilter()` call made on child tables, indexed by the keys in this Map instance.
+- *Returns:*  `mixed` &mdash;
+    The result of `$filter`, or for a Map an array of the results indexed by table label.
 
 <a name="filtersubtables" id="filtersubtables"></a>
 <a name="filterSubtables" id="filterSubtables"></a>
@@ -231,8 +233,8 @@ Returns the first element in the Map's array.
 #### Signature
 
 
-- *Returns:*  [`DataTable`](../../Piwik/DataTable.md)|[`Map`](../../Piwik/DataTable/Map.md)|`false` &mdash;
-    
+- *Returns:*  [`Row`](../../Piwik/DataTable/Row.md)|[`DataTable`](../../Piwik/DataTable.md)|[`Map`](../../Piwik/DataTable/Map.md)|`false` &mdash;
+    `false` if there is none.
 
 <a name="getlastrow" id="getlastrow"></a>
 <a name="getLastRow" id="getLastRow"></a>
@@ -281,7 +283,9 @@ of this DataTable\Map).
 
 #### Signature
 
-- It returns a `string` value.
+
+- *Returns:*  `string` &mdash;
+    The string representation.
 
 <a name="enablerecursivesort" id="enablerecursivesort"></a>
 <a name="enableRecursiveSort" id="enableRecursiveSort"></a>
@@ -318,9 +322,9 @@ See DataTable::renameColumn().
 
 -  It accepts the following parameter(s):
     - `$oldName` (`string`) &mdash;
-      
+       The old column name.
     - `$newName` (`string`) &mdash;
-      
+       The new column name.
 - It does not return anything or a mixed result.
 
 <a name="deletecolumns" id="deletecolumns"></a>
@@ -334,10 +338,10 @@ See DataTable::deleteColumns().
 #### Signature
 
 -  It accepts the following parameter(s):
-    - `$columns` (`Piwik\DataTable\list&lt;string`|`Piwik\DataTable\int&gt;`) &mdash;
-       The columns to delete.
+    - `$columns` (`Piwik\DataTable\array&lt;string`|`Piwik\DataTable\int&gt;`) &mdash;
+       The names of the columns to delete.
     - `$deleteRecursiveInSubtables` (`bool`) &mdash;
-       This param is currently not used.
+       Has no effect; subtables are always processed.
 - It does not return anything or a mixed result.
 
 <a name="deleterow" id="deleterow"></a>
@@ -349,8 +353,8 @@ Deletes a table from the array of DataTables.
 #### Signature
 
 -  It accepts the following parameter(s):
-    - `$id` (`string`) &mdash;
-       The label associated with DataTable.
+    - `$id` (`int`|`string`) &mdash;
+       The row ID or table label.
 - It does not return anything or a mixed result.
 
 <a name="deletecolumn" id="deletecolumn"></a>
@@ -367,7 +371,7 @@ Deletes the given column in every contained DataTable.
 
 -  It accepts the following parameter(s):
     - `$name` (`string`|`int`) &mdash;
-      
+       The column name.
 - It does not return anything or a mixed result.
 
 <a name="getcolumn" id="getcolumn"></a>
@@ -379,9 +383,11 @@ Returns the array containing all column values in all contained DataTables for t
 #### Signature
 
 -  It accepts the following parameter(s):
-    - `$name` (`string`) &mdash;
+    - `$name` (`string`|`int`) &mdash;
        The column name.
-- It returns a `array` value.
+
+- *Returns:*  `array` &mdash;
+    The column values.
 
 <a name="mergechildren" id="mergechildren"></a>
 <a name="mergeChildren" id="mergeChildren"></a>
@@ -504,10 +510,10 @@ Delete row metadata by name in every row.
 #### Signature
 
 -  It accepts the following parameter(s):
-    - `$name`
-      
+    - `$name` (`string`) &mdash;
+       The metadata name.
     - `$deleteRecursiveInSubtables` (`bool`) &mdash;
-      
+       Has no effect; subtables are always processed.
 - It does not return anything or a mixed result.
 
 <a name="getcolumns" id="getcolumns"></a>
@@ -518,7 +524,9 @@ See DataTable::getColumns().
 
 #### Signature
 
-- It returns a `array` value.
+
+- *Returns:*  `array` &mdash;
+    The column names.
 
 <a name="setasbuiltwithoutarchives" id="setasbuiltwithoutarchives"></a>
 <a name="setAsBuiltWithoutArchives" id="setAsBuiltWithoutArchives"></a>

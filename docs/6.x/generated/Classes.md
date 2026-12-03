@@ -10,6 +10,7 @@ This is a complete list of available classes:
 - [`ArchiveProcessor`](Piwik/ArchiveProcessor.md) &mdash; Used by [Archiver](/api-reference/Piwik/Plugin/Archiver) instances to insert and aggregate archive data.
 - [`ArchiveProcessor\Parameters`](Piwik/ArchiveProcessor/Parameters.md) &mdash; Contains the analytics parameters for the reports that are currently being archived.
 - [`ArchiveProcessor\Record`](Piwik/ArchiveProcessor/Record.md)
+- [`ArchiveProcessor\RecordBuilder`](Piwik/ArchiveProcessor/RecordBuilder.md) &mdash; Inherit from this class to define archiving logic for one or more records.
 - [`Archive\ArchiveInvalidator`](Piwik/Archive/ArchiveInvalidator.md) &mdash; Service that can be used to invalidate archives or add archive references to a list so they will be invalidated later.
 - [`AuthResult`](Piwik/AuthResult.md) &mdash; Authentication result.
 - [`Auth\Password`](Piwik/Auth/Password.md) &mdash; Main class to handle actions related to password hashing and verification.
@@ -30,6 +31,7 @@ This is a complete list of available classes:
 - [`Config`](Piwik/Config.md) &mdash; Singleton that provides read & write access to Piwik's INI configuration.
 - [`Container\StaticContainer`](Piwik/Container/StaticContainer.md) &mdash; Static access to the DI container.
 - [`DI`](Piwik/DI.md) &mdash; Proxy class for using DI related methods
+- [`DataAccess\ArchivingDbAdapter`](Piwik/DataAccess/ArchivingDbAdapter.md) &mdash; Wraps a database adapter for archiving queries.
 - [`DataAccess\LogAggregator`](Piwik/DataAccess/LogAggregator.md) &mdash; Contains methods that calculate metrics by aggregating log data (visits, actions, conversions, ecommerce items).
 - [`DataTable`](Piwik/DataTable.md) &mdash; The primary data structure used to store analytics data in Piwik.
 - [`DataTable\BaseFilter`](Piwik/DataTable/BaseFilter.md) &mdash; A filter is set of logic that manipulates a DataTable.
@@ -105,12 +107,19 @@ This is a complete list of available classes:
 - [`Notification\Manager`](Piwik/Notification/Manager.md) &mdash; Posts and removes UI notifications (see [Notification](/api-reference/Piwik/Notification) to learn more).
 - [`Option`](Piwik/Option.md) &mdash; Convenient key-value storage for user specified options and temporary data that needs to be persisted beyond one request.
 - [`Period`](Piwik/Period.md) &mdash; Date range representation.
+- [`Period\Day`](Piwik/Period/Day.md) &mdash; Represents a single day period.
+- [`Period\Factory`](Piwik/Period/Factory.md) &mdash; Creates Period instances using the values used for the 'period' and 'date' query parameters.
+- [`Period\Month`](Piwik/Period/Month.md) &mdash; Represents a single month period.
 - [`Period\Range`](Piwik/Period/Range.md) &mdash; Arbitrary date range representation.
+- [`Period\Week`](Piwik/Period/Week.md) &mdash; Represents a single week period.
+- [`Period\Year`](Piwik/Period/Year.md) &mdash; Represents a single year period.
 - [`Piwik`](Piwik/Piwik.md) &mdash; Main piwik helper class.
 - [`Plugin`](Piwik/Plugin.md) &mdash; Base class of all Plugin Descriptor classes.
 - [`Plugin\API`](Piwik/Plugin/API.md) &mdash; The base class of all API singletons.
 - [`Plugin\AggregatedMetric`](Piwik/Plugin/AggregatedMetric.md) &mdash; Base type for metric metadata classes that describe aggregated metrics.
+- [`Plugin\ArchivedMetric`](Piwik/Plugin/ArchivedMetric.md) &mdash; Represents a metric that is calculated from a dimension column when archiving, eg, a count or sum of a log table column.
 - [`Plugin\Archiver`](Piwik/Plugin/Archiver.md) &mdash; The base class that should be extended by plugins that compute their own analytics data.
+- [`Plugin\ComputedMetric`](Piwik/Plugin/ComputedMetric.md) &mdash; Represents a metric computed from two other metrics, eg, an average or a rate.
 - [`Plugin\Controller`](Piwik/Plugin/Controller.md) &mdash; Base class of all plugin Controllers.
 - [`Plugin\ControllerAdmin`](Piwik/Plugin/ControllerAdmin.md) &mdash; Base class of plugin controllers that provide administrative functionality.
 - [`Plugin\Dimension\ActionDimension`](Piwik/Plugin/Dimension/ActionDimension.md) &mdash; Defines a new action dimension that records any information during tracking for each action.

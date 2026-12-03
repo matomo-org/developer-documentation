@@ -66,6 +66,6 @@ Removes one or more metrics from the metrics list.
     - `$metricName` (`string`) &mdash;
       
 
-- *Returns:*  [`Metric`](../../Piwik/Plugin/Metric.md)|`Piwik\Plugin\ArchivedMetric`|`null` &mdash;
+- *Returns:*  [`Metric`](../../Piwik/Plugin/Metric.md)|[`ArchivedMetric`](../../Piwik/Plugin/ArchivedMetric.md)|`null` &mdash;
     
 

@@ -56,7 +56,7 @@ _Note: A dimension is essentially the same as a **GROUP BY** field._
 
     // get metrics for ecommerce conversions for each country
     $query = $logAggregator->queryConversionsByDimension(
-        $dimensions = array('log_conversion.location_country'),
+        $dimensions = array('location_country'),
         $where = 'log_conversion.idgoal = 0', // 0 is the special ecommerceOrder idGoal value in the table
 
         // also calculate average tax and max shipping per country
@@ -84,10 +84,54 @@ Methods
 
 The class defines the following methods:
 
+- [`generateQuery()`](#generatequery) &mdash; Generates a SQL query from the supplied parameters.
 - [`queryVisitsByDimension()`](#queryvisitsbydimension) &mdash; Executes and returns a query aggregating visit logs, optionally grouping by some dimension.
+- [`getWhereStatement()`](#getwherestatement) &mdash; Returns a `WHERE` condition limiting a log table to the datetime range and sites being archived.
+- [`getGeneralQueryBindParams()`](#getgeneralquerybindparams) &mdash; Returns general bind parameters for all log aggregation queries.
 - [`queryEcommerceItems()`](#queryecommerceitems) &mdash; Executes and returns a query aggregating ecommerce item data (everything stored in the **log\_conversion\_item** table) and returns a DB statement that can be used to iterate over the result
 - [`queryActionsByDimension()`](#queryactionsbydimension) &mdash; Executes and returns a query aggregating action data (everything in the log_action table) and returns a DB statement that can be used to iterate over the result
+- [`queryConversionsByDimension()`](#queryconversionsbydimension) &mdash; Executes a query aggregating conversion data (everything in the **log_conversion** table) and returns a DB statement that can be used to iterate over the result.
 - [`getSelectsFromRangedColumn()`](#getselectsfromrangedcolumn) &mdash; Creates and returns an array of SQL `SELECT` expressions that will each count how many rows have a column whose value is within a certain range.
+- [`getDb()`](#getdb) &mdash; Returns the database adapter to run archiving queries with.
+
+<a name="generatequery" id="generatequery"></a>
+<a name="generateQuery" id="generateQuery"></a>
+### `generateQuery()`
+
+Generates a SQL query from the supplied parameters. The active segment, and the joins it needs,
+are added to the query.
+
+During archiving with `[General] enable_segments_cache` enabled, a non-empty segment is instead applied by
+creating and filling a temporary table of the matching visits, which is joined into the query.
+
+A table in `$from` may set `useIndex` to add a `USE INDEX` hint; it only applies to the table that comes first
+in the join, so it has no effect when the temporary segment table is joined first.
+
+#### Signature
+
+-  It accepts the following parameter(s):
+    - `$select` (`string`) &mdash;
+       The `SELECT` clause, without the keyword.
+    - `$from` (`string`|`Piwik\DataAccess\array&lt;string`|`Piwik\DataAccess\array{table:`) &mdash;
+       string, tableAlias?: string, join?: string, joinOn?: string, useIndex?: string}> $from The table to select from or a list of tables to join.
+    - `$where` (`string`) &mdash;
+       The `WHERE` clause, without the keyword. It must start with the condition returned by [getWhereStatement()](/api-reference/Piwik/DataAccess/LogAggregator#getwherestatement), as this method supplies the bind values for it.
+    - `$groupBy` (`string`|`false`) &mdash;
+       The `GROUP BY` clause, without the keywords, or `false` for none.
+    - `$orderBy` (`string`|`false`) &mdash;
+       The `ORDER BY` clause, without the keywords, or `false` for none.
+    - `$limit` (`int`) &mdash;
+       The maximum number of rows, or `0` for no limit.
+    - `$offset` (`int`) &mdash;
+       The number of rows to skip. Only applies when `$limit` is greater than `0`.
+    - `$withRollup` (`bool`) &mdash;
+       Whether to add `WITH ROLLUP` to the `GROUP BY` clause. Ignored when the query has to be wrapped in a subselect, eg when another table is joined to `log_visit` or the segment requires it.
+
+- *Returns:*  `Piwik\DataAccess\array{sql:` &mdash;
+    string, bind: array<scalar>} The SQL and the values to bind to it.
+- It throws one of the following exceptions:
+    - [`Piwik\Exception\DI\DependencyException`](../../Piwik/Exception/DI/DependencyException.md)
+    - [`Piwik\Exception\DI\NotFoundException`](../../Piwik/Exception/DI/NotFoundException.md)
 
 <a name="queryvisitsbydimension" id="queryvisitsbydimension"></a>
 <a name="queryVisitsByDimension" id="queryVisitsByDimension"></a>
@@ -142,6 +186,43 @@ _Note: The metrics returned by this query can be customized by the `$metrics` pa
     A Zend_Db_Statement if `$rankingQuery` isn't supplied, otherwise the result of
               [RankingQuery::execute()](/api-reference/Piwik/RankingQuery#execute). Read [this](/api-reference/Piwik/DataAccess/LogAggregator#queryvisitsbydimension)
               to see what aggregate data is calculated by the query.
+
+<a name="getwherestatement" id="getwherestatement"></a>
+<a name="getWhereStatement" id="getWhereStatement"></a>
+### `getWhereStatement()`
+
+Returns a `WHERE` condition limiting a log table to the datetime range and sites being archived.
+
+The condition contains two datetime placeholders followed by one placeholder per site, in the order
+of [getGeneralQueryBindParams()](/api-reference/Piwik/DataAccess/LogAggregator#getgeneralquerybindparams). `$extraWhere` is passed through `sprintf()` with the table name
+as both arguments, so it may contain at most two `%s` placeholders, which are replaced by the table name, and
+a literal `%` must be written `%%`.
+
+#### Signature
+
+-  It accepts the following parameter(s):
+    - `$tableName` (`string`) &mdash;
+       The log table name.
+    - `$datetimeField` (`string`) &mdash;
+       The datetime column of the table.
+    - `$extraWhere` (`string`|`false`) &mdash;
+       An additional condition, or `false` for none.
+
+- *Returns:*  `string` &mdash;
+    The `WHERE` condition, without the keyword.
+
+<a name="getgeneralquerybindparams" id="getgeneralquerybindparams"></a>
+<a name="getGeneralQueryBindParams" id="getGeneralQueryBindParams"></a>
+### `getGeneralQueryBindParams()`
+
+Returns general bind parameters for all log aggregation queries. This includes the datetime
+start of entities, datetime end of entities and IDs of all sites.
+
+#### Signature
+
+
+- *Returns:*  `Piwik\DataAccess\array&lt;int,` &mdash;
+    string|int> The start datetime, end datetime and site IDs.
 
 <a name="queryecommerceitems" id="queryecommerceitems"></a>
 <a name="queryEcommerceItems" id="queryEcommerceItems"></a>
@@ -229,6 +310,68 @@ _Note: The metrics calculated by this query can be customized by the `$metrics` 
               [RankingQuery::execute()](/api-reference/Piwik/RankingQuery#execute). Read [this](#queryEcommerceItems-result-set)
               to see what aggregate data is calculated by the query.
 
+<a name="queryconversionsbydimension" id="queryconversionsbydimension"></a>
+<a name="queryConversionsByDimension" id="queryConversionsByDimension"></a>
+### `queryConversionsByDimension()`
+
+Executes a query aggregating conversion data (everything in the **log_conversion** table) and returns
+a DB statement that can be used to iterate over the result.
+
+<a name="queryConversionsByDimension-result-set"></a>
+**Result Set**
+
+Each row of the result set represents an aggregated group of conversions of one goal: rows are always grouped
+by `idgoal` first, then by `$dimensions`. The following columns are in each aggregate row:
+
+- **\Piwik\Metrics::INDEX\_GOAL\_NB\_CONVERSIONS**: The total number of conversions in this aggregate
+  group.
+- **\Piwik\Metrics::INDEX\_GOAL\_NB\_VISITS\_CONVERTED**: The total number of visits during which these
+  conversions were converted.
+- **\Piwik\Metrics::INDEX\_GOAL\_REVENUE**: The total revenue generated by these conversions. This value
+  includes the revenue from individual ecommerce items.
+- **\Piwik\Metrics::INDEX\_GOAL\_ECOMMERCE\_REVENUE\_SUBTOTAL**: The total cost of all ecommerce items sold
+  within these conversions. This value does not include tax, shipping or any applied discount.
+- **\Piwik\Metrics::INDEX\_GOAL\_ECOMMERCE\_REVENUE\_TAX**: The total tax applied to every transaction in
+  these conversions.
+- **\Piwik\Metrics::INDEX\_GOAL\_ECOMMERCE\_REVENUE\_SHIPPING**: The total shipping cost for every
+  transaction in these conversions.
+- **\Piwik\Metrics::INDEX\_GOAL\_ECOMMERCE\_REVENUE\_DISCOUNT**: The total discount applied to every
+  transaction in these conversions.
+- **\Piwik\Metrics::INDEX\_GOAL\_ECOMMERCE\_ITEMS**: The total number of ecommerce items in these
+  conversions.
+
+The four `INDEX_GOAL_ECOMMERCE_REVENUE_*` metrics only apply to ecommerce orders
+(\Piwik\Tracker\GoalManager::IDGOAL\_ORDER), and `INDEX_GOAL_ECOMMERCE_ITEMS` to orders and abandoned
+carts (\Piwik\Tracker\GoalManager::IDGOAL\_CART).
+
+Additional data can be selected through the `$additionalSelects` parameter.
+
+_Note: By default this method queries the **log_conversion** table, but additional tables can be
+joined via the `$extraFrom` parameter._
+
+#### Signature
+
+-  It accepts the following parameter(s):
+    - `$dimensions` (`Piwik\DataAccess\array&lt;string&gt;`) &mdash;
+       The fields or SQL expressions to group the conversions by, in addition to `idgoal`. A string key is used as the column alias, eg `['label' => 'log_conversion.location_country']`; without a key, the field as given is the alias.
+    - `$where` (`false`|`string`) &mdash;
+       An additional condition for the `WHERE` clause, or `false` for none. It is passed to [getWhereStatement()](/api-reference/Piwik/DataAccess/LogAggregator#getwherestatement) as `$extraWhere` and appended with `AND` without parentheses.
+    - `$additionalSelects` (`array`) &mdash;
+       Additional `SELECT` fields that are not included in the group by clause. These can be aggregate expressions, eg, `SUM(somecol)`.
+    - `$extraFrom` (`array`) &mdash;
+       Additional tables or joins for the `FROM` clause, in the format of the `$from` list of [generateQuery()](/api-reference/Piwik/DataAccess/LogAggregator#generatequery).
+    - `$rankingQuery` ([`RankingQuery`](../../Piwik/RankingQuery.md)|`null`|`false`) &mdash;
+       A pre-configured ranking query to limit the result, or `false` for none. The conversion metrics are added to it as summed columns.
+    - `$rankingQueryGenerate` (`bool`) &mdash;
+       Only used with `$rankingQuery`: if `true`, the ranking query SQL is run through [getDb()](/api-reference/Piwik/DataAccess/LogAggregator#getdb) and its statement returned; if `false`, the result of [RankingQuery::execute()](/api-reference/Piwik/RankingQuery#execute) is returned.
+    - `$forceSiteDateIndex` (`bool`) &mdash;
+       Whether to add a `USE INDEX (index_idsite_datetime)` hint for log_conversion, for when MySQL does not choose that index by itself. It has no effect when the segment is applied through the temporary segment table.
+
+- *Returns:*  `Zend_Db_Statement`|`array` &mdash;
+    A statement to iterate over the rows, or the array returned by
+                                 [RankingQuery::execute()](/api-reference/Piwik/RankingQuery#execute) when `$rankingQuery` is set and
+                                 `$rankingQueryGenerate` is `false`.
+
 <a name="getselectsfromrangedcolumn" id="getselectsfromrangedcolumn"></a>
 <a name="getSelectsFromRangedColumn" id="getSelectsFromRangedColumn"></a>
 ### `getSelectsFromRangedColumn()`
@@ -292,4 +435,17 @@ in one of the query... methods (for example [queryVisitsByDimension()](/api-refe
                   'sum(case when log_visit.visit_total_actions > 2 then 1 else 0 end) as vta1'
               )
               ```
+
+<a name="getdb" id="getdb"></a>
+<a name="getDb" id="getDb"></a>
+### `getDb()`
+
+Returns the database adapter to run archiving queries with. It uses the reader database if one is
+configured.
+
+#### Signature
+
+
+- *Returns:*  [`ArchivingDbAdapter`](../../Piwik/DataAccess/ArchivingDbAdapter.md) &mdash;
+    The database adapter for archiving queries.
 
