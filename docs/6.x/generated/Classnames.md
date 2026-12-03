@@ -253,6 +253,12 @@
 ## Singleton
 ## Site
 ## SiteContentDetector
+## Tracker\Cache
+## Tracker\LogTable
+## Tracker\Request
+## Tracker\RequestProcessor
+## Tracker\Visit\VisitProperties
+## Tracker\Visitor
 ## Translation\Translator
 ## Updater
 ## Updater\Migration

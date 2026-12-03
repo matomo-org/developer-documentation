@@ -4891,7 +4891,7 @@ Callback Signature:
 
 ### Tracker.Cache.getSiteAttributes
 
-*Defined in [Piwik/Tracker/Cache](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker/Cache.php) in line [135](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker/Cache.php#L135)*
+*Defined in [Piwik/Tracker/Cache](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker/Cache.php) in line [137](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker/Cache.php#L137)*
 
 Triggered to get the attributes of a site entity that might be used by the
 Tracker. Plugins add new site attributes for use in other tracking events must
@@ -5084,7 +5084,7 @@ Callback Signature:
                        to `false`. Event subscribers should set it to `true` in
                        order to exclude the request.
 
-- \Request `$request` The request object which contains all of the request's information
+- [Request](/api-reference/Piwik/Tracker/Request) `$request` The request object which contains all of the request's information
 
 Usages:
 
@@ -5126,7 +5126,7 @@ Usages:
 
 ### Tracker.Request.getIdSite
 
-*Defined in [Piwik/Tracker/Request](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker/Request.php) in line [680](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker/Request.php#L680)*
+*Defined in [Piwik/Tracker/Request](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker/Request.php) in line [716](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker/Request.php#L716)*
 
 Triggered when obtaining the ID of the site we are tracking a visit for. This event can be used to change the site ID so data is tracked for a different
 website.
@@ -5144,7 +5144,7 @@ Callback Signature:
 
 ### Tracker.setTrackerCacheGeneral
 
-*Defined in [Piwik/Tracker/Cache](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker/Cache.php) in line [216](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker/Cache.php#L216)*
+*Defined in [Piwik/Tracker/Cache](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker/Cache.php) in line [218](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker/Cache.php#L218)*
 
 Triggered before the [general tracker cache](/guides/all-about-tracking#the-tracker-cache)
 is saved to disk. This event can be used to add extra content to the cache. Data that is used during tracking but is expensive to compute/query should be

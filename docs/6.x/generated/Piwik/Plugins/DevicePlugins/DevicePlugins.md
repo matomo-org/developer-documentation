@@ -31,6 +31,7 @@ The class defines the following methods:
 - [`schedulePluginReArchiving()`](#schedulepluginrearchiving) &mdash; Schedules re-archiving of this plugin's reports from when this plugin was last deactivated to now. Inherited from [`Plugin`](../../../Piwik/Plugin.md)
 - [`getPluginNameFromBacktrace()`](#getpluginnamefrombacktrace) &mdash; Extracts the plugin name from a backtrace array. Inherited from [`Plugin`](../../../Piwik/Plugin.md)
 - [`getPluginNameFromNamespace()`](#getpluginnamefromnamespace) &mdash; Extracts the plugin name from a namespace name or a fully qualified class name. Inherited from [`Plugin`](../../../Piwik/Plugin.md)
+- [`isTrackerPlugin()`](#istrackerplugin) &mdash; Override this method in your plugin class if you want your plugin to be loaded during tracking. Inherited from [`Plugin`](../../../Piwik/Plugin.md)
 - [`getPluginLastActivationTime()`](#getpluginlastactivationtime) Inherited from [`Plugin`](../../../Piwik/Plugin.md)
 - [`getPluginLastDeactivationTime()`](#getpluginlastdeactivationtime) Inherited from [`Plugin`](../../../Piwik/Plugin.md)
 - [`getChanges()`](#getchanges) &mdash; Get all changes for this plugin Inherited from [`Plugin`](../../../Piwik/Plugin.md)
@@ -358,6 +359,22 @@ if we can't find one.
 
 - *Returns:*  `string`|`false` &mdash;
     
+
+<a name="istrackerplugin" id="istrackerplugin"></a>
+<a name="isTrackerPlugin" id="isTrackerPlugin"></a>
+### `isTrackerPlugin()`
+
+Override this method in your plugin class if you want your plugin to be loaded during tracking.
+
+Plugins that define visit, action or conversion dimensions, or that listen to a `Tracker.*` event or
+to `Request.initAuthenticationObject`, are detected as tracker plugins automatically.
+Override it, for example, if your plugin only provides a [RequestProcessor](/api-reference/Piwik/Tracker/RequestProcessor).
+
+#### Signature
+
+
+- *Returns:*  `bool` &mdash;
+    Return true to load the plugin during tracking requests.
 
 <a name="getpluginlastactivationtime" id="getpluginlastactivationtime"></a>
 <a name="getPluginLastActivationTime" id="getPluginLastActivationTime"></a>

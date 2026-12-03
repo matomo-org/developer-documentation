@@ -112,6 +112,8 @@ This is a complete list of available namespaces:
 - [`Piwik\Settings\FieldConfig`](Piwik/Settings/FieldConfig)
 - [`Piwik\Settings\Measurable`](Piwik/Settings/Measurable)
 - [`Piwik\Settings\Plugin`](Piwik/Settings/Plugin)
+- [`Piwik\Tracker`](Piwik/Tracker)
+- [`Piwik\Tracker\Visit`](Piwik/Tracker/Visit)
 - [`Piwik\Translation`](Piwik/Translation)
 - [`Piwik\Updater`](Piwik/Updater)
 - [`Piwik\Updater\Migration`](Piwik/Updater/Migration)

@@ -574,7 +574,7 @@ those.
 #### Signature
 
 -  It accepts the following parameter(s):
-    - `$request` (`Piwik\Tracker\Request`) &mdash;
+    - `$request` ([`Request`](../../../Piwik/Tracker/Request.md)) &mdash;
       
     - `$action` (`Piwik\Tracker\Action`) &mdash;
       
@@ -605,9 +605,9 @@ any value to the column or return boolan false in case you do not want to save a
 #### Signature
 
 -  It accepts the following parameter(s):
-    - `$request` (`Piwik\Tracker\Request`) &mdash;
+    - `$request` ([`Request`](../../../Piwik/Tracker/Request.md)) &mdash;
       
-    - `$visitor` (`Piwik\Tracker\Visitor`) &mdash;
+    - `$visitor` ([`Visitor`](../../../Piwik/Tracker/Visitor.md)) &mdash;
       
     - `$action` (`Piwik\Tracker\Action`) &mdash;
       

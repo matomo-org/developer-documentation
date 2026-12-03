@@ -100,6 +100,7 @@ The class defines the following methods:
 - [`schedulePluginReArchiving()`](#schedulepluginrearchiving) &mdash; Schedules re-archiving of this plugin's reports from when this plugin was last deactivated to now.
 - [`getPluginNameFromBacktrace()`](#getpluginnamefrombacktrace) &mdash; Extracts the plugin name from a backtrace array.
 - [`getPluginNameFromNamespace()`](#getpluginnamefromnamespace) &mdash; Extracts the plugin name from a namespace name or a fully qualified class name.
+- [`isTrackerPlugin()`](#istrackerplugin) &mdash; Override this method in your plugin class if you want your plugin to be loaded during tracking.
 - [`getPluginLastActivationTime()`](#getpluginlastactivationtime)
 - [`getPluginLastDeactivationTime()`](#getpluginlastdeactivationtime)
 - [`getChanges()`](#getchanges) &mdash; Get all changes for this plugin
@@ -426,6 +427,22 @@ if we can't find one.
 
 - *Returns:*  `string`|`false` &mdash;
     
+
+<a name="istrackerplugin" id="istrackerplugin"></a>
+<a name="isTrackerPlugin" id="isTrackerPlugin"></a>
+### `isTrackerPlugin()`
+
+Override this method in your plugin class if you want your plugin to be loaded during tracking.
+
+Plugins that define visit, action or conversion dimensions, or that listen to a `Tracker.*` event or
+to `Request.initAuthenticationObject`, are detected as tracker plugins automatically.
+Override it, for example, if your plugin only provides a [RequestProcessor](/api-reference/Piwik/Tracker/RequestProcessor).
+
+#### Signature
+
+
+- *Returns:*  `bool` &mdash;
+    Return true to load the plugin during tracking requests.
 
 <a name="getpluginlastactivationtime" id="getpluginlastactivationtime"></a>
 <a name="getPluginLastActivationTime" id="getPluginLastActivationTime"></a>

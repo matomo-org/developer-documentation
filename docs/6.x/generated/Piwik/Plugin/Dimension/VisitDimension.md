@@ -588,9 +588,9 @@ the event "onExistingVisit" is executed. Meaning for each visitor this method is
 #### Signature
 
 -  It accepts the following parameter(s):
-    - `$request` (`Piwik\Tracker\Request`) &mdash;
+    - `$request` ([`Request`](../../../Piwik/Tracker/Request.md)) &mdash;
       
-    - `$visitor` (`Piwik\Tracker\Visitor`) &mdash;
+    - `$visitor` ([`Visitor`](../../../Piwik/Tracker/Visitor.md)) &mdash;
       
     - `$action`
       
@@ -610,9 +610,9 @@ You can overwrite any previous value set by the event `onNewVisit` by implementi
 #### Signature
 
 -  It accepts the following parameter(s):
-    - `$request` (`Piwik\Tracker\Request`) &mdash;
+    - `$request` ([`Request`](../../../Piwik/Tracker/Request.md)) &mdash;
       
-    - `$visitor` (`Piwik\Tracker\Visitor`) &mdash;
+    - `$visitor` ([`Visitor`](../../../Piwik/Tracker/Visitor.md)) &mdash;
       
     - `$action`
       
@@ -633,9 +633,9 @@ current value.
 #### Signature
 
 -  It accepts the following parameter(s):
-    - `$request` (`Piwik\Tracker\Request`) &mdash;
+    - `$request` ([`Request`](../../../Piwik/Tracker/Request.md)) &mdash;
       
-    - `$visitor` (`Piwik\Tracker\Visitor`) &mdash;
+    - `$visitor` ([`Visitor`](../../../Piwik/Tracker/Visitor.md)) &mdash;
       
     - `$action`
       
@@ -657,9 +657,9 @@ created automatically.
 #### Signature
 
 -  It accepts the following parameter(s):
-    - `$request` (`Piwik\Tracker\Request`) &mdash;
+    - `$request` ([`Request`](../../../Piwik/Tracker/Request.md)) &mdash;
       
-    - `$visitor` (`Piwik\Tracker\Visitor`) &mdash;
+    - `$visitor` ([`Visitor`](../../../Piwik/Tracker/Visitor.md)) &mdash;
       
     - `$action`
       
@@ -681,9 +681,9 @@ campaign information for the current action is different from the last.
 #### Signature
 
 -  It accepts the following parameter(s):
-    - `$request` (`Piwik\Tracker\Request`) &mdash;
+    - `$request` ([`Request`](../../../Piwik/Tracker/Request.md)) &mdash;
        The current tracker request information.
-    - `$visitor` (`Piwik\Tracker\Visitor`) &mdash;
+    - `$visitor` ([`Visitor`](../../../Piwik/Tracker/Visitor.md)) &mdash;
        The information for the currently recognized visitor.
     - `$action` (`Piwik\Tracker\Action`|`null`) &mdash;
        The current action information (if any).

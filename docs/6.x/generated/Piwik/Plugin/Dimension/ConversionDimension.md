@@ -571,9 +571,9 @@ Return boolean `false` if you do not want to change the value in some cases.
 #### Signature
 
 -  It accepts the following parameter(s):
-    - `$request` (`Piwik\Tracker\Request`) &mdash;
+    - `$request` ([`Request`](../../../Piwik/Tracker/Request.md)) &mdash;
       
-    - `$visitor` (`Piwik\Tracker\Visitor`) &mdash;
+    - `$visitor` ([`Visitor`](../../../Piwik/Tracker/Visitor.md)) &mdash;
       
     - `$action`
       
@@ -593,9 +593,9 @@ database. Return boolean `false` if you do not want to change the value in some 
 #### Signature
 
 -  It accepts the following parameter(s):
-    - `$request` (`Piwik\Tracker\Request`) &mdash;
+    - `$request` ([`Request`](../../../Piwik/Tracker/Request.md)) &mdash;
       
-    - `$visitor` (`Piwik\Tracker\Visitor`) &mdash;
+    - `$visitor` ([`Visitor`](../../../Piwik/Tracker/Visitor.md)) &mdash;
       
     - `$action`
       
@@ -615,9 +615,9 @@ database. Return boolean `false` if you do not want to change the value in some 
 #### Signature
 
 -  It accepts the following parameter(s):
-    - `$request` (`Piwik\Tracker\Request`) &mdash;
+    - `$request` ([`Request`](../../../Piwik/Tracker/Request.md)) &mdash;
       
-    - `$visitor` (`Piwik\Tracker\Visitor`) &mdash;
+    - `$visitor` ([`Visitor`](../../../Piwik/Tracker/Visitor.md)) &mdash;
       
     - `$action`
       

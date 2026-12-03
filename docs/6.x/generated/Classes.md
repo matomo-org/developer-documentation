@@ -257,6 +257,12 @@ This is a complete list of available classes:
 - [`Singleton`](Piwik/Singleton.md) &mdash; The singleton base class restricts the instantiation of derived classes to one object only.
 - [`Site`](Piwik/Site.md) &mdash; Provides access to individual [site entity](/guides/persistence-and-the-mysql-backend#websites-aka-sites) data (including name, URL, etc.).
 - [`SiteContentDetector`](Piwik/SiteContentDetector.md) &mdash; This class provides detection functions for specific content on a site.
+- [`Tracker\Cache`](Piwik/Tracker/Cache.md) &mdash; Simple cache mechanism used in Tracker to avoid requesting settings from mysql on every request
+- [`Tracker\LogTable`](Piwik/Tracker/LogTable.md) &mdash; Base class for LogTables.
+- [`Tracker\Request`](Piwik/Tracker/Request.md) &mdash; The Request object holding the http parameters for this tracking request.
+- [`Tracker\RequestProcessor`](Piwik/Tracker/RequestProcessor.md) &mdash; Base class for all tracker RequestProcessors.
+- [`Tracker\Visit\VisitProperties`](Piwik/Tracker/Visit/VisitProperties.md) &mdash; Holds temporary data for tracking requests.
+- [`Tracker\Visitor`](Piwik/Tracker/Visitor.md)
 - [`Translation\Translator`](Piwik/Translation/Translator.md) &mdash; Translates messages.
 - [`Updater`](Piwik/Updater.md) &mdash; Load and execute all relevant, incremental update scripts for Piwik core and plugins, and bump the component version numbers for completed updates.
 - [`Updater\Migration`](Piwik/Updater/Migration.md) &mdash; Base class for migrations.
