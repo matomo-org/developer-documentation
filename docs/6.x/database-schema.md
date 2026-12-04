@@ -19,9 +19,9 @@ Did you know? You can [extend the database](/guides/extending-database) with a p
 
 ## Entity diagram
 
-<img src="/img/matomo-entity-diagram.png"/>
+<a href="/img/6.x/matomo-entity-diagram.png"><img src="/img/matomo-entity-diagram.png" alt="Matomo database entity diagram"/></a>
 
-**Note:** This entity diagram was created from Matomo core version 5.1.0. It does not show tables and columns added since then (for example `log_page_view_time`, `archiving_metrics`, `archive_failures`, `plugin_trial_request` and `annotations`). The table descriptions on this page reflect Matomo 6.x and take precedence over the diagram.
+**Note:** This entity diagram shows the schema of a clean installation of Matomo 6.1.0-b2 with the plugins that are enabled by default. Tables and columns added by other plugins (for example the premium features described below) are not included, and the archive tables are shown once as `archive_numeric_{year}_{month}` and `archive_blob_{year}_{month}`. Click the image to view it in full size.
 
 All table names on this page are shown without the table prefix configured in `config/config.ini.php` (`tables_prefix`, which the installer suggests as `matomo_`). The authoritative definitions of core tables live in [core/Db/Schema/Mysql.php](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Db/Schema/Mysql.php); most columns of the `log_*` tables are added by [dimensions](/guides/dimensions), so the exact set of columns depends on which plugins are activated.
 
