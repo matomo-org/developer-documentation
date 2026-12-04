@@ -5176,7 +5176,7 @@ Usages:
 
 ### TrackingSpamPrevention.banIp
 
-*Defined in [Piwik/Plugins/TrackingSpamPrevention/BlockedIpRanges](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TrackingSpamPrevention/BlockedIpRanges.php) in line [153](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TrackingSpamPrevention/BlockedIpRanges.php#L153)*
+*Defined in [Piwik/Plugins/TrackingSpamPrevention/BlockedIpRanges](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TrackingSpamPrevention/BlockedIpRanges.php) in line [151](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TrackingSpamPrevention/BlockedIpRanges.php#L151)*
 
 This event is posted when an IP is being banned from tracking. You can use it for example to notify someone
 that this IP was banned.
