@@ -9,6 +9,7 @@ Methods
 The class defines the following methods:
 
 - [`setHour()`](#sethour) &mdash; Sets the hour of the day on which the task should be executed. Inherited from [`Schedule`](../../../Piwik/Scheduler/Schedule/Schedule.md)
+- [`setTimezone()`](#settimezone) &mdash; By setting a timezone you make sure the scheduled task will be run at the requested time in the given timezone. Inherited from [`Schedule`](../../../Piwik/Scheduler/Schedule/Schedule.md)
 - [`factory()`](#factory) &mdash; Returns a new Schedule instance using a string description of the scheduled period type and a string description of the day within the period to execute the task on. Inherited from [`Schedule`](../../../Piwik/Scheduler/Schedule/Schedule.md)
 
 <a name="sethour" id="sethour"></a>
@@ -25,6 +26,24 @@ Sets the hour of the day on which the task should be executed.
 - It does not return anything or a mixed result.
 - It throws one of the following exceptions:
     - [`Exception`](http://php.net/class.Exception) &mdash; If the current scheduled period is **hourly** or if `$hour` is invalid.
+
+<a name="settimezone" id="settimezone"></a>
+<a name="setTimezone" id="setTimezone"></a>
+### `setTimezone()`
+
+By setting a timezone you make sure the scheduled task will be run at the requested time in the
+given timezone. This is useful for instance in case you want to make sure a task runs at midnight in a website's
+timezone.
+
+Only daily, weekly and monthly schedules apply it, using the full hours of the timezone's offset on 1 January,
+so daylight saving time and 30 or 45 minute offsets are not taken into account.
+
+#### Signature
+
+-  It accepts the following parameter(s):
+    - `$timezone` (`string`) &mdash;
+       The timezone identifier, eg 'Europe/Berlin'.
+- It does not return anything or a mixed result.
 
 <a name="factory" id="factory"></a>
 <a name="factory" id="factory"></a>

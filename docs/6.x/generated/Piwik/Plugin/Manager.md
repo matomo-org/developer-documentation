@@ -16,6 +16,7 @@ The class defines the following methods:
 - [`getPluginDirectory()`](#getplugindirectory) &mdash; Gets the path to a specific plugin.
 - [`getThemeEnabled()`](#getthemeenabled) &mdash; Returns the currently enabled theme.
 - [`loadAllPluginsAndGetTheirInfo()`](#loadallpluginsandgettheirinfo) &mdash; Returns info regarding all plugins.
+- [`getLoadedPlugin()`](#getloadedplugin) &mdash; Returns the Plugin object of a loaded plugin.
 - [`getInstalledPluginsName()`](#getinstalledpluginsname) &mdash; Return names of all installed plugins.
 - [`getMissingPlugins()`](#getmissingplugins) &mdash; Returns names of plugins that should be loaded, but cannot be since their files cannot be found.
 
@@ -106,6 +107,23 @@ Returns info regarding all plugins. Loads plugins that can be loaded.
                              If the plugin is not invalid, this property will not exist.
               - **info**: If the plugin was loaded, will hold the plugin information.
                           See [Plugin::getInformation()](/api-reference/Piwik/Plugin#getinformation).
+
+<a name="getloadedplugin" id="getloadedplugin"></a>
+<a name="getLoadedPlugin" id="getLoadedPlugin"></a>
+### `getLoadedPlugin()`
+
+Returns the Plugin object of a loaded plugin. Throws if the plugin is not loaded.
+
+Get the plugin manager via constructor injection or `StaticContainer::get(\Piwik\Plugin\Manager::class)`.
+
+#### Signature
+
+-  It accepts the following parameter(s):
+    - `$name` (`string`) &mdash;
+       The name of the plugin, eg, `'Actions'`.
+
+- *Returns:*  [`Plugin`](../../Piwik/Plugin.md) &mdash;
+    The loaded plugin.
 
 <a name="getinstalledpluginsname" id="getinstalledpluginsname"></a>
 <a name="getInstalledPluginsName" id="getInstalledPluginsName"></a>

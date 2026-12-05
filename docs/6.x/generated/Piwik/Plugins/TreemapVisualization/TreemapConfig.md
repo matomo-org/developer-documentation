@@ -33,7 +33,7 @@ This class defines the following properties:
 - [`$show_footer_icons`](#$show_footer_icons) &mdash; Controls whether the row that contains all footer icons & the limit selector is shown. Inherited from [`Config`](../../../Piwik/ViewDataTable/Config.md)
 - [`$columns_to_display`](#$columns_to_display) &mdash; Array property that determines which columns will be shown. Inherited from [`Config`](../../../Piwik/ViewDataTable/Config.md)
 - [`$show_all_views_icons`](#$show_all_views_icons) &mdash; Controls whether graph and non core viewDataTable footer icons are shown or not. Inherited from [`Config`](../../../Piwik/ViewDataTable/Config.md)
-- [`$selectable_columns`](#$selectable_columns) &mdash; Array property that contains the names of columns that can be selected in the Series Picker. Inherited from [`Config`](../../../Piwik/ViewDataTable/Config.md)
+- [`$selectable_columns`](#$selectable_columns) &mdash; Array property that contains the names of columns that can be selected in the Series Picker. Inherited from [`Config`](../../../Piwik/Plugins/CoreVisualizations/Visualizations/Graph/Config.md)
 - [`$related_reports`](#$related_reports) &mdash; Related reports are listed below a datatable view. Inherited from [`Config`](../../../Piwik/ViewDataTable/Config.md)
 - [`$related_reports_title`](#$related_reports_title) &mdash; "Related Reports" is displayed by default before listing the Related reports, The string can be changed. Inherited from [`Config`](../../../Piwik/ViewDataTable/Config.md)
 - [`$title`](#$title) &mdash; The report title. Inherited from [`Config`](../../../Piwik/ViewDataTable/Config.md)
@@ -80,6 +80,15 @@ This class defines the following properties:
 - [`$report_id`](#$report_id) Inherited from [`Config`](../../../Piwik/ViewDataTable/Config.md)
 - [`$controllerName`](#$controllername) Inherited from [`Config`](../../../Piwik/ViewDataTable/Config.md)
 - [`$controllerAction`](#$controlleraction) Inherited from [`Config`](../../../Piwik/ViewDataTable/Config.md)
+- [`$allow_multi_select_series_picker`](#$allow_multi_select_series_picker) &mdash; Whether the series picker should allow picking more than one series or not. Inherited from [`Config`](../../../Piwik/Plugins/CoreVisualizations/Visualizations/Graph/Config.md)
+- [`$max_graph_elements`](#$max_graph_elements) &mdash; The maximum number of rows to render. Inherited from [`Config`](../../../Piwik/Plugins/CoreVisualizations/Visualizations/Graph/Config.md)
+- [`$row_picker_match_rows_by`](#$row_picker_match_rows_by) &mdash; Contains the column or metadata (if any) of the values used in the Row Picker. Inherited from [`Config`](../../../Piwik/Plugins/CoreVisualizations/Visualizations/Graph/Config.md)
+- [`$rows_to_display`](#$rows_to_display) &mdash; Contains the list of values identifying rows that should be displayed as separate series. Inherited from [`Config`](../../../Piwik/Plugins/CoreVisualizations/Visualizations/Graph/Config.md)
+- [`$selectable_rows`](#$selectable_rows) &mdash; Contains the list of values available for the Row Picker. Inherited from [`Config`](../../../Piwik/Plugins/CoreVisualizations/Visualizations/Graph/Config.md)
+- [`$show_all_ticks`](#$show_all_ticks) &mdash; Controls whether all ticks & labels are shown on a graph's x-axis or just some. Inherited from [`Config`](../../../Piwik/Plugins/CoreVisualizations/Visualizations/Graph/Config.md)
+- [`$add_total_row`](#$add_total_row) &mdash; If true, a row with totals of each DataTable column is added. Inherited from [`Config`](../../../Piwik/Plugins/CoreVisualizations/Visualizations/Graph/Config.md)
+- [`$show_series_picker`](#$show_series_picker) &mdash; Controls whether the Series Picker is shown or not. Inherited from [`Config`](../../../Piwik/Plugins/CoreVisualizations/Visualizations/Graph/Config.md)
+- [`$display_percentage_in_tooltip`](#$display_percentage_in_tooltip) &mdash; Controls whether the percentage of the total is displayed as a tooltip when hovering over data points. Inherited from [`Config`](../../../Piwik/Plugins/CoreVisualizations/Visualizations/Graph/Config.md)
 
 <a name="$clientsideproperties" id="$clientsideproperties"></a>
 <a name="clientSideProperties" id="clientSideProperties"></a>
@@ -389,8 +398,9 @@ Default value: false
 
 #### Signature
 
-- Its type is not specified.
-
+- It can be one of the following types:
+    - `array`
+    - `false`
 
 <a name="$related_reports" id="$related_reports"></a>
 <a name="related_reports" id="related_reports"></a>
@@ -930,6 +940,125 @@ Disable comparison support for this specific usage of a ViewDataTable.
 
 - Its type is not specified.
 
+
+<a name="$allow_multi_select_series_picker" id="$allow_multi_select_series_picker"></a>
+<a name="allow_multi_select_series_picker" id="allow_multi_select_series_picker"></a>
+### `$allow_multi_select_series_picker`
+
+Whether the series picker should allow picking more than one series or not.
+
+Default value: true (false for pie graphs)
+
+#### Signature
+
+- It is a `bool` value.
+
+<a name="$max_graph_elements" id="$max_graph_elements"></a>
+<a name="max_graph_elements" id="max_graph_elements"></a>
+### `$max_graph_elements`
+
+The maximum number of rows to render. All other rows will be aggregated in an 'Others' row.
+
+Default value: false (no limit); bar and pie graphs default to 6.
+
+#### Signature
+
+- It can be one of the following types:
+    - `int`
+    - `false`
+
+<a name="$row_picker_match_rows_by" id="$row_picker_match_rows_by"></a>
+<a name="row_picker_match_rows_by" id="row_picker_match_rows_by"></a>
+### `$row_picker_match_rows_by`
+
+Contains the column or metadata (if any) of the values used in the Row Picker.
+
+The defined column or metadata will be used as identifier for the row, the label column will always be used as value
+
+#### Signature
+
+- It can be one of the following types:
+    - `string`
+    - `false`
+
+<a name="$rows_to_display" id="$rows_to_display"></a>
+<a name="rows_to_display" id="rows_to_display"></a>
+### `$rows_to_display`
+
+Contains the list of values identifying rows that should be displayed as separate series.
+
+The values are of a specific column determined by the row_picker_match_rows_by column.
+
+#### Signature
+
+- It can be one of the following types:
+    - `array`
+    - `false`
+
+<a name="$selectable_rows" id="$selectable_rows"></a>
+<a name="selectable_rows" id="selectable_rows"></a>
+### `$selectable_rows`
+
+Contains the list of values available for the Row Picker. Currently set to be all visible
+rows, if the row_picker_match_rows_by property is set.
+
+#### Signature
+
+- It is a `array` value.
+
+<a name="$show_all_ticks" id="$show_all_ticks"></a>
+<a name="show_all_ticks" id="show_all_ticks"></a>
+### `$show_all_ticks`
+
+Controls whether all ticks & labels are shown on a graph's x-axis or just some.
+
+Default value: false. Pie graphs always show all ticks.
+
+#### Signature
+
+- It is a `bool` value.
+
+<a name="$add_total_row" id="$add_total_row"></a>
+<a name="add_total_row" id="add_total_row"></a>
+### `$add_total_row`
+
+If true, a row with totals of each DataTable column is added.
+
+Default value: false
+
+#### Signature
+
+- It is a `bool` value.
+
+<a name="$show_series_picker" id="$show_series_picker"></a>
+<a name="show_series_picker" id="show_series_picker"></a>
+### `$show_series_picker`
+
+Controls whether the Series Picker is shown or not. The Series Picker allows users to
+choose between displaying data of different columns.
+
+Default value: true
+
+#### Signature
+
+- It is a `bool` value.
+
+<a name="$display_percentage_in_tooltip" id="$display_percentage_in_tooltip"></a>
+<a name="display_percentage_in_tooltip" id="display_percentage_in_tooltip"></a>
+### `$display_percentage_in_tooltip`
+
+Controls whether the percentage of the total is displayed as a tooltip when hovering over
+data points.
+
+NOTE: Sometimes this percentage is meaningless (when the total of the column values is
+not the total number of elements in the set). In this case the tooltip should not be
+displayed.
+
+Default value: true
+
+#### Signature
+
+- It is a `bool` value.
 
 Methods
 -------

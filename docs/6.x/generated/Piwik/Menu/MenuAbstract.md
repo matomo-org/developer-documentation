@@ -15,6 +15,7 @@ Methods
 The abstract class defines the following methods:
 
 - [`getInstance()`](#getinstance) &mdash; Returns the singleton instance for the derived class. Inherited from [`Singleton`](../../Piwik/Singleton.md)
+- [`registerMenuIcon()`](#registermenuicon) &mdash; lets you register a menu icon for a certain menu category to replace the default arrow icon.
 - [`addItem()`](#additem) &mdash; Adds a new entry to the menu.
 - [`remove()`](#remove) &mdash; Removes an existing entry from the menu.
 - [`rename()`](#rename) &mdash; Renames a single menu entry.
@@ -30,6 +31,22 @@ has not been created, this method will create it.
 #### Signature
 
 - It returns a [`Singleton`](../../Piwik/Singleton.md) value.
+
+<a name="registermenuicon" id="registermenuicon"></a>
+<a name="registerMenuIcon" id="registerMenuIcon"></a>
+### `registerMenuIcon()`
+
+lets you register a menu icon for a certain menu category to replace the default arrow icon. Only takes effect
+if the category itself is added with [addItem()](/api-reference/Piwik/Menu/MenuAbstract#additem) without a submenu name.
+
+#### Signature
+
+-  It accepts the following parameter(s):
+    - `$menuName` (`string`) &mdash;
+       The translation key of a main menu category, eg 'Dashboard_Dashboard'
+    - `$iconCssClass` (`string`) &mdash;
+       The css class name of an icon, eg 'icon-user'
+- It returns a `void` value.
 
 <a name="additem" id="additem"></a>
 <a name="addItem" id="addItem"></a>

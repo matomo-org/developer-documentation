@@ -100,6 +100,7 @@ This is a complete list of available namespaces:
 - [`Piwik\Plugins\Tour`](Piwik/Plugins/Tour)
 - [`Piwik\Plugins\Tour\Engagement`](Piwik/Plugins/Tour/Engagement)
 - [`Piwik\Plugins\TreemapVisualization`](Piwik/Plugins/TreemapVisualization)
+- [`Piwik\Plugins\UserCountry`](Piwik/Plugins/UserCountry)
 - [`Piwik\Plugins\UsersManager`](Piwik/Plugins/UsersManager)
 - [`Piwik\Plugins\VisitFrequency`](Piwik/Plugins/VisitFrequency)
 - [`Piwik\Plugins\VisitFrequency\Columns`](Piwik/Plugins/VisitFrequency/Columns)

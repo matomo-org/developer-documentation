@@ -11,6 +11,7 @@
 ## AuthResult
 ## Auth\Password
 ## Auth\PasswordStrength
+## Category\Category
 ## Category\Subcategory
 ## Columns\ComputedMetricFactory
 ## Columns\Dimension
@@ -130,6 +131,7 @@
 ## Plugin\Segment
 ## Plugin\SettingsProvider
 ## Plugin\Tasks
+## Plugin\ThemeStyles
 ## Plugin\ViewDataTable
 ## Plugin\Visualization
 ## Plugins\AIAgents\Columns\Metrics\AIAgentMetric
@@ -176,6 +178,8 @@
 ## Plugins\CoreVisualizations\Visualizations\HtmlTable\Config
 ## Plugins\CoreVisualizations\Visualizations\JqplotGraph\Config
 ## Plugins\CoreVisualizations\Visualizations\JqplotGraph\Evolution\Config
+## Plugins\CoreVisualizations\Visualizations\Sparkline
+## Plugins\CoreVisualizations\Visualizations\Sparklines
 ## Plugins\CoreVisualizations\Visualizations\Sparklines\Config
 ## Plugins\CustomDimensions\Columns\Metrics\AverageTimeOnDimension
 ## Plugins\CustomDimensions\Dimension\Name
@@ -230,6 +234,7 @@
 ## Plugins\TagManager\Template\Variable\BaseVariable
 ## Plugins\Tour\Engagement\Challenge
 ## Plugins\TreemapVisualization\TreemapConfig
+## Plugins\UserCountry\LocationProvider
 ## Plugins\UsersManager\UserPreferences
 ## Plugins\VisitFrequency\Columns\Metrics\ReturningMetric
 ## RankingQuery

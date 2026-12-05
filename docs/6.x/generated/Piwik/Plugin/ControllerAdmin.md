@@ -104,6 +104,7 @@ The abstract class defines the following methods:
 - [`getDateParameterInTimezone()`](#getdateparameterintimezone) &mdash; Helper method that converts `"today"` or `"yesterday"` to the specified timezone. Inherited from [`Controller`](../../Piwik/Plugin/Controller.md)
 - [`setDate()`](#setdate) &mdash; Sets the date to be used by all other methods in the controller. Inherited from [`Controller`](../../Piwik/Plugin/Controller.md)
 - [`getDefaultAction()`](#getdefaultaction) &mdash; Returns the name of the default method that will be called when visiting: index.php?module=PluginName without the action parameter. Inherited from [`Controller`](../../Piwik/Plugin/Controller.md)
+- [`renderView()`](#renderview) &mdash; Renders the given view and returns the output. Inherited from [`Controller`](../../Piwik/Plugin/Controller.md)
 - [`renderTemplate()`](#rendertemplate) &mdash; Assigns the given variables to the template and renders it. Inherited from [`Controller`](../../Piwik/Plugin/Controller.md)
 - [`renderReport()`](#renderreport) &mdash; Convenience method that creates and renders a ViewDataTable for a API method. Inherited from [`Controller`](../../Piwik/Plugin/Controller.md)
 - [`getLastUnitGraph()`](#getlastunitgraph) &mdash; Returns a ViewDataTable object that will render a jqPlot evolution graph for the last30 days/weeks/etc. Inherited from [`Controller`](../../Piwik/Plugin/Controller.md)
@@ -118,6 +119,7 @@ The abstract class defines the following methods:
 - [`redirectToIndex()`](#redirecttoindex) &mdash; Helper method used to redirect the current HTTP request to another module/action. Inherited from [`Controller`](../../Piwik/Plugin/Controller.md)
 - [`checkTokenInUrl()`](#checktokeninurl) &mdash; Checks that the token_auth in the URL matches the currently logged-in user's token_auth. Inherited from [`Controller`](../../Piwik/Plugin/Controller.md)
 - [`getCalendarPrettyDate()`](#getcalendarprettydate) &mdash; Returns a prettified date string for use in period selector widget. Inherited from [`Controller`](../../Piwik/Plugin/Controller.md)
+- [`checkSitePermission()`](#checksitepermission) &mdash; Checks that the request has an idSite, that the site exists and that the current user has view access to it. Inherited from [`Controller`](../../Piwik/Plugin/Controller.md)
 - [`setBasicVariablesAdminView()`](#setbasicvariablesadminview) &mdash; Assigns view properties that would be useful to views that render admin pages.
 
 <a name="__construct" id="__construct"></a>
@@ -170,6 +172,22 @@ when visiting: index.php?module=PluginName without the action parameter.
 #### Signature
 
 - It returns a `string` value.
+
+<a name="renderview" id="renderview"></a>
+<a name="renderView" id="renderView"></a>
+### `renderView()`
+
+Renders the given view and returns the output. A view that sends its output directly, eg a sparkline image,
+returns null.
+
+#### Signature
+
+-  It accepts the following parameter(s):
+    - `$view` ([`ViewInterface`](../../Piwik/View/ViewInterface.md)) &mdash;
+       The view to render.
+
+- *Returns:*  `string`|`null` &mdash;
+    The rendered output, or null if the view sent its output directly.
 
 <a name="rendertemplate" id="rendertemplate"></a>
 <a name="renderTemplate" id="renderTemplate"></a>
@@ -470,6 +488,21 @@ Returns a prettified date string for use in period selector widget.
     - `$period` ([`Period`](../../Piwik/Period.md)) &mdash;
        The period to return a pretty string for.
 - It returns a `string` value.
+
+<a name="checksitepermission" id="checksitepermission"></a>
+<a name="checkSitePermission" id="checkSitePermission"></a>
+### `checkSitePermission()`
+
+Checks that the request has an idSite, that the site exists and that the current user has view access to it.
+
+Throws a NoAccessException without view access, or an UnexpectedWebsiteFoundException if a super user requests
+a site that does not exist.
+
+#### Signature
+
+- It returns a `void` value.
+- It throws one of the following exceptions:
+    - [`Piwik\Http\BadRequestException`](../../Piwik/Http/BadRequestException.md) &mdash; if the request has no valid idSite (missing, 0 or not an integer).
 
 <a name="setbasicvariablesadminview" id="setbasicvariablesadminview"></a>
 <a name="setBasicVariablesAdminView" id="setBasicVariablesAdminView"></a>

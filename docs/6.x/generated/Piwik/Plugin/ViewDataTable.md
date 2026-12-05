@@ -124,8 +124,22 @@ Properties
 
 This abstract class defines the following properties:
 
+- [`$dataTable`](#$datatable) &mdash; DataTable loaded from the API for this ViewDataTable.
 - [`$config`](#$config) &mdash; Contains display properties for this visualization.
 - [`$requestConfig`](#$requestconfig) &mdash; Contains request properties for this visualization.
+
+<a name="$datatable" id="$datatable"></a>
+<a name="dataTable" id="dataTable"></a>
+### `$dataTable`
+
+DataTable loaded from the API for this ViewDataTable.
+
+#### Signature
+
+- It can be one of the following types:
+    - [`DataTable`](../../Piwik/DataTable.md)
+    - [`Map`](../../Piwik/DataTable/Map.md)
+    - `null`
 
 <a name="$config" id="$config"></a>
 <a name="config" id="config"></a>
