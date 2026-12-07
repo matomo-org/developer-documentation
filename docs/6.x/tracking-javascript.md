@@ -113,7 +113,7 @@ Piwik provides [ecommerce analytics](https://matomo.org/docs/ecommerce-analytics
 
 ### Managing Consent
 
-Matomo provides a mechanism to manage your user's tracking consent. You can require that users consent before you track any of their actions, disable tracking for users that do not consent, and re-enable tracking for those that consent later. No cookies will be used when no consent is given. Once consent is given, cookies will be used.
+Matomo provides a mechanism to manage your user's tracking consent. You can require that users consent before you track any of their actions, disable tracking for users that do not consent, and re-enable tracking for those that consent later. No cookies will be used when no consent is given. Once consent is given, cookies will be used. With `requireConsentForRestrictedData()`, this is different: every visitor is tracked, and cookies are left as they are, before and after consent.
 
 *   `requireConsent()` - By default the Matomo tracker assumes consent to tracking. To change this behavior so nothing is tracked until a user consents, you must call `requireConsent`.
 *   `requireConsentForRestrictedData()` - Measure every visitor under a compliance exemption, withholding the data the exemption restricts until the user consents. Your cookies are left as they are; call `requireCookieConsent()` as well if your exemption does not cover them, in which case consent to being measured does not turn them on and `setCookieConsentGiven()` is what does. Do not combine it with `requireConsent()`, which takes priority. Requires [Hybrid Tracking](/guides/tracking-consent-hybrid) to be enabled for the website.

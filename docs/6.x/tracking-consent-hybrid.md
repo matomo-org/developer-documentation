@@ -2,7 +2,7 @@
 category: Integrate
 title: Hybrid Tracking
 ---
-# Hybrid Tracking: measuring consenting visitors without compliance restrictions
+# Hybrid Tracking: measuring consenting visitors with fewer compliance restrictions
 
 Hybrid Tracking (also called consent-aware analytics) lets a website measure every visitor under a compliance exemption, such as the [CNIL consent exemption](https://matomo.org/faq/how-to/how-do-i-configure-matomo-without-tracking-consent-for-french-visitors-cnil-exemption/), while collecting the data the exemption withholds from visitors who have given their consent.
 
@@ -154,7 +154,7 @@ Visits are only split this way on a website where a policy restricts something f
 
 Data withheld before consent is not kept by Matomo, so it cannot be recovered afterwards.
 
-Your visitor's attribution cookie is a separate matter. Hybrid Tracking leaves your cookies as they are, so that cookie is written on the arrival page view, before consent is given, and a conversion in a later visit is credited from it. The request that first carries the consent updates it with the campaign the policy had withheld, so that later conversion is credited to the campaign rather than to the referring website. A referrer stored before consent is sent with the consented requests that follow it; what the policy withholds is still decided per visit on the server.
+Your visitor's attribution cookie is a separate matter. Hybrid Tracking leaves your cookies as they are, so that cookie is written on the arrival page view, before consent is given, and a conversion in a later visit is credited from it. If you also call `disableCampaignParameters()`, the campaign is left out of that cookie until the visitor consents. When consent is given on the same page load and in the same visit, even after a single-page app changed the URL, the request that first carries it adds the arrival campaign to the cookie, so a later conversion is credited to the campaign rather than to the referring website. Consent given after a new page load does not add it. After the visitor withdraws consent, the stored campaign is no longer sent, and the attribution getters leave it out. A referrer stored before consent is sent with the consented requests that follow it; what the policy withholds is still decided per visit on the server.
 
 ### What a consenting visitor's counters include
 
