@@ -9,12 +9,12 @@ Hybrid Tracking (also called consent-aware analytics) lets a website measure eve
 Without Hybrid Tracking, a compliance policy applies the same restrictions to every visitor, because Matomo cannot tell a visitor who consented from one who did not. With Hybrid Tracking, both kinds of visitor are measured on the same website:
 
 * **Visitors who have not given consent** are measured from their first page view, with the restrictions the policy requires.
-* **Visitors who have given consent** are also measured with campaign names and keywords, full referrer URLs and their User ID. Settings an administrator configured for the website, such as referrer anonymisation, still apply.
+* **Visitors who have given consent** are also measured with the data the policy withholds: campaign names and keywords, full referrer URLs, User ID, ecommerce order ID, device model, full browser and operating system versions, screen resolution, an IP address anonymised only as far as the website's own settings (and the location detected from it), and the URL parameters the policy's PII filter removes. Settings an administrator configured for the website, such as referrer or IP anonymisation and excluded URL parameters, still apply.
 
 This guide explains how to set up your tracking code and consent manager for Hybrid Tracking. If you are not using a compliance policy, see [Tracking & Cookie Consent](/guides/tracking-consent) instead.
 
 <div markdown="1" class="alert alert-info">
-Hybrid Tracking is being released in stages. This guide covers campaign names and keywords, full referrer URLs and User ID. More data will be collected for consenting visitors as later stages are released.
+Hybrid Tracking is being released in stages. This guide covers the data listed above. Heatmaps, Session Recordings, A/B Testing and Advertising Conversion Export will treat consenting visitors differently in a later stage.
 </div>
 
 ## How it works
@@ -146,7 +146,7 @@ See the [Tracking HTTP API reference](/api-reference/tracking-api).
 
 A visitor often gives consent after the first page view has already been tracked under the exemption. Matomo decides what happens to that visit from where the visitor is when consent arrives:
 
-* **Still on the page they arrived on:** the same visit continues, and Matomo fills in the campaign, referrer URL and search keyword from the arrival. The page view is not sent again and the visit is not counted twice. This applies whichever request carries the consent, including the ping the tracker sends when consent is given, or an event your banner sends from that page.
+* **Still on the page they arrived on:** the same visit continues, and Matomo fills in the campaign, referrer URL and search keyword from the arrival. It also fills in the screen resolution, the device model and the full browser and operating system versions if the request comes from the same device, and the less anonymised IP address and its location if the request comes from the same IP address (a server that sends consent without `cip` does not). The page view is not sent again and the visit is not counted twice. This applies whichever request carries the consent, including the ping the tracker sends when consent is given, or an event your banner sends from that page.
 * **Already moved to another page:** a page view carrying consent starts a new visit. The earlier visit keeps the treatment it was measured under. The new visit has the User ID but no campaign or referrer, because the arrival URL and original referrer are no longer in the request, and it appears as a direct entry.
 * **A request that cannot start a visit** (a ping, an event, a download, an outlink, a site search or a manual goal conversion) sent after the visitor has moved on changes nothing. The next page view starts the consenting visit.
 
@@ -175,15 +175,22 @@ On a website whose compliance policy disables the visits log, turning on Hybrid 
 * **Marketing Campaigns Reporting plugin:** its campaign dimensions are kept for consenting visitors from version 6.1.0. With an earlier version, they stay masked for every visitor.
 * **Roll-up websites** offer the setting but never receive tracking requests, so it has no effect on them.
 * **Heatmaps, Session Recordings, A/B Testing and Advertising Conversion Export** do not yet treat consenting visitors differently.
+* **Third-party cookie:** where the policy disables it (`use_third_party_id_cookie`), it stays off for consenting visitors too.
+* **Page URLs with parameters the PII filter removes** are recorded under two URLs: the full one for consenting visitors and the cleaned one for the others. Page URL lookups, the Overlay and the search by full URL in the pages report find both and report them together.
+* **Device Model and Screen Resolution reports**, and the `deviceModel` and `resolution` segments, are available again for a single website with Hybrid Tracking. When several websites are requested at once, they can stay unavailable.
 
 ## For plugin developers
 
 If your plugin withholds data under a compliance policy, you can relax it for consenting visitors with the same rule core uses:
 
-* `Piwik\Tracker\Request::hasConsent()` returns whether the request can be measured as coming from a consenting visitor. It returns `false` when Hybrid Tracking is off for the website or the website forces cookieless tracking, whatever the request reports. It does not check whether a policy is enforced.
+* `Piwik\Plugins\CoreHome\Columns\Consent::visitConsentApplies()` returns whether the visit's consent may relax what this request writes. Core uses it for every restriction consent lifts. It also covers later requests of the visit that do not repeat `consent=1`, and it leaves out a consent that arrives after the visitor moved on, because that consent starts a new visit. Call it once it is known whether the request starts a new visit: from a dimension's `onNewVisit()` or `onExistingVisit()`, or from a request processor's `afterRequestProcessed()`.
+* `Piwik\Tracker\Request::hasConsent()` only returns whether this request reports consent. It returns `false` when Hybrid Tracking is off for the website or the website forces cookieless tracking, whatever the request reports. It does not check whether a policy is enforced.
 * `Piwik\Tracker\Request::measuresConsentAwareAnalytics()` returns whether Hybrid Tracking is on for the request's website and the website does not force cookieless tracking.
 * `Piwik\Plugins\PrivacyManager\Config::getConfiguredValue()` returns the value an administrator configured for one of PrivacyManager's privacy settings, such as `anonymizeReferrer`, without the stricter value a policy may enforce on top of it. Use it so that consent relaxes only what the policy requires and never what the administrator chose. It reads the tracker cache, so it is safe to call while tracking. It only supports the settings PrivacyManager caches for this and throws an exception for any other one.
 
-In the JavaScript tracker, `isRestrictedDataConsentRequired()` returns whether the page called `requireConsentForRestrictedData()`.
+* `Piwik\Plugins\PrivacyManager\Settings\ConsentAwareAnalytics::isMeasuredForSite()` returns the same for a website outside of a tracking request, for example to decide whether a report is available.
+* The `Tracker.setVisitorIp` event has a third parameter, `$hasConsent` (default `false`), which is `true` when the IP is stored for a consenting visit.
+
+In the JavaScript tracker, `isRestrictedDataConsentRequired()` returns whether the page called `requireConsentForRestrictedData()`. `hasVisitorConsented()` returns whether the visitor has given consent; `hasConsent()` does not, because it can be `true` before consent on such a page. To run code when consent is given, listen to the `ConsentGiven` event: `Matomo.on('ConsentGiven', function (tracker) {})`.
 
 See the [developer changelog](/changelog) for the full list of API changes.
