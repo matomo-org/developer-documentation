@@ -132,6 +132,7 @@
 ## Plugin\SettingsProvider
 ## Plugin\Tasks
 ## Plugin\ThemeStyles
+## Plugin\UserPreference
 ## Plugin\ViewDataTable
 ## Plugin\Visualization
 ## Plugins\AIAgents\Columns\Metrics\AIAgentMetric

@@ -136,6 +136,7 @@ This is a complete list of available classes:
 - [`Plugin\SettingsProvider`](Piwik/Plugin/SettingsProvider.md) &mdash; Base class of all plugin settings providers.
 - [`Plugin\Tasks`](Piwik/Plugin/Tasks.md) &mdash; Base class for all Tasks declarations.
 - [`Plugin\ThemeStyles`](Piwik/Plugin/ThemeStyles.md) &mdash; Holds the theme variables.
+- [`Plugin\UserPreference`](Piwik/Plugin/UserPreference.md) &mdash; Base class for a per-user preference stored and read through `UsersManager.setUserPreference` and `UsersManager.getUserPreference`.
 - [`Plugin\ViewDataTable`](Piwik/Plugin/ViewDataTable.md) &mdash; The base class of all report visualizations.
 - [`Plugin\Visualization`](Piwik/Plugin/Visualization.md) &mdash; The base class for report visualizations that output HTML and use JavaScript.
 - [`Plugins\AIAgents\Columns\Metrics\AIAgentMetric`](Piwik/Plugins/AIAgents/Columns/Metrics/AIAgentMetric.md) &mdash; Processed metric for AIAgents.get API method which just copies VisitsSummary.get metrics as differently named metrics.

@@ -5410,7 +5410,7 @@ Callback Signature:
 
 ### UsersManager.addUser.end
 
-*Defined in [Piwik/Plugins/UsersManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php) in line [790](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php#L790)*
+*Defined in [Piwik/Plugins/UsersManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php) in line [797](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php#L797)*
 
 Triggered after a new user is created.
 
@@ -5451,7 +5451,7 @@ Usages:
 
 ### UsersManager.createUser
 
-*Defined in [Piwik/Plugins/UsersManager/Model](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/Model.php) in line [997](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/Model.php#L997)*
+*Defined in [Piwik/Plugins/UsersManager/Model](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/Model.php) in line [998](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/Model.php#L998)*
 
 
 
@@ -5465,7 +5465,7 @@ Usages:
 
 ### UsersManager.deleteUser
 
-*Defined in [Piwik/Plugins/UsersManager/Model](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/Model.php) in line [1466](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/Model.php#L1466)*
+*Defined in [Piwik/Plugins/UsersManager/Model](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/Model.php) in line [1467](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/Model.php#L1467)*
 
 
 
@@ -5493,20 +5493,20 @@ Usages:
 
 ### UsersManager.getDefaultDates
 
-*Defined in [Piwik/Plugins/UsersManager/Controller](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/Controller.php) in line [236](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/Controller.php#L236)*
+*Defined in [Piwik/Plugins/UsersManager/UserPreferences/DefaultReportDate](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/UserPreferences/DefaultReportDate.php) in line [97](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/UserPreferences/DefaultReportDate.php#L97)*
 
 Triggered when the list of available dates is requested, for example for the
 User Settings > Report date to load by default.
 
 Callback Signature:
-<pre><code>function(&amp;$dates)</code></pre>
+<pre><code>function(&amp;$dates]</code></pre>
 
 - array &$dates Array of (date => translation)
 
 
 ### UsersManager.getInviteVueComponents
 
-*Defined in [Piwik/Plugins/UsersManager/Controller](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/Controller.php) in line [162](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/Controller.php#L162)*
+*Defined in [Piwik/Plugins/UsersManager/Controller](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/Controller.php) in line [164](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/Controller.php#L164)*
 
 
 
@@ -5548,7 +5548,7 @@ Callback Signature:
 
 ### UsersManager.inviteUser.end
 
-*Defined in [Piwik/Plugins/UsersManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php) in line [841](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php#L841)*
+*Defined in [Piwik/Plugins/UsersManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php) in line [848](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php#L848)*
 
 Triggered after a new user was invited.
 
@@ -5566,7 +5566,7 @@ Usages:
 
 ### UsersManager.inviteUser.generateInviteLinkToken
 
-*Defined in [Piwik/Plugins/UsersManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php) in line [1916](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php#L1916)*
+*Defined in [Piwik/Plugins/UsersManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php) in line [1923](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php#L1923)*
 
 Triggered after a new user invite token was generated.
 
@@ -5580,7 +5580,7 @@ Callback Signature:
 
 ### UsersManager.inviteUser.resendInvite
 
-*Defined in [Piwik/Plugins/UsersManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php) in line [1858](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php#L1858)*
+*Defined in [Piwik/Plugins/UsersManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php) in line [1865](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php#L1865)*
 
 Triggered after an invitation was resent.
 
@@ -5636,7 +5636,7 @@ Usages:
 
 ### UsersManager.removeSiteAccess
 
-*Defined in [Piwik/Plugins/UsersManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php) in line [1284](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php#L1284)*
+*Defined in [Piwik/Plugins/UsersManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php) in line [1291](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php#L1291)*
 
 
 
@@ -5650,7 +5650,7 @@ Usages:
 
 ### UsersManager.updateUser.end
 
-*Defined in [Piwik/Plugins/UsersManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php) in line [1049](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php#L1049)*
+*Defined in [Piwik/Plugins/UsersManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php) in line [1056](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php#L1056)*
 
 Triggered after an existing user has been updated. Event notify about password change.
 
