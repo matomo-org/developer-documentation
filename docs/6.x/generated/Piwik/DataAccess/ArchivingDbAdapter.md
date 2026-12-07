@@ -5,14 +5,12 @@ ArchivingDbAdapter
 
 Wraps a database adapter for archiving queries.
 
-Only pass `SELECT` queries: on MariaDB, the hint is inserted before the first `SELECT` in any statement.
-
 Methods
 -------
 
 The class defines the following methods:
 
-- [`query()`](#query) &mdash; Executes an SQL `SELECT` query and returns the statement.
+- [`query()`](#query) &mdash; Executes an SQL query and returns the statement.
 - [`fetchAll()`](#fetchall) &mdash; Executes an SQL `SELECT` statement and returns all rows.
 - [`fetchRow()`](#fetchrow) &mdash; Executes an SQL `SELECT` statement and returns the first row.
 - [`fetchOne()`](#fetchone) &mdash; Executes an SQL `SELECT` statement and returns the first column of the first row.
@@ -22,8 +20,7 @@ The class defines the following methods:
 <a name="query" id="query"></a>
 ### `query()`
 
-Executes an SQL `SELECT` query and returns the statement. See the class description for why only `SELECT`
-queries may be passed.
+Executes an SQL query and returns the statement.
 
 #### Signature
 

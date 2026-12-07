@@ -67,10 +67,11 @@ Limits the execution time of a SELECT query: adds a `MAX_EXECUTION_TIME` optimiz
 
 -  It accepts the following parameter(s):
     - `$sql` (`string`) &mdash;
-       The complete query to limit; it must start with `SELECT`.
+       The complete query to limit; only a query that starts with `SELECT` is limited.
     - `$limit` (`float`) &mdash;
        The time limit in seconds; MySQL truncates it to whole milliseconds, MariaDB rounds it up to full seconds.
 
 - *Returns:*  `string` &mdash;
-    The limited query; unchanged if `$limit` is not bigger than 0 or the query already has a limit.
+    The limited query; unchanged if `$limit` is not bigger than 0, the query does not start with
+               `SELECT` or the query already has a limit.
 
