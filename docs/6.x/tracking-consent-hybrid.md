@@ -94,11 +94,20 @@ _paq.push(['setConsentGiven']);
 * `rememberConsentGiven( hoursToExpire )` stores the consent in a first-party cookie named `mtm_measurement_consent`, so later page views report it without calling the method again. As with the other consent cookies, it expires after 30 years unless you pass an expiry in hours.
 * `setConsentGiven()` reports consent for the current page view only. If your consent manager stores the decision itself, call `setConsentGiven()` on every page view where the visitor has consented.
 
-If you also call `requireCookieConsent()` and the visitor has not accepted cookies, Matomo cannot store the consent either, so `rememberConsentGiven()` does not survive the page view. Call `setConsentGiven()` on every page view until cookie consent is given, as any website tracking without cookies already has to.
+If you also call `requireCookieConsent()`, Matomo can store the consent only once cookies are allowed. When the visitor accepts both, call `rememberCookieConsentGiven()` before `rememberConsentGiven()`. In the other order, the consent is not stored and is lost on the next page view:
+
+```js
+myConsentManager.onAccept(function () {
+    _paq.push(['rememberCookieConsentGiven']);
+    _paq.push(['rememberConsentGiven']);
+});
+```
+
+Until the visitor accepts cookies, call `setConsentGiven()` on every page view where they have consented, as any website tracking without cookies already has to.
 
 Neither method requires `requireConsent()`. Requests already queued on the page carry the consent once it is given.
 
-On a website using Hybrid Tracking, neither method turns cookies on: consent to being measured is not an answer about cookies. A website that calls `disableCookies()` therefore stays cookieless after consent, and because the consent cannot be stored it is not carried to the next page view either, so call `setConsentGiven()` on every page view where the visitor has consented.
+With `requireConsentForRestrictedData()`, neither method turns cookies on: consent to being measured is not an answer about cookies. A website that calls `disableCookies()` therefore stays cookieless after consent, and because the consent cannot be stored it is not carried to the next page view either, so call `setConsentGiven()` on every page view where the visitor has consented.
 
 For example, with a consent manager that runs a callback when the visitor decides:
 
@@ -117,11 +126,11 @@ myConsentManager.onReject(function () {
 Only `setConsentGiven()` and `rememberConsentGiven()` report consent to being measured. These do not:
 
 * **`setCookieConsentGiven()` and `rememberCookieConsentGiven()`.** They record that the visitor accepted cookies, not that they agreed to be measured beyond what the policy allows. If your consent manager only calls these today, it also needs to call `setConsentGiven()` or `rememberConsentGiven()`.
-* **The `mtm_consent` cookie.** The opt-out form also writes this cookie, and opting back in there answers whether the visitor wants to be tracked at all, not whether they agree to be measured without restrictions.
+* **The `mtm_consent` cookie alone.** A `requireConsent()` website writes it, and so does the opt-out form when it cannot find the tracker on the page. It answers whether the visitor wants to be tracked at all, not whether they agree to be measured without restrictions.
 
 ## Step 4: handle withdrawal and opt-out
 
-On a website using Hybrid Tracking, "reject" and "opt out" mean different things and use different methods:
+On a page that calls `requireConsentForRestrictedData()`, "reject" and "opt out" mean different things and use different methods. On a page that uses `requireConsent()` instead, `forgetConsentGiven()` still opts the visitor out.
 
 | Visitor action | Method | Result |
 |---|---|---|
@@ -187,7 +196,6 @@ If your plugin withholds data under a compliance policy, you can relax it for co
 * `Piwik\Tracker\Request::hasConsent()` only returns whether this request reports consent. It returns `false` when Hybrid Tracking is off for the website or the website forces cookieless tracking, whatever the request reports. It does not check whether a policy is enforced.
 * `Piwik\Tracker\Request::measuresConsentAwareAnalytics()` returns whether Hybrid Tracking is on for the request's website and the website does not force cookieless tracking.
 * `Piwik\Plugins\PrivacyManager\Config::getConfiguredValue()` returns the value an administrator configured for one of PrivacyManager's privacy settings, such as `anonymizeReferrer`, without the stricter value a policy may enforce on top of it. Use it so that consent relaxes only what the policy requires and never what the administrator chose. It reads the tracker cache, so it is safe to call while tracking. It only supports the settings PrivacyManager caches for this and throws an exception for any other one.
-
 * `Piwik\Plugins\PrivacyManager\Settings\ConsentAwareAnalytics::isMeasuredForSite()` returns the same for a website outside of a tracking request, for example to decide whether a report is available.
 * The `Tracker.setVisitorIp` event has a third parameter, `$hasConsent` (default `false`), which is `true` when the IP is stored for a consenting visit.
 
