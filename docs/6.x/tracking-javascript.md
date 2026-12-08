@@ -125,7 +125,7 @@ Matomo provides a mechanism to manage your user's tracking consent. You can requ
 *   `isConsentRequired()` - Returns true or false depending on whether `requireConsent` was called previously.
 *   `isRestrictedDataConsentRequired()` - Returns true or false depending on whether `requireConsentForRestrictedData` was called previously.
 *   `hasVisitorConsented()` - Returns true once the visitor has given consent on a page that called `requireConsentForRestrictedData()` or `requireConsent()`, and false otherwise.
-*   `hasConsent()` - Returns true if tracking is enabled for the visitor (regardless of cookie consent), false if tracking is disbaled for the visitor via `forgetConsentGiven()` or another method. With `requireConsentForRestrictedData()`, it stays true before consent and after `forgetConsentGiven()`; use `hasVisitorConsented()` instead.
+*   `hasConsent()` - Returns true if tracking is enabled for the visitor (regardless of cookie consent), false if tracking is disabled for the visitor via `forgetConsentGiven()` or another method. With `requireConsentForRestrictedData()`, it stays true before consent and after `forgetConsentGiven()`; use `hasVisitorConsented()` instead.
 
 Matomo also provides a mechanism to manage your user's cookie consent. You can require that users consent to using cookies. Tracking requests will be always sent but depending on the consent cookies will be used or not used.
 
