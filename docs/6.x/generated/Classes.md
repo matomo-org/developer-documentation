@@ -5,14 +5,17 @@ This is a complete list of available classes:
 
 - [`API\Request`](Piwik/API/Request.md) &mdash; Dispatches API requests to the appropriate API method.
 - [`Access`](Piwik/Access.md) &mdash; Singleton that manages user access to Piwik resources.
+- [`Access\Capability`](Piwik/Access/Capability.md) &mdash; Base class for capabilities that plugins add using the `Access.Capability.addCapabilities` event.
 - [`Archive`](Piwik/Archive.md) &mdash; The **Archive** class is used to query cached analytics statistics (termed "archive data").
 - [`ArchiveProcessor`](Piwik/ArchiveProcessor.md) &mdash; Used by [Archiver](/api-reference/Piwik/Plugin/Archiver) instances to insert and aggregate archive data.
 - [`ArchiveProcessor\Parameters`](Piwik/ArchiveProcessor/Parameters.md) &mdash; Contains the analytics parameters for the reports that are currently being archived.
 - [`ArchiveProcessor\Record`](Piwik/ArchiveProcessor/Record.md)
+- [`ArchiveProcessor\RecordBuilder`](Piwik/ArchiveProcessor/RecordBuilder.md) &mdash; Inherit from this class to define archiving logic for one or more records.
 - [`Archive\ArchiveInvalidator`](Piwik/Archive/ArchiveInvalidator.md) &mdash; Service that can be used to invalidate archives or add archive references to a list so they will be invalidated later.
 - [`AuthResult`](Piwik/AuthResult.md) &mdash; Authentication result.
 - [`Auth\Password`](Piwik/Auth/Password.md) &mdash; Main class to handle actions related to password hashing and verification.
 - [`Auth\PasswordStrength`](Piwik/Auth/PasswordStrength.md) &mdash; Main class to handle actions related to password strength rules and verification of those rules.
+- [`Category\Category`](Piwik/Category/Category.md) &mdash; Base type for category.
 - [`Category\Subcategory`](Piwik/Category/Subcategory.md) &mdash; Base type for subcategories.
 - [`Columns\ComputedMetricFactory`](Piwik/Columns/ComputedMetricFactory.md) &mdash; A factory to create computed metrics.
 - [`Columns\Dimension`](Piwik/Columns/Dimension.md)
@@ -27,7 +30,9 @@ This is a complete list of available classes:
 - [`Columns\Updater`](Piwik/Columns/Updater.md) &mdash; Class that handles dimension updates
 - [`Common`](Piwik/Common.md) &mdash; Contains helper methods used by both Piwik Core and the Piwik Tracking engine.
 - [`Config`](Piwik/Config.md) &mdash; Singleton that provides read & write access to Piwik's INI configuration.
+- [`Container\StaticContainer`](Piwik/Container/StaticContainer.md) &mdash; Static access to the DI container.
 - [`DI`](Piwik/DI.md) &mdash; Proxy class for using DI related methods
+- [`DataAccess\ArchivingDbAdapter`](Piwik/DataAccess/ArchivingDbAdapter.md) &mdash; Wraps a database adapter for archiving queries.
 - [`DataAccess\LogAggregator`](Piwik/DataAccess/LogAggregator.md) &mdash; Contains methods that calculate metrics by aggregating log data (visits, actions, conversions, ecommerce items).
 - [`DataTable`](Piwik/DataTable.md) &mdash; The primary data structure used to store analytics data in Piwik.
 - [`DataTable\BaseFilter`](Piwik/DataTable/BaseFilter.md) &mdash; A filter is set of logic that manipulates a DataTable.
@@ -70,9 +75,19 @@ This is a complete list of available classes:
 - [`Date`](Piwik/Date.md) &mdash; Utility class that wraps date/time related PHP functions.
 - [`Db`](Piwik/Db.md) &mdash; Contains SQL related helper functions for Piwik's MySQL database.
 - [`DbHelper`](Piwik/DbHelper.md) &mdash; Contains database related helper functions.
+- [`Development`](Piwik/Development.md) &mdash; Development related checks and tools.
+- [`Exception\DI\DependencyException`](Piwik/Exception/DI/DependencyException.md) &mdash; Thrown when a container entry exists but cannot be created, e.g.
+- [`Exception\DI\NotFoundException`](Piwik/Exception/DI/NotFoundException.md) &mdash; Thrown when no container entry is registered under the requested name.
+- [`Exception\InvalidRequestParameterException`](Piwik/Exception/InvalidRequestParameterException.md) &mdash; Exception for a tracking request with an invalid parameter value.
+- [`Exception\NoPrivilegesException`](Piwik/Exception/NoPrivilegesException.md) &mdash; Exception for a user who lacks the privileges for an action.
+- [`Exception\ThingNotFoundException`](Piwik/Exception/ThingNotFoundException.md) &mdash; Exception for a requested entity that does not exist.
+- [`Exception\UnexpectedWebsiteFoundException`](Piwik/Exception/UnexpectedWebsiteFoundException.md) &mdash; Exception for a website (idSite) that does not exist or was not expected.
 - [`Filesystem`](Piwik/Filesystem.md) &mdash; Contains helper functions that deal with the filesystem.
 - [`FrontController`](Piwik/FrontController.md) &mdash; This singleton dispatches requests to the appropriate plugin Controller.
 - [`Http`](Piwik/Http.md) &mdash; Contains HTTP client related helper methods that can retrieve content from remote servers and optionally save to a local file.
+- [`Http\BadRequestException`](Piwik/Http/BadRequestException.md) &mdash; Exception for an invalid request.
+- [`Http\EgressBlockedException`](Piwik/Http/EgressBlockedException.md) &mdash; Thrown when the SSRF-safe fetch path in {@see \Piwik\Http} refuses a request: a non-public target, or an unmet precondition (curl, an http(s) scheme, no forward proxy).
+- [`Http\JsonResponse`](Piwik/Http/JsonResponse.md) &mdash; Marks a controller action as always returning a JSON response.
 - [`Http\SecurityHeaders`](Piwik/Http/SecurityHeaders.md) &mdash; Sends the response headers for a data response: one that carries data rather than application UI.
 - [`IP`](Piwik/IP.md) &mdash; Contains IP address helper functions (for both IPv4 and IPv6).
 - [`Intl\Data\Provider\CurrencyDataProvider`](Piwik/Intl/Data/Provider/CurrencyDataProvider.md) &mdash; Provides currency data.
@@ -80,6 +95,7 @@ This is a complete list of available classes:
 - [`Intl\Data\Provider\RegionDataProvider`](Piwik/Intl/Data/Provider/RegionDataProvider.md) &mdash; Provides region related data (continents, countries, etc.).
 - [`Log`](Piwik/Log.md) &mdash; Logging utility class.
 - [`Mail`](Piwik/Mail.md) &mdash; Class for sending mails
+- [`Mail\Transport`](Piwik/Mail/Transport.md) &mdash; Sends mails.
 - [`Menu\MenuAbstract`](Piwik/Menu/MenuAbstract.md) &mdash; Base class for classes that manage one of Piwik's menus.
 - [`Menu\MenuAdmin`](Piwik/Menu/MenuAdmin.md) &mdash; Contains menu entries for the Admin menu.
 - [`Menu\MenuTop`](Piwik/Menu/MenuTop.md) &mdash; Contains menu entries for the Top menu (the menu at the very top of the page).
@@ -92,12 +108,19 @@ This is a complete list of available classes:
 - [`Notification\Manager`](Piwik/Notification/Manager.md) &mdash; Posts and removes UI notifications (see [Notification](/api-reference/Piwik/Notification) to learn more).
 - [`Option`](Piwik/Option.md) &mdash; Convenient key-value storage for user specified options and temporary data that needs to be persisted beyond one request.
 - [`Period`](Piwik/Period.md) &mdash; Date range representation.
+- [`Period\Day`](Piwik/Period/Day.md) &mdash; Represents a single day period.
+- [`Period\Factory`](Piwik/Period/Factory.md) &mdash; Creates Period instances using the values used for the 'period' and 'date' query parameters.
+- [`Period\Month`](Piwik/Period/Month.md) &mdash; Represents a single month period.
 - [`Period\Range`](Piwik/Period/Range.md) &mdash; Arbitrary date range representation.
+- [`Period\Week`](Piwik/Period/Week.md) &mdash; Represents a single week period.
+- [`Period\Year`](Piwik/Period/Year.md) &mdash; Represents a single year period.
 - [`Piwik`](Piwik/Piwik.md) &mdash; Main piwik helper class.
 - [`Plugin`](Piwik/Plugin.md) &mdash; Base class of all Plugin Descriptor classes.
 - [`Plugin\API`](Piwik/Plugin/API.md) &mdash; The base class of all API singletons.
 - [`Plugin\AggregatedMetric`](Piwik/Plugin/AggregatedMetric.md) &mdash; Base type for metric metadata classes that describe aggregated metrics.
+- [`Plugin\ArchivedMetric`](Piwik/Plugin/ArchivedMetric.md) &mdash; Represents a metric that is calculated from a dimension column when archiving, eg, a count or sum of a log table column.
 - [`Plugin\Archiver`](Piwik/Plugin/Archiver.md) &mdash; The base class that should be extended by plugins that compute their own analytics data.
+- [`Plugin\ComputedMetric`](Piwik/Plugin/ComputedMetric.md) &mdash; Represents a metric computed from two other metrics, eg, an average or a rate.
 - [`Plugin\Controller`](Piwik/Plugin/Controller.md) &mdash; Base class of all plugin Controllers.
 - [`Plugin\ControllerAdmin`](Piwik/Plugin/ControllerAdmin.md) &mdash; Base class of plugin controllers that provide administrative functionality.
 - [`Plugin\Dimension\ActionDimension`](Piwik/Plugin/Dimension/ActionDimension.md) &mdash; Defines a new action dimension that records any information during tracking for each action.
@@ -112,6 +135,8 @@ This is a complete list of available classes:
 - [`Plugin\Segment`](Piwik/Plugin/Segment.md) &mdash; Creates a new segment that can be used for instance within the \Piwik\Columns\Dimension::configureSegment() method.
 - [`Plugin\SettingsProvider`](Piwik/Plugin/SettingsProvider.md) &mdash; Base class of all plugin settings providers.
 - [`Plugin\Tasks`](Piwik/Plugin/Tasks.md) &mdash; Base class for all Tasks declarations.
+- [`Plugin\ThemeStyles`](Piwik/Plugin/ThemeStyles.md) &mdash; Holds the theme variables.
+- [`Plugin\UserPreference`](Piwik/Plugin/UserPreference.md) &mdash; Base class for a per-user preference stored and read through `UsersManager.setUserPreference` and `UsersManager.getUserPreference`.
 - [`Plugin\ViewDataTable`](Piwik/Plugin/ViewDataTable.md) &mdash; The base class of all report visualizations.
 - [`Plugin\Visualization`](Piwik/Plugin/Visualization.md) &mdash; The base class for report visualizations that output HTML and use JavaScript.
 - [`Plugins\AIAgents\Columns\Metrics\AIAgentMetric`](Piwik/Plugins/AIAgents/Columns/Metrics/AIAgentMetric.md) &mdash; Processed metric for AIAgents.get API method which just copies VisitsSummary.get metrics as differently named metrics.
@@ -154,11 +179,13 @@ This is a complete list of available classes:
 - [`Plugins\CoreHome\SystemSummary\Item`](Piwik/Plugins/CoreHome/SystemSummary/Item.md) &mdash; This class can be used to add a new entry / item to the system summary widget.
 - [`Plugins\CoreVisualizations\Metrics\Formatter\Numeric`](Piwik/Plugins/CoreVisualizations/Metrics/Formatter/Numeric.md) &mdash; A metrics formatter that prettifies metric values without returning string values.
 - [`Plugins\CoreVisualizations\Visualizations\Cloud\Config`](Piwik/Plugins/CoreVisualizations/Visualizations/Cloud/Config.md) &mdash; DataTable Visualization that derives from HtmlTable and sets show_extra_columns to true.
-- [`Plugins\CoreVisualizations\Visualizations\Graph\Config`](Piwik/Plugins/CoreVisualizations/Visualizations/Graph/Config.md) &mdash; DataTable Visualization that derives from HtmlTable and sets show_extra_columns to true.
-- [`Plugins\CoreVisualizations\Visualizations\HtmlTable\Config`](Piwik/Plugins/CoreVisualizations/Visualizations/HtmlTable/Config.md) &mdash; Configuration for the HtmlTable visualization.
-- [`Plugins\CoreVisualizations\Visualizations\JqplotGraph\Config`](Piwik/Plugins/CoreVisualizations/Visualizations/JqplotGraph/Config.md) &mdash; DataTable Visualization that derives from HtmlTable and sets show_extra_columns to true.
+- [`Plugins\CoreVisualizations\Visualizations\Graph\Config`](Piwik/Plugins/CoreVisualizations/Visualizations/Graph/Config.md) &mdash; Display properties of the Graph visualizations.
+- [`Plugins\CoreVisualizations\Visualizations\HtmlTable\Config`](Piwik/Plugins/CoreVisualizations/Visualizations/HtmlTable/Config.md) &mdash; Display properties of the HtmlTable visualization.
+- [`Plugins\CoreVisualizations\Visualizations\JqplotGraph\Config`](Piwik/Plugins/CoreVisualizations/Visualizations/JqplotGraph/Config.md) &mdash; Display properties of the jqPlot graph visualizations.
 - [`Plugins\CoreVisualizations\Visualizations\JqplotGraph\Evolution\Config`](Piwik/Plugins/CoreVisualizations/Visualizations/JqplotGraph/Evolution/Config.md) &mdash; DataTable Visualization that derives from HtmlTable and sets show_extra_columns to true.
-- [`Plugins\CoreVisualizations\Visualizations\Sparklines\Config`](Piwik/Plugins/CoreVisualizations/Visualizations/Sparklines/Config.md) &mdash; DataTable Visualization that derives from Sparklines.
+- [`Plugins\CoreVisualizations\Visualizations\Sparkline`](Piwik/Plugins/CoreVisualizations/Visualizations/Sparkline.md) &mdash; Reads the requested DataTable from the API and prepare data for the Sparkline view.
+- [`Plugins\CoreVisualizations\Visualizations\Sparklines`](Piwik/Plugins/CoreVisualizations/Visualizations/Sparklines.md) &mdash; Reads the requested DataTable from the API and prepares data for the Sparklines view.
+- [`Plugins\CoreVisualizations\Visualizations\Sparklines\Config`](Piwik/Plugins/CoreVisualizations/Visualizations/Sparklines/Config.md) &mdash; Display properties of the Sparklines visualization.
 - [`Plugins\CustomDimensions\Columns\Metrics\AverageTimeOnDimension`](Piwik/Plugins/CustomDimensions/Columns/Metrics/AverageTimeOnDimension.md) &mdash; The average amount of time spent on a dimension.
 - [`Plugins\CustomDimensions\Dimension\Name`](Piwik/Plugins/CustomDimensions/Dimension/Name.md)
 - [`Plugins\CustomJsTracker\TrackerUpdater`](Piwik/Plugins/CustomJsTracker/TrackerUpdater.md) &mdash; Updates the Piwik JavaScript Tracker "piwik.js" in case plugins extend the tracker.
@@ -192,6 +219,7 @@ This is a complete list of available classes:
 - [`Plugins\Live\Visitor`](Piwik/Plugins/Live/Visitor.md)
 - [`Plugins\Live\VisitorDetailsAbstract`](Piwik/Plugins/Live/VisitorDetailsAbstract.md) &mdash; Class VisitorDetailsAbstract
 - [`Plugins\Live\Visualizations\VisitorLog\Config`](Piwik/Plugins/Live/Visualizations/VisitorLog/Config.md) &mdash; DataTable Visualization that derives from HtmlTable and sets show_extra_columns to true.
+- [`Plugins\Login\PasswordVerifier`](Piwik/Plugins/Login/PasswordVerifier.md) &mdash; Verifies the password of the current user and requires a recent verification before sensitive actions.
 - [`Plugins\Login\SecondFactorVerifier`](Piwik/Plugins/Login/SecondFactorVerifier.md) &mdash; Requires the current user to confirm a sensitive action with their second factor, e.g.
 - [`Plugins\MobileMessaging\SMSProvider`](Piwik/Plugins/MobileMessaging/SMSProvider.md) &mdash; The SMSProvider abstract class is used as a base class for SMS provider implementations.
 - [`Plugins\MultiSites\Columns\Metrics\EcommerceOnlyEvolutionMetric`](Piwik/Plugins/MultiSites/Columns/Metrics/EcommerceOnlyEvolutionMetric.md) &mdash; Ecommerce evolution metric adapter.
@@ -211,12 +239,14 @@ This is a complete list of available classes:
 - [`Plugins\TagManager\Template\Variable\BaseVariable`](Piwik/Plugins/TagManager/Template/Variable/BaseVariable.md)
 - [`Plugins\Tour\Engagement\Challenge`](Piwik/Plugins/Tour/Engagement/Challenge.md) &mdash; Defines a new challenge which a super user needs to complete in order to become a "Matomo expert".
 - [`Plugins\TreemapVisualization\TreemapConfig`](Piwik/Plugins/TreemapVisualization/TreemapConfig.md) &mdash; DataTable Visualization that derives from HtmlTable and sets show_extra_columns to true.
+- [`Plugins\UserCountry\LocationProvider`](Piwik/Plugins/UserCountry/LocationProvider.md) &mdash; The base class of all LocationProviders.
 - [`Plugins\UsersManager\UserPreferences`](Piwik/Plugins/UsersManager/UserPreferences.md)
 - [`Plugins\VisitFrequency\Columns\Metrics\ReturningMetric`](Piwik/Plugins/VisitFrequency/Columns/Metrics/ReturningMetric.md) &mdash; Processed metric for VisitFrequency.get API method which just copies VisitsSummary.get metrics as differently named metrics.
 - [`RankingQuery`](Piwik/RankingQuery.md) &mdash; The ranking query class wraps an arbitrary SQL query with more SQL that limits the number of results while aggregating the rest in an a new "Others" row.
 - [`Report\ReportWidgetConfig`](Piwik/Report/ReportWidgetConfig.md) &mdash; Defines a widget config that is used to render a report.
 - [`Report\ReportWidgetFactory`](Piwik/Report/ReportWidgetFactory.md) &mdash; Report widget factory.
 - [`Request`](Piwik/Request.md) &mdash; Provides (type safe) access methods for request parameters.
+- [`Scheduler\RetryableException`](Piwik/Scheduler/RetryableException.md) &mdash; Exception a scheduled task can throw to indicate that the task is safe to retry.
 - [`Scheduler\Schedule\Daily`](Piwik/Scheduler/Schedule/Daily.md) &mdash; Daily class is used to schedule tasks every day.
 - [`Scheduler\Schedule\Hourly`](Piwik/Scheduler/Schedule/Hourly.md) &mdash; Hourly class is used to schedule tasks every hour.
 - [`Scheduler\Schedule\Monthly`](Piwik/Scheduler/Schedule/Monthly.md) &mdash; Monthly class is used to schedule tasks every month.
@@ -232,13 +262,22 @@ This is a complete list of available classes:
 - [`Settings\FieldConfig`](Piwik/Settings/FieldConfig.md) &mdash; Lets you configure a form field.
 - [`Settings\FieldConfig\ArrayField`](Piwik/Settings/FieldConfig/ArrayField.md) &mdash; Lets you configure a field for a field array.
 - [`Settings\FieldConfig\MultiPair`](Piwik/Settings/FieldConfig/MultiPair.md) &mdash; Lets you configure a multi pair field.
+- [`Settings\Measurable\MeasurableProperty`](Piwik/Settings/Measurable/MeasurableProperty.md) &mdash; Describes a Measurable property for a measurable type such as a website, a mobile app, .
+- [`Settings\Measurable\MeasurableSetting`](Piwik/Settings/Measurable/MeasurableSetting.md) &mdash; Describes a Measurable setting for a measurable type such as a website, a mobile app, .
 - [`Settings\Plugin\SystemConfigSetting`](Piwik/Settings/Plugin/SystemConfigSetting.md) &mdash; Describes a system wide setting.
 - [`Settings\Plugin\SystemSetting`](Piwik/Settings/Plugin/SystemSetting.md) &mdash; Describes a system wide setting.
+- [`Settings\Plugin\UserSetting`](Piwik/Settings/Plugin/UserSetting.md) &mdash; Describes a per user setting.
 - [`Settings\Setting`](Piwik/Settings/Setting.md) &mdash; Base setting type class.
 - [`Settings\Settings`](Piwik/Settings/Settings.md) &mdash; Base class of all settings providers.
 - [`Singleton`](Piwik/Singleton.md) &mdash; The singleton base class restricts the instantiation of derived classes to one object only.
 - [`Site`](Piwik/Site.md) &mdash; Provides access to individual [site entity](/guides/persistence-and-the-mysql-backend#websites-aka-sites) data (including name, URL, etc.).
 - [`SiteContentDetector`](Piwik/SiteContentDetector.md) &mdash; This class provides detection functions for specific content on a site.
+- [`Tracker\Cache`](Piwik/Tracker/Cache.md) &mdash; Simple cache mechanism used in Tracker to avoid requesting settings from mysql on every request
+- [`Tracker\LogTable`](Piwik/Tracker/LogTable.md) &mdash; Base class for LogTables.
+- [`Tracker\Request`](Piwik/Tracker/Request.md) &mdash; The Request object holding the http parameters for this tracking request.
+- [`Tracker\RequestProcessor`](Piwik/Tracker/RequestProcessor.md) &mdash; Base class for all tracker RequestProcessors.
+- [`Tracker\Visit\VisitProperties`](Piwik/Tracker/Visit/VisitProperties.md) &mdash; Holds temporary data for tracking requests.
+- [`Tracker\Visitor`](Piwik/Tracker/Visitor.md)
 - [`Translation\Translator`](Piwik/Translation/Translator.md) &mdash; Translates messages.
 - [`Updater`](Piwik/Updater.md) &mdash; Load and execute all relevant, incremental update scripts for Piwik core and plugins, and bump the component version numbers for completed updates.
 - [`Updater\Migration`](Piwik/Updater/Migration.md) &mdash; Base class for migrations.
@@ -251,12 +290,20 @@ This is a complete list of available classes:
 - [`Updates`](Piwik/Updates.md) &mdash; Base class for update scripts.
 - [`Url`](Piwik/Url.md) &mdash; Provides URL related helper methods.
 - [`UrlHelper`](Piwik/UrlHelper.md) &mdash; Contains less commonly needed URL helper methods.
+- [`Validators\BaseValidator`](Piwik/Validators/BaseValidator.md) &mdash; Base class for validators.
+- [`Validators\CharacterLength`](Piwik/Validators/CharacterLength.md) &mdash; Validator that fails when a string or number has fewer characters than the minimum or more than the maximum.
+- [`Validators\Email`](Piwik/Validators/Email.md) &mdash; Validator that fails for a value that is not a valid email address.
+- [`Validators\Exception`](Piwik/Validators/Exception.md) &mdash; Exception thrown by validators when a value is invalid.
+- [`Validators\NotEmpty`](Piwik/Validators/NotEmpty.md) &mdash; Validator that fails for a value PHP's `empty()` treats as empty, which includes `0`, `'0'` and an empty array.
+- [`Validators\NumberRange`](Piwik/Validators/NumberRange.md) &mdash; Validator that fails for a non-numeric value or a number outside the optional minimum and maximum.
+- [`Validators\UrlLike`](Piwik/Validators/UrlLike.md) &mdash; Validator that fails for a value that does not look like a URL.
+- [`Validators\WhitelistedValue`](Piwik/Validators/WhitelistedValue.md) &mdash; Validator that fails for a value that is not one of the allowed values.
 - [`Version`](Piwik/Version.md) &mdash; Matomo version information.
 - [`View`](Piwik/View.md) &mdash; Encapsulates and manages a [Twig](https://twig.sensiolabs.org/) template.
 - [`ViewDataTable\Config`](Piwik/ViewDataTable/Config.md) &mdash; Contains base display properties for [ViewDataTable](/api-reference/Piwik/Plugin/ViewDataTable)s.
 - [`ViewDataTable\Factory`](Piwik/ViewDataTable/Factory.md) &mdash; Provides a means of creating [ViewDataTable](/api-reference/Piwik/Plugin/ViewDataTable) instances by ID.
 - [`ViewDataTable\RequestConfig`](Piwik/ViewDataTable/RequestConfig.md) &mdash; Contains base request properties for [ViewDataTable](/api-reference/Piwik/Plugin/ViewDataTable) instances.
-- [`View\SecurityPolicy`](Piwik/View/SecurityPolicy.md) &mdash; Content Security Policy HTTP Header management class
+- [`View\SecurityPolicy`](Piwik/View/SecurityPolicy.md) &mdash; Content Security Policy HTTP Header management class.
 - [`View\UIControl`](Piwik/View/UIControl.md) &mdash; Base type of UI controls.
 - [`Widget\Widget`](Piwik/Widget/Widget.md) &mdash; Defines a new widget.
 - [`Widget\WidgetConfig`](Piwik/Widget/WidgetConfig.md) &mdash; Configures a widget.

@@ -13,9 +13,12 @@ This abstract class defines the following properties:
 - [`$columnName`](#$columnname) &mdash; This will be the name of the column in the database table if a $columnType is specified.
 - [`$columnType`](#$columntype) &mdash; If a columnType is defined, we will create a column in the MySQL table having this type.
 - [`$type`](#$type) &mdash; Defines what kind of data type this dimension holds.
+- [`$nameSingular`](#$namesingular) &mdash; Translation key for name singular
 - [`$namePlural`](#$nameplural) &mdash; Translation key for name plural
+- [`$category`](#$category) &mdash; Translation key for category
 - [`$segmentName`](#$segmentname) &mdash; By defining a segment name a user will be able to filter their visitors by this column.
 - [`$suggestedValuesCallback`](#$suggestedvaluescallback) &mdash; Sets a callback which will be executed when user will call for suggested values for segment.
+- [`$suggestedValuesApi`](#$suggestedvaluesapi) &mdash; An API method whose rows' `segment` metadata is used to determine the suggested values should browser archiving be disabled.
 - [`$acceptValues`](#$acceptvalues) &mdash; Here you should explain which values are accepted/useful for your segment, for example: "1, 2, 3, etc." or "comcast.net, proxad.net, etc.".
 - [`$sqlSegment`](#$sqlsegment) &mdash; Defines to which column in the MySQL database the segment belongs (if one is configured).
 - [`$sqlFilter`](#$sqlfilter) &mdash; Interesting when specifying a segment.
@@ -58,11 +61,31 @@ formatted differently for example.
 
 - It is a `string` value.
 
+<a name="$namesingular" id="$namesingular"></a>
+<a name="nameSingular" id="nameSingular"></a>
+### `$nameSingular`
+
+Translation key for name singular
+
+#### Signature
+
+- It is a `string` value.
+
 <a name="$nameplural" id="$nameplural"></a>
 <a name="namePlural" id="namePlural"></a>
 ### `$namePlural`
 
 Translation key for name plural
+
+#### Signature
+
+- It is a `string` value.
+
+<a name="$category" id="$category"></a>
+<a name="category" id="category"></a>
+### `$category`
+
+Translation key for category
 
 #### Signature
 
@@ -88,6 +111,17 @@ Sets a callback which will be executed when user will call for suggested values 
 #### Signature
 
 - It is a `callable` value.
+
+<a name="$suggestedvaluesapi" id="$suggestedvaluesapi"></a>
+<a name="suggestedValuesApi" id="suggestedValuesApi"></a>
+### `$suggestedValuesApi`
+
+An API method whose rows' `segment` metadata is used to determine the suggested values should browser
+archiving be disabled. Each row must have a `segment` metadata like `<segmentName>==<value>` for this to work.
+
+#### Signature
+
+- It is a `string` value.
 
 <a name="$acceptvalues" id="$acceptvalues"></a>
 <a name="acceptValues" id="acceptValues"></a>
@@ -204,6 +238,7 @@ The abstract class defines the following methods:
 - [`configureSegments()`](#configuresegments) &mdash; Overwrite this method to configure segments.
 - [`configureMetrics()`](#configuremetrics) &mdash; Configures metrics for this dimension.
 - [`getSegmentName()`](#getsegmentname) &mdash; Returns the name of the segment that this dimension defines
+- [`getColumnName()`](#getcolumnname) &mdash; Get the name of the dimension column.
 - [`getSqlSegment()`](#getsqlsegment) &mdash; Returns a sql segment expression for this dimension.
 - [`getDbTableName()`](#getdbtablename) &mdash; Returns the name of the database table this dimension belongs to.
 - [`getId()`](#getid) &mdash; Returns a unique string ID for this dimension.
@@ -457,6 +492,18 @@ Returns the name of the segment that this dimension defines
 #### Signature
 
 - It returns a `string` value.
+
+<a name="getcolumnname" id="getcolumnname"></a>
+<a name="getColumnName" id="getColumnName"></a>
+### `getColumnName()`
+
+Get the name of the dimension column.
+
+#### Signature
+
+
+- *Returns:*  `string` &mdash;
+    The column name, or an empty string if the dimension has no column.
 
 <a name="getsqlsegment" id="getsqlsegment"></a>
 <a name="getSqlSegment" id="getSqlSegment"></a>

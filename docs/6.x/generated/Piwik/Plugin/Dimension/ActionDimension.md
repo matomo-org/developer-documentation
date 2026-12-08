@@ -22,9 +22,12 @@ This abstract class defines the following properties:
 - [`$columnName`](#$columnname) &mdash; This will be the name of the column in the database table if a $columnType is specified. Inherited from [`Dimension`](../../../Piwik/Columns/Dimension.md)
 - [`$columnType`](#$columntype) &mdash; If a columnType is defined, we will create a column in the MySQL table having this type. Inherited from [`Dimension`](../../../Piwik/Columns/Dimension.md)
 - [`$type`](#$type) &mdash; Defines what kind of data type this dimension holds. Inherited from [`Dimension`](../../../Piwik/Columns/Dimension.md)
+- [`$nameSingular`](#$namesingular) &mdash; Translation key for name singular Inherited from [`Dimension`](../../../Piwik/Columns/Dimension.md)
 - [`$namePlural`](#$nameplural) &mdash; Translation key for name plural Inherited from [`Dimension`](../../../Piwik/Columns/Dimension.md)
+- [`$category`](#$category) &mdash; Translation key for the category of the dimension.
 - [`$segmentName`](#$segmentname) &mdash; By defining a segment name a user will be able to filter their visitors by this column. Inherited from [`Dimension`](../../../Piwik/Columns/Dimension.md)
 - [`$suggestedValuesCallback`](#$suggestedvaluescallback) &mdash; Sets a callback which will be executed when user will call for suggested values for segment. Inherited from [`Dimension`](../../../Piwik/Columns/Dimension.md)
+- [`$suggestedValuesApi`](#$suggestedvaluesapi) &mdash; An API method whose rows' `segment` metadata is used to determine the suggested values should browser archiving be disabled. Inherited from [`Dimension`](../../../Piwik/Columns/Dimension.md)
 - [`$acceptValues`](#$acceptvalues) &mdash; Here you should explain which values are accepted/useful for your segment, for example: "1, 2, 3, etc." or "comcast.net, proxad.net, etc.". Inherited from [`Dimension`](../../../Piwik/Columns/Dimension.md)
 - [`$sqlSegment`](#$sqlsegment) &mdash; Defines to which column in the MySQL database the segment belongs (if one is configured). Inherited from [`Dimension`](../../../Piwik/Columns/Dimension.md)
 - [`$sqlFilter`](#$sqlfilter) &mdash; Interesting when specifying a segment. Inherited from [`Dimension`](../../../Piwik/Columns/Dimension.md)
@@ -67,11 +70,31 @@ formatted differently for example.
 
 - It is a `string` value.
 
+<a name="$namesingular" id="$namesingular"></a>
+<a name="nameSingular" id="nameSingular"></a>
+### `$nameSingular`
+
+Translation key for name singular
+
+#### Signature
+
+- It is a `string` value.
+
 <a name="$nameplural" id="$nameplural"></a>
 <a name="namePlural" id="namePlural"></a>
 ### `$namePlural`
 
 Translation key for name plural
+
+#### Signature
+
+- It is a `string` value.
+
+<a name="$category" id="$category"></a>
+<a name="category" id="category"></a>
+### `$category`
+
+Translation key for the category of the dimension.
 
 #### Signature
 
@@ -97,6 +120,17 @@ Sets a callback which will be executed when user will call for suggested values 
 #### Signature
 
 - It is a `callable` value.
+
+<a name="$suggestedvaluesapi" id="$suggestedvaluesapi"></a>
+<a name="suggestedValuesApi" id="suggestedValuesApi"></a>
+### `$suggestedValuesApi`
+
+An API method whose rows' `segment` metadata is used to determine the suggested values should browser
+archiving be disabled. Each row must have a `segment` metadata like `<segmentName>==<value>` for this to work.
+
+#### Signature
+
+- It is a `string` value.
 
 <a name="$acceptvalues" id="$acceptvalues"></a>
 <a name="acceptValues" id="acceptValues"></a>
@@ -213,6 +247,7 @@ The abstract class defines the following methods:
 - [`configureSegments()`](#configuresegments) &mdash; Overwrite this method to configure segments. Inherited from [`Dimension`](../../../Piwik/Columns/Dimension.md)
 - [`configureMetrics()`](#configuremetrics) &mdash; Configures metrics for this dimension. Inherited from [`Dimension`](../../../Piwik/Columns/Dimension.md)
 - [`getSegmentName()`](#getsegmentname) &mdash; Returns the name of the segment that this dimension defines Inherited from [`Dimension`](../../../Piwik/Columns/Dimension.md)
+- [`getColumnName()`](#getcolumnname) &mdash; Get the name of the dimension column. Inherited from [`Dimension`](../../../Piwik/Columns/Dimension.md)
 - [`getSqlSegment()`](#getsqlsegment) &mdash; Returns a sql segment expression for this dimension. Inherited from [`Dimension`](../../../Piwik/Columns/Dimension.md)
 - [`getDbTableName()`](#getdbtablename) &mdash; Returns the name of the database table this dimension belongs to. Inherited from [`Dimension`](../../../Piwik/Columns/Dimension.md)
 - [`getId()`](#getid) &mdash; Returns a unique string ID for this dimension. Inherited from [`Dimension`](../../../Piwik/Columns/Dimension.md)
@@ -470,6 +505,18 @@ Returns the name of the segment that this dimension defines
 
 - It returns a `string` value.
 
+<a name="getcolumnname" id="getcolumnname"></a>
+<a name="getColumnName" id="getColumnName"></a>
+### `getColumnName()`
+
+Get the name of the dimension column.
+
+#### Signature
+
+
+- *Returns:*  `string` &mdash;
+    The column name, or an empty string if the dimension has no column.
+
 <a name="getsqlsegment" id="getsqlsegment"></a>
 <a name="getSqlSegment" id="getSqlSegment"></a>
 ### `getSqlSegment()`
@@ -574,7 +621,7 @@ those.
 #### Signature
 
 -  It accepts the following parameter(s):
-    - `$request` (`Piwik\Tracker\Request`) &mdash;
+    - `$request` ([`Request`](../../../Piwik/Tracker/Request.md)) &mdash;
       
     - `$action` (`Piwik\Tracker\Action`) &mdash;
       
@@ -605,9 +652,9 @@ any value to the column or return boolan false in case you do not want to save a
 #### Signature
 
 -  It accepts the following parameter(s):
-    - `$request` (`Piwik\Tracker\Request`) &mdash;
+    - `$request` ([`Request`](../../../Piwik/Tracker/Request.md)) &mdash;
       
-    - `$visitor` (`Piwik\Tracker\Visitor`) &mdash;
+    - `$visitor` ([`Visitor`](../../../Piwik/Tracker/Visitor.md)) &mdash;
       
     - `$action` (`Piwik\Tracker\Action`) &mdash;
       

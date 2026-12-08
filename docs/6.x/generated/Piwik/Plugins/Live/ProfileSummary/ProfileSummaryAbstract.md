@@ -7,6 +7,23 @@ Class ProfileSummaryAbstract
 
 This class can be implemented in a plugin to provide a new profile summary
 
+Properties
+----------
+
+This abstract class defines the following properties:
+
+- [`$profile`](#$profile) &mdash; Visitor profile information (will be automatically set)
+
+<a name="$profile" id="$profile"></a>
+<a name="profile" id="profile"></a>
+### `$profile`
+
+Visitor profile information (will be automatically set)
+
+#### Signature
+
+- It is a `array` value.
+
 Methods
 -------
 

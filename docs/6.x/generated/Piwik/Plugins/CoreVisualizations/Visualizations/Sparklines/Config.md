@@ -3,7 +3,9 @@
 Config
 ======
 
-DataTable Visualization that derives from Sparklines.
+Display properties of the Sparklines visualization.
+
+Set them via `$view->config` in Report::configureView().
 
 Properties
 ----------
@@ -42,7 +44,7 @@ This class defines the following properties:
 - [`$show_related_reports`](#$show_related_reports) &mdash; Controls whether a report's related reports are listed with the view or not. Inherited from [`Config`](../../../../../Piwik/ViewDataTable/Config.md)
 - [`$documentation`](#$documentation) &mdash; Contains the documentation for a report. Inherited from [`Config`](../../../../../Piwik/ViewDataTable/Config.md)
 - [`$onlineGuideUrl`](#$onlineguideurl) &mdash; URL linking to an online guide for this report (or plugin). Inherited from [`Config`](../../../../../Piwik/ViewDataTable/Config.md)
-- [`$custom_parameters`](#$custom_parameters) &mdash; Array property containing custom data to be saved in JSON in the data-params HTML attribute of a data table div. Inherited from [`Config`](../../../../../Piwik/ViewDataTable/Config.md)
+- [`$custom_parameters`](#$custom_parameters) &mdash; Defines custom parameters that will be appended to the sparkline image urls.
 - [`$show_limit_control`](#$show_limit_control) &mdash; Controls whether the limit dropdown (which allows users to change the number of data shown) is always shown or not. Inherited from [`Config`](../../../../../Piwik/ViewDataTable/Config.md)
 - [`$show_search`](#$show_search) &mdash; Controls whether the search box under the datatable is shown. Inherited from [`Config`](../../../../../Piwik/ViewDataTable/Config.md)
 - [`$show_periods`](#$show_periods) &mdash; Controls whether the period selector under the datatable is shown. Inherited from [`Config`](../../../../../Piwik/ViewDataTable/Config.md)
@@ -80,6 +82,10 @@ This class defines the following properties:
 - [`$report_id`](#$report_id) Inherited from [`Config`](../../../../../Piwik/ViewDataTable/Config.md)
 - [`$controllerName`](#$controllername) Inherited from [`Config`](../../../../../Piwik/ViewDataTable/Config.md)
 - [`$controllerAction`](#$controlleraction) Inherited from [`Config`](../../../../../Piwik/ViewDataTable/Config.md)
+- [`$title_attributes`](#$title_attributes) &mdash; Adds possibility to set html attributes on the sparklines title / headline.
+- [`$compute_evolution`](#$compute_evolution) &mdash; If supplied, this function is used to compute the evolution percent displayed next to non-comparison sparkline views.
+- [`$use_metric_labels_as_titles`](#$use_metric_labels_as_titles) &mdash; When true, the redesigned sparkline card uses this view's own metric translations as the card title instead of the generic Metrics::getDefaultMetricTranslations() names.
+- [`$metric_titles`](#$metric_titles) &mdash; Card titles of the redesigned sparkline card for single metrics, by column.
 
 <a name="$clientsideproperties" id="$clientsideproperties"></a>
 <a name="clientSideProperties" id="clientSideProperties"></a>
@@ -492,17 +498,11 @@ URL linking to an online guide for this report (or plugin).
 <a name="custom_parameters" id="custom_parameters"></a>
 ### `$custom_parameters`
 
-Array property containing custom data to be saved in JSON in the data-params HTML attribute
-of a data table div. This data can be used by JavaScript DataTable classes.
-
-e.g. array('typeReferrer' => ...)
-
-It can then be accessed in the twig templates by clientSideParameters.typeReferrer
+Defines custom parameters that will be appended to the sparkline image urls.
 
 #### Signature
 
-- Its type is not specified.
-
+- It is a `Piwik\Plugins\CoreVisualizations\Visualizations\Sparklines\array&lt;string,` value.
 
 <a name="$show_limit_control" id="$show_limit_control"></a>
 <a name="show_limit_control" id="show_limit_control"></a>
@@ -931,6 +931,62 @@ Disable comparison support for this specific usage of a ViewDataTable.
 - Its type is not specified.
 
 
+<a name="$title_attributes" id="$title_attributes"></a>
+<a name="title_attributes" id="title_attributes"></a>
+### `$title_attributes`
+
+Adds possibility to set html attributes on the sparklines title / headline.
+
+#### Signature
+
+- It is a `Piwik\Plugins\CoreVisualizations\Visualizations\Sparklines\array&lt;string,` value.
+
+<a name="$compute_evolution" id="$compute_evolution"></a>
+<a name="compute_evolution" id="compute_evolution"></a>
+### `$compute_evolution`
+
+If supplied, this function is used to compute the evolution percent displayed next to non-comparison sparkline views.
+
+The function is passed two parameters:
+- an array mapping column names with column values ['column' => 123]
+- the processed metrics of the report ([ProcessedMetric](/api-reference/Piwik/Plugin/ProcessedMetric) instances by metric name), eg for
+  formatting values
+
+It returns an empty value for no evolution, or an array with the keys `currentValue` and `pastValue` and
+optionally `tooltip` and `isLowerValueBetter`; any other value makes the rendering throw an exception.
+
+compute_evolution(array, array)
+
+#### Signature
+
+- It can be one of the following types:
+    - `callable`
+    - `null`
+
+<a name="$use_metric_labels_as_titles" id="$use_metric_labels_as_titles"></a>
+<a name="use_metric_labels_as_titles" id="use_metric_labels_as_titles"></a>
+### `$use_metric_labels_as_titles`
+
+When true, the redesigned sparkline card uses this view's own metric translations as the card
+title instead of the generic Metrics::getDefaultMetricTranslations() names. Intended for views
+that relabel shared columns with section-specific names and render no per-section block title
+(show_title = false), e.g. Ecommerce Overview. Default false keeps the generic card titles.
+
+#### Signature
+
+- It is a `bool` value.
+
+<a name="$metric_titles" id="$metric_titles"></a>
+<a name="metric_titles" id="metric_titles"></a>
+### `$metric_titles`
+
+Card titles of the redesigned sparkline card for single metrics, by column. A title set here is used
+instead of the generic metric name, eg to say that a metric's value was estimated.
+
+#### Signature
+
+- It is a `Piwik\Plugins\CoreVisualizations\Visualizations\Sparklines\array&lt;string,` value.
+
 Methods
 -------
 
@@ -949,6 +1005,10 @@ The class defines the following methods:
 - [`addTranslation()`](#addtranslation) &mdash; Associates internationalized text with a metric. Inherited from [`Config`](../../../../../Piwik/ViewDataTable/Config.md)
 - [`addTranslations()`](#addtranslations) &mdash; Associates multiple translations with metrics. Inherited from [`Config`](../../../../../Piwik/ViewDataTable/Config.md)
 - [`disablePivotBySubtableIfTableHasNoSubtables()`](#disablepivotbysubtableiftablehasnosubtables) Inherited from [`Config`](../../../../../Piwik/ViewDataTable/Config.md)
+- [`removeSparklineMetric()`](#removesparklinemetric) &mdash; Removes an existing sparkline entry.
+- [`replaceSparklineMetric()`](#replacesparklinemetric) &mdash; Replaces an existing sparkline entry with different columns.
+- [`addSparklineMetric()`](#addsparklinemetric) &mdash; Adds a new sparkline.
+- [`setNotLinkableWithAnyEvolutionGraph()`](#setnotlinkablewithanyevolutiongraph) &mdash; If there are sparklines and evolution graphs on one page, we try to connect them so that when you click on a sparkline, the evolution graph will update and show the evolution for that sparkline metric.
 
 <a name="__construct" id="__construct"></a>
 <a name="__construct" id="__construct"></a>
@@ -1121,5 +1181,98 @@ See [$translations](/api-reference/Piwik/Plugins/CoreVisualizations/Visualizatio
 -  It accepts the following parameter(s):
     - `$table` ([`DataTable`](../../../../../Piwik/DataTable.md)) &mdash;
       
+- It does not return anything or a mixed result.
+
+<a name="removesparklinemetric" id="removesparklinemetric"></a>
+<a name="removeSparklineMetric" id="removeSparklineMetric"></a>
+### `removeSparklineMetric()`
+
+Removes an existing sparkline entry. Especially useful in dataTable filters in case sparklines should be not
+displayed depending on the fetched data.
+
+Example:
+$config->addSparklineMetric('nb_users');
+$config->filters[] = function ($dataTable) use ($config) {
+  if ($dataTable->getFirstRow()->getColumn('nb_users') == 0) {
+     // do not show a sparkline if there are no recorded users
+     $config->removeSparklineMetric('nb_users');
+  }
+}
+
+#### Signature
+
+-  It accepts the following parameter(s):
+    - `$metricNames` (`array`|`string`) &mdash;
+       The name of the metrics in the same format they were used when added via [addSparklineMetric()](/api-reference/Piwik/Plugins/CoreVisualizations/Visualizations/Sparklines/Config#addsparklinemetric)
+- It does not return anything or a mixed result.
+
+<a name="replacesparklinemetric" id="replacesparklinemetric"></a>
+<a name="replaceSparklineMetric" id="replaceSparklineMetric"></a>
+### `replaceSparklineMetric()`
+
+Replaces an existing sparkline entry with different columns. Especially useful in dataTable filters in case
+sparklines should be not displayed depending on the fetched data.
+
+Example:
+$config->addSparklineMetric('nb_users');
+$config->filters[] = function ($dataTable) use ($config) {
+  if ($dataTable->getFirstRow()->getColumn('nb_users') == 0) {
+     // instead of showing the sparklines for users, show a placeholder if there are no recorded users
+     $config->replaceSparklineMetric('nb_users', '');
+  }
+}
+
+#### Signature
+
+-  It accepts the following parameter(s):
+    - `$metricNames` (`array`|`string`) &mdash;
+       The name of the metrics in the same format they were used when added via [addSparklineMetric()](/api-reference/Piwik/Plugins/CoreVisualizations/Visualizations/Sparklines/Config#addsparklinemetric)
+    - `$replacementColumns` (`array`|`string`) &mdash;
+       The removed columns will be replaced with these columns
+- It does not return anything or a mixed result.
+
+<a name="addsparklinemetric" id="addsparklinemetric"></a>
+<a name="addSparklineMetric" id="addSparklineMetric"></a>
+### `addSparklineMetric()`
+
+Adds a new sparkline.
+
+It will show a sparkline image, the value of the resolved metric name and a descrption. Optionally, multiple
+values can be shown after a sparkline image by passing multiple metric names
+(eg array('nb_visits', 'nb_actions')). The data will be requested from the configured api method see
+[RequestConfig::$apiMethodToRequestDataTable](/api-reference/Piwik/ViewDataTable/RequestConfig#$apimethodtorequestdatatable).
+
+Example:
+$config->addSparklineMetric('nb_visits');
+$config->addTranslation('nb_visits', 'Visits');
+Results in: [sparkline image] X visits
+
+Example:
+$config->addSparklineMetric(array('nb_visits', 'nb_actions'));
+$config->addTranslations(array('nb_visits' => 'Visits', 'nb_actions' => 'Actions'));
+Results in: [sparkline image] X visits, Y actions
+
+#### Signature
+
+-  It accepts the following parameter(s):
+    - `$metricName` (`string`|`array`) &mdash;
+       Either one metric name (eg 'nb_visits') or an array of metric names
+    - `$order` (`int`|`null`) &mdash;
+       Defines the order. The lower the order the earlier the sparkline will be displayed. By default the sparkline will be appended to the end.
+    - `$graphParams` (`array`|`null`) &mdash;
+       The params to use when changing an associated evolution graph. By default this is determined from the sparkline URL, but sometimes the sparkline API method may not match the evolution graph API method.
+- It does not return anything or a mixed result.
+
+<a name="setnotlinkablewithanyevolutiongraph" id="setnotlinkablewithanyevolutiongraph"></a>
+<a name="setNotLinkableWithAnyEvolutionGraph" id="setNotLinkableWithAnyEvolutionGraph"></a>
+### `setNotLinkableWithAnyEvolutionGraph()`
+
+If there are sparklines and evolution graphs on one page, we try to connect them so that when you click on a
+sparkline, the evolution graph will update and show the evolution for that sparkline metric. In some cases
+we might falsely connect sparklines with an evolution graph that don't belong together. In this case you can
+mark all sparklines as "not linkable". This will prevent the sparklines being linked with an evolution graph.
+
+#### Signature
+
 - It does not return anything or a mixed result.
 

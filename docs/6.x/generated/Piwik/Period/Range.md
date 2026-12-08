@@ -18,6 +18,7 @@ Methods
 
 The class defines the following methods:
 
+- [`__construct()`](#__construct)
 - [`__sleep()`](#__sleep)
 - [`__wakeup()`](#__wakeup)
 - [`isMultiplePeriod()`](#ismultipleperiod) &mdash; Returns true if `$dateString` and `$period` represent multiple periods. Inherited from [`Period`](../../Piwik/Period.md)
@@ -39,7 +40,6 @@ The class defines the following methods:
 - [`getLocalizedShortString()`](#getlocalizedshortstring) &mdash; Returns the current period as a localized short string.
 - [`getLocalizedLongString()`](#getlocalizedlongstring) &mdash; Returns the current period as a localized long string.
 - [`getRangeString()`](#getrangestring) &mdash; Returns the date range string comprising two dates
-- [`__construct()`](#__construct)
 - [`setDefaultEndDate()`](#setdefaultenddate) &mdash; Sets the default end date of the period.
 - [`parseDateRange()`](#parsedaterange) &mdash; Given a date string, returns `false` if not a date range, or returns the array containing start and end dates.
 - [`getLastDate()`](#getlastdate) &mdash; Returns the date that is one period before the supplied date.
@@ -49,6 +49,22 @@ The class defines the following methods:
 - [`getImmediateChildPeriodLabel()`](#getimmediatechildperiodlabel)
 - [`getParentPeriodLabel()`](#getparentperiodlabel)
 - [`getMaxAllowedEndTimestamp()`](#getmaxallowedendtimestamp) &mdash; Returns the max allowed end timestamp for a range.
+
+<a name="__construct" id="__construct"></a>
+<a name="__construct" id="__construct"></a>
+### `__construct()`
+
+#### Signature
+
+-  It accepts the following parameter(s):
+    - `$strPeriod` (`string`) &mdash;
+       The type of period each subperiod is. Either `'day'`, `'week'`, `'month'` or `'year'`.
+    - `$strDate` (`string`) &mdash;
+       The date range, eg, `'2007-07-24,2013-11-15'`.
+    - `$timezone` (`string`) &mdash;
+       The timezone to use, eg, `'UTC'`.
+    - `$today` (`bool`|[`Date`](../../Piwik/Date.md)) &mdash;
+       The date to use as _today_. Defaults to `Date::factory('today', $timzeone)`.
 
 <a name="__sleep" id="__sleep"></a>
 <a name="__sleep" id="__sleep"></a>
@@ -304,22 +320,6 @@ Returns the date range string comprising two dates
 - *Returns:*  `string` &mdash;
     eg, `'2012-01-01,2012-01-31'`.
 
-<a name="__construct" id="__construct"></a>
-<a name="__construct" id="__construct"></a>
-### `__construct()`
-
-#### Signature
-
--  It accepts the following parameter(s):
-    - `$strPeriod` (`string`) &mdash;
-       The type of period each subperiod is. Either `'day'`, `'week'`, `'month'` or `'year'`.
-    - `$strDate` (`string`) &mdash;
-       The date range, eg, `'2007-07-24,2013-11-15'`.
-    - `$timezone` (`string`) &mdash;
-       The timezone to use, eg, `'UTC'`.
-    - `$today` (`bool`|[`Date`](../../Piwik/Date.md)) &mdash;
-       The date to use as _today_. Defaults to `Date::factory('today', $timzeone)`.
-
 <a name="setdefaultenddate" id="setdefaultenddate"></a>
 <a name="setDefaultEndDate" id="setDefaultEndDate"></a>
 ### `setDefaultEndDate()`
@@ -411,8 +411,8 @@ the range spans over.
 -  It accepts the following parameter(s):
     - `$period` (`string`) &mdash;
        The sub period type, `'day'`, `'week'`, `'month'` and `'year'`.
-    - `$lastN` (`int`) &mdash;
-       The number of periods of type `$period` that the result range should span.
+    - `$lastN` (`string`) &mdash;
+       A relative range, for example `'last7'` or `'previous7'`.
     - `$endDate` (`string`) &mdash;
        The desired end date of the range.
     - `$site` ([`Site`](../../Piwik/Site.md)) &mdash;

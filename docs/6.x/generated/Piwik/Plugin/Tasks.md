@@ -14,11 +14,23 @@ Methods
 
 The class defines the following methods:
 
+- [`schedule()`](#schedule) &mdash; This method is called to collect all schedule tasks.
 - [`hourly()`](#hourly) &mdash; Schedule the given tasks/method to run once every hour.
 - [`daily()`](#daily) &mdash; Schedule the given tasks/method to run once every day.
 - [`weekly()`](#weekly) &mdash; Schedule the given tasks/method to run once every week.
 - [`monthly()`](#monthly) &mdash; Schedule the given tasks/method to run once every month.
 - [`custom()`](#custom) &mdash; Schedules the given tasks/method to run depending on the given scheduled time.
+
+<a name="schedule" id="schedule"></a>
+<a name="schedule" id="schedule"></a>
+### `schedule()`
+
+This method is called to collect all schedule tasks. Register all your tasks here that should be executed
+regularly such as daily or monthly.
+
+#### Signature
+
+- It does not return anything or a mixed result.
 
 <a name="hourly" id="hourly"></a>
 <a name="hourly" id="hourly"></a>

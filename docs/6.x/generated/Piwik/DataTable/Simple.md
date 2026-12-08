@@ -66,6 +66,7 @@ The class defines the following methods:
 - [`filterSubtables()`](#filtersubtables) &mdash; Applies a filter to all subtables but not to this datatable. Inherited from [`DataTable`](../../Piwik/DataTable.md)
 - [`queueFilterSubtables()`](#queuefiltersubtables) &mdash; Adds a filter and a list of parameters to the list of queued filters of all subtables. Inherited from [`DataTable`](../../Piwik/DataTable.md)
 - [`queueFilter()`](#queuefilter) &mdash; Adds a filter and a list of parameters to the list of queued filters. Inherited from [`DataTable`](../../Piwik/DataTable.md)
+- [`disableFilter()`](#disablefilter) &mdash; Disables a filter on this table, eg one you already applied or handle yourself. Inherited from [`DataTable`](../../Piwik/DataTable.md)
 - [`applyQueuedFilters()`](#applyqueuedfilters) &mdash; Applies all filters that were previously queued to the table. Inherited from [`DataTable`](../../Piwik/DataTable.md)
 - [`addDataTable()`](#adddatatable) &mdash; Sums a DataTable to this one. Inherited from [`DataTable`](../../Piwik/DataTable.md)
 - [`getRowFromLabel()`](#getrowfromlabel) &mdash; Returns the Row whose `'label'` column is equal to `$label`. Inherited from [`DataTable`](../../Piwik/DataTable.md)
@@ -79,6 +80,7 @@ The class defines the following methods:
 - [`addRowFromArray()`](#addrowfromarray) &mdash; Adds a new row from an array. Inherited from [`DataTable`](../../Piwik/DataTable.md)
 - [`addRowFromSimpleArray()`](#addrowfromsimplearray) &mdash; Adds a new row a from an array of column values. Inherited from [`DataTable`](../../Piwik/DataTable.md)
 - [`getRows()`](#getrows) &mdash; Returns the array of Rows. Inherited from [`DataTable`](../../Piwik/DataTable.md)
+- [`getRowsWithoutSummaryRow()`](#getrowswithoutsummaryrow) &mdash; Returns the rows of the table without the summary row. Inherited from [`DataTable`](../../Piwik/DataTable.md)
 - [`shiftRow()`](#shiftrow) &mdash; Removes and returns the first non-summary row in this table. Inherited from [`DataTable`](../../Piwik/DataTable.md)
 - [`getColumn()`](#getcolumn) &mdash; Returns an array containing all column values for the requested column. Inherited from [`DataTable`](../../Piwik/DataTable.md)
 - [`getColumnsStartingWith()`](#getcolumnsstartingwith) &mdash; Returns an array containing all column values of columns whose name starts with `$name`. Inherited from [`DataTable`](../../Piwik/DataTable.md)
@@ -235,7 +237,7 @@ subtables.
 
 #### Signature
 
-- It returns a `void` value.
+- It does not return anything or a mixed result.
 
 <a name="enablerecursivefilters" id="enablerecursivefilters"></a>
 <a name="enableRecursiveFilters" id="enableRecursiveFilters"></a>
@@ -261,10 +263,10 @@ to all subtables as well.
 
 -  It accepts the following parameter(s):
     - `$className` (`string`|`callable`) &mdash;
-       Class name, eg. `"Sort"` or "Piwik\DataTable\Filters\Sort"`. If no namespace is supplied, `Piwik\DataTable\Filter` is assumed. This parameter can also be a closure that takes a DataTable as its first parameter.
+       The class name of the filter, eg. `'Sort'`, or a closure or array callable; a string is always used as a class name.
     - `$parameters` (`array`) &mdash;
-       Array of extra parameters to pass to the filter.
-- It returns a `void` value.
+       The parameters to give to the filter.
+- It does not return anything or a mixed result.
 
 <a name="multifilter" id="multifilter"></a>
 <a name="multiFilter" id="multiFilter"></a>
@@ -279,13 +281,13 @@ See [Map::multiFilter()](/api-reference/Piwik/DataTable/Map#multifilter) for mor
 #### Signature
 
 -  It accepts the following parameter(s):
-    - `$otherTables` ([`DataTable[]`](../../Piwik/DataTable.md)) &mdash;
-      
+    - `$otherTables` (`array`) &mdash;
+       The other tables to pass to the filter.
     - `$filter` (`callable`) &mdash;
        A function like `function (DataTable $thisTable, $otherTable1, $otherTable2) {}`.
 
 - *Returns:*  `mixed` &mdash;
-    The result of $filter.
+    The result of `$filter`, or for a Map an array of the results indexed by table label.
 
 <a name="filtersubtables" id="filtersubtables"></a>
 <a name="filterSubtables" id="filterSubtables"></a>
@@ -335,10 +337,24 @@ way they will be run after the table is truncated which will result in better pe
 
 -  It accepts the following parameter(s):
     - `$className` (`string`|`callable`) &mdash;
-       The class name of the filter, eg. `'Limit'`.
+       The class name of the filter, eg. `'Limit'`, or a closure or array callable; a string is always used as a class name.
     - `$parameters` (`array`) &mdash;
-       The parameters to give to the filter, eg. `array($offset, $limit)` for the Limit filter.
-- It returns a `void` value.
+       The parameters to give to the filter.
+- It does not return anything or a mixed result.
+
+<a name="disablefilter" id="disablefilter"></a>
+<a name="disableFilter" id="disableFilter"></a>
+### `disableFilter()`
+
+Disables a filter on this table, eg one you already applied or handle yourself. Only [filter()](/api-reference/Piwik/DataTable/Simple#filter) calls on
+this table with that exact name are skipped; a recursive filter applied to a parent table still runs on it.
+
+#### Signature
+
+-  It accepts the following parameter(s):
+    - `$className` (`string`) &mdash;
+       The filter name exactly as passed to [filter()](/api-reference/Piwik/DataTable/Simple#filter), eg `'Limit'`; disabling `'Limit'` does not disable `'Piwik\DataTable\Filter\Limit'`. Closures and callables are not supported.
+- It does not return anything or a mixed result.
 
 <a name="applyqueuedfilters" id="applyqueuedfilters"></a>
 <a name="applyQueuedFilters" id="applyQueuedFilters"></a>
@@ -349,7 +365,7 @@ for more information.
 
 #### Signature
 
-- It returns a `void` value.
+- It does not return anything or a mixed result.
 
 <a name="adddatatable" id="adddatatable"></a>
 <a name="addDataTable" id="addDataTable"></a>
@@ -538,12 +554,24 @@ Row metadata cannot be added with this method.
 Returns the array of Rows.
 
 Internal logic in Matomo core should avoid using this method as it is time and memory consuming when being
-executed thousands of times. The alternative is to use getRowsWithoutSummaryRow() + get the summary
+executed thousands of times. The alternative is to use [getRowsWithoutSummaryRow()](/api-reference/Piwik/DataTable/Simple#getrowswithoutsummaryrow) + get the summary
 row manually.
 
 #### Signature
 
 - It returns a [`Row[]`](../../Piwik/DataTable/Row.md) value.
+
+<a name="getrowswithoutsummaryrow" id="getrowswithoutsummaryrow"></a>
+<a name="getRowsWithoutSummaryRow" id="getRowsWithoutSummaryRow"></a>
+### `getRowsWithoutSummaryRow()`
+
+Returns the rows of the table without the summary row.
+
+#### Signature
+
+
+- *Returns:*  [`Row[]`](../../Piwik/DataTable/Row.md) &mdash;
+    The rows indexed by row ID, excluding the summary row.
 
 <a name="shiftrow" id="shiftrow"></a>
 <a name="shiftRow" id="shiftRow"></a>
@@ -570,7 +598,7 @@ Returns an array containing all column values for the requested column.
        The column name.
 
 - *Returns:*  `array` &mdash;
-    The array of column values.
+    The column values.
 
 <a name="getcolumnsstartingwith" id="getcolumnsstartingwith"></a>
 <a name="getColumnsStartingWith" id="getColumnsStartingWith"></a>
@@ -601,7 +629,7 @@ _ Note: If column names still use their in-database INDEX values (@see Metrics),
 
 
 - *Returns:*  `array` &mdash;
-    Array of string column names.
+    The column names.
 
 <a name="getrowsmetadata" id="getrowsmetadata"></a>
 <a name="getRowsMetadata" id="getRowsMetadata"></a>
@@ -626,10 +654,10 @@ Delete row metadata by name in every row.
 
 -  It accepts the following parameter(s):
     - `$name` (`string`) &mdash;
-      
+       The metadata name.
     - `$deleteRecursiveInSubtables` (`bool`) &mdash;
-      
-- It returns a `void` value.
+       Has no effect; subtables are always processed.
+- It does not return anything or a mixed result.
 
 <a name="getrowscount" id="getrowscount"></a>
 <a name="getRowsCount" id="getRowsCount"></a>
@@ -639,7 +667,9 @@ Returns the number of rows in the table including the summary row.
 
 #### Signature
 
-- It returns a `int` value.
+
+- *Returns:*  `int` &mdash;
+    The number of rows or tables.
 
 <a name="getfirstrow" id="getfirstrow"></a>
 <a name="getFirstRow" id="getFirstRow"></a>
@@ -650,8 +680,8 @@ Returns the first row of the DataTable.
 #### Signature
 
 
-- *Returns:*  [`Row`](../../Piwik/DataTable/Row.md)|`false` &mdash;
-    The first row or `false` if it cannot be found.
+- *Returns:*  [`Row`](../../Piwik/DataTable/Row.md)|[`DataTable`](../../Piwik/DataTable.md)|[`Map`](../../Piwik/DataTable/Map.md)|`false` &mdash;
+    `false` if there is none.
 
 <a name="getlastrow" id="getlastrow"></a>
 <a name="getLastRow" id="getLastRow"></a>
@@ -698,8 +728,8 @@ subtables.
 
 -  It accepts the following parameter(s):
     - `$name` (`string`|`int`) &mdash;
-       Column name to delete.
-- It returns a `void` value.
+       The column name.
+- It does not return anything or a mixed result.
 
 <a name="__sleep" id="__sleep"></a>
 <a name="__sleep" id="__sleep"></a>
@@ -719,10 +749,10 @@ Rename a column in every row. This change is applied recursively to all subtable
 
 -  It accepts the following parameter(s):
     - `$oldName` (`string`) &mdash;
-       Old column name.
+       The old column name.
     - `$newName` (`string`) &mdash;
-       New column name.
-- It returns a `void` value.
+       The new column name.
+- It does not return anything or a mixed result.
 
 <a name="deletecolumns" id="deletecolumns"></a>
 <a name="deleteColumns" id="deleteColumns"></a>
@@ -736,8 +766,8 @@ Deletes several columns by name in every row.
     - `$names` (`Piwik\list&lt;string`|`Piwik\int&gt;`) &mdash;
        List of column names to delete.
     - `$deleteRecursiveInSubtables` (`bool`) &mdash;
-       Whether to apply this change to all subtables or not.
-- It returns a `void` value.
+       Has no effect; subtables are always processed.
+- It does not return anything or a mixed result.
 
 <a name="deleterow" id="deleterow"></a>
 <a name="deleteRow" id="deleteRow"></a>
@@ -748,9 +778,9 @@ Deletes a row by ID.
 #### Signature
 
 -  It accepts the following parameter(s):
-    - `$id` (`int`) &mdash;
-       The row ID.
-- It returns a `void` value.
+    - `$id` (`int`|`string`) &mdash;
+       The row ID or table label.
+- It does not return anything or a mixed result.
 - It throws one of the following exceptions:
     - [`Exception`](http://php.net/class.Exception) &mdash; If the row `$id` cannot be found.
 
@@ -796,7 +826,9 @@ _Note: This uses the **html** DataTable renderer._
 
 #### Signature
 
-- It returns a `string` value.
+
+- *Returns:*  `string` &mdash;
+    The string representation.
 
 <a name="isequal" id="isequal"></a>
 <a name="isEqual" id="isEqual"></a>

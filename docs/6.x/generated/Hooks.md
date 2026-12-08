@@ -33,28 +33,30 @@ Callback Signature:
 
 ### Access.Capability.addCapabilities
 
-*Defined in [Piwik/Access/CapabilitiesProvider](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Access/CapabilitiesProvider.php) in line [45](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Access/CapabilitiesProvider.php#L45)*
+*Defined in [Piwik/Access/CapabilitiesProvider](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Access/CapabilitiesProvider.php) in line [46](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Access/CapabilitiesProvider.php#L46)*
 
-Triggered to add new capabilities. **Example**
+Triggered to add new capabilities. Plugins can use this event to register their own
+capabilities, which can then be granted to users per website. **Example**
 
     public function addCapabilities(&$capabilities)
     {
-        $capabilities[] = new MyNewCapability();
+        $capabilities[] = new MyCapability();
     }
 
 Callback Signature:
 <pre><code>function(&amp;$capabilities)</code></pre>
 
-- \Capability `&$capabilities` An array of capabilities
+- [Capability](/api-reference/Piwik/Access/Capability) `&$capabilities` An array of capabilities. Passed by reference, add
+                                                new capability instances to it.
 
 Usages:
 
-[TagManager::addCapabilities](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L104)
+[TagManager::addCapabilities](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L106)
 
 
 ### Access.Capability.filterCapabilities
 
-*Defined in [Piwik/Access/CapabilitiesProvider](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Access/CapabilitiesProvider.php) in line [64](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Access/CapabilitiesProvider.php#L64)*
+*Defined in [Piwik/Access/CapabilitiesProvider](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Access/CapabilitiesProvider.php) in line [65](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Access/CapabilitiesProvider.php#L65)*
 
 Triggered to filter / restrict capabilities. **Example**
 
@@ -70,7 +72,7 @@ Triggered to filter / restrict capabilities. **Example**
 Callback Signature:
 <pre><code>function(&amp;$capabilities)</code></pre>
 
-- \Capability `&$capabilities` An array of capabilities
+- [Capability](/api-reference/Piwik/Access/Capability) `&$capabilities` An array of capabilities
 
 
 ### Access.modifyUserAccess
@@ -163,7 +165,7 @@ Callback Signature:
 
 Usages:
 
-[Bandwidth::provideActionDimensionFields](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Bandwidth/Bandwidth.php#L206), [Contents::provideActionDimensionFields](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Contents/Contents.php#L50), [CustomDimensions::provideActionDimensionFields](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomDimensions/CustomDimensions.php#L378), [CustomVariables::provideActionDimensionFields](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomVariables/CustomVariables.php#L144), [Ecommerce::provideActionDimensionFields](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Ecommerce/Ecommerce.php#L48), [Events::provideActionDimensionFields](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Events/Events.php#L262)
+[Bandwidth::provideActionDimensionFields](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Bandwidth/Bandwidth.php#L206), [Contents::provideActionDimensionFields](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Contents/Contents.php#L50), [CustomDimensions::provideActionDimensionFields](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomDimensions/CustomDimensions.php#L394), [CustomVariables::provideActionDimensionFields](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomVariables/CustomVariables.php#L144), [Ecommerce::provideActionDimensionFields](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Ecommerce/Ecommerce.php#L48), [Events::provideActionDimensionFields](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Events/Events.php#L262)
 
 ## AIProviders
 
@@ -248,17 +250,17 @@ Callback Signature:
 
 ### AIProviders.beforeRequest
 
-*Defined in [Piwik/Plugins/AIProviders/AIProviderService](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/AIProviders/AIProviderService.php) in line [532](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/AIProviders/AIProviderService.php#L532)*
+*Defined in [Piwik/Plugins/AIProviders/AIProviderService](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/AIProviders/AIProviderService.php) in line [551](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/AIProviders/AIProviderService.php#L551)*
 
 Triggered before every complete() and converse() provider
 call, after the provider is resolved, so a plugin can deny the call, for
 example when a usage limit is reached. A denied call is not sent: the
-caller gets an AIQuotaExceededException carrying the decision. Also triggered by assertRequestAllowed(), with
-`$context->isProbe()` true.
+caller gets an AIQuotaExceededException carrying the decision. Also triggered by assertRequestAllowed() and probeRequest(),
+with `$context->isProbe()` true.
 
 Listeners can deny but not allow again, so a denial stands whatever the
-order. Usage reported on an allowed decision is not passed on here; only
-checkFeatureAllowed() returns an allowed decision to its caller.
+order. A listener that allows can call `reportUsage()`; only
+probeRequest() passes the report on to its caller.
 A probe, a denial or a failing listener means no usage event follows.
 Otherwise the context's request ID is repeated in the matching
 `AIProviders.usage` event, which is the one to meter.
@@ -269,8 +271,14 @@ directly and post neither event.
 
     public function decideAiRequest(AIRequestContext $context, AIRequestDecision $decision): void
     {
-        if ($this->isOverLimit($context->getFeatureKey())) {
+        $featureKey = $context->getFeatureKey();
+        $used = $this->getUsedUnits($featureKey);
+        $limit = $this->getUsageLimit($featureKey);
+
+        if ($used >= $limit) {
             $decision->deny('limit_reached', Piwik::translate('MyPlugin_AiLimitReached'), $used, $limit, 0);
+        } else {
+            $decision->reportUsage($used, $limit, $limit - $used, Piwik::translate('MyPlugin_AiRenews'));
         }
     }
 
@@ -279,12 +287,14 @@ Callback Signature:
 
 - \AIRequestContext `$context` The call about to be made. No prompt content.
 
-- \AIRequestDecision `$decision` Starts as allowed; call `deny()` to refuse.
+- \AIRequestDecision `$decision` Starts as allowed; call `deny()` to refuse, or
+                                   `reportUsage()` to share the figures when allowing.
+                                   Both can pass an `AIUsageAction` link.
 
 
 ### AIProviders.checkFeatureAllowed
 
-*Defined in [Piwik/Plugins/AIProviders/AIProviderService](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/AIProviders/AIProviderService.php) in line [293](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/AIProviders/AIProviderService.php#L293)*
+*Defined in [Piwik/Plugins/AIProviders/AIProviderService](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/AIProviders/AIProviderService.php) in line [304](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/AIProviders/AIProviderService.php#L304)*
 
 Triggered before a plugin performs an AI feature action, for example
 adding a prompt, so a plugin enforcing limits can deny it. Listeners can deny but not allow again, so a denial stands whatever the
@@ -318,6 +328,7 @@ Callback Signature:
 
 - \AIRequestDecision `$decision` Starts as allowed; call `deny()` to refuse, or
                                         `reportUsage()` to share the figures when allowing.
+                                        Both can pass an `AIUsageAction` link.
 
 
 ### AIProviders.filterAIProviders
@@ -341,7 +352,7 @@ Callback Signature:
 
 ### AIProviders.getRemainingBudget
 
-*Defined in [Piwik/Plugins/AIProviders/AIProviderService](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/AIProviders/AIProviderService.php) in line [242](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/AIProviders/AIProviderService.php#L242)*
+*Defined in [Piwik/Plugins/AIProviders/AIProviderService](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/AIProviders/AIProviderService.php) in line [252](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/AIProviders/AIProviderService.php#L252)*
 
 Triggered when a plugin asks how much of an AI feature's allowance is
 left, before it plans a batch of AI requests. Leave `$budget` untouched for unlimited. Otherwise only ever lower it:
@@ -368,7 +379,7 @@ Callback Signature:
 
 ### AIProviders.usage
 
-*Defined in [Piwik/Plugins/AIProviders/AIProviderService](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/AIProviders/AIProviderService.php) in line [590](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/AIProviders/AIProviderService.php#L590)*
+*Defined in [Piwik/Plugins/AIProviders/AIProviderService](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/AIProviders/AIProviderService.php) in line [611](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/AIProviders/AIProviderService.php#L611)*
 
 Triggered after every complete() and converse()
 provider call, whatever the outcome, so a plugin can meter or bill
@@ -499,7 +510,7 @@ Callback Signature:
 
 Usages:
 
-[BotTracking::addGlossaryItems](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/BotTracking/BotTracking.php#L167), [TagManager::addGlossaryItems](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L125)
+[BotTracking::addGlossaryItems](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/BotTracking/BotTracking.php#L167), [TagManager::addGlossaryItems](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L127)
 
 
 ### API.addGlossaryItems
@@ -513,7 +524,7 @@ Callback Signature:
 
 Usages:
 
-[BotTracking::addGlossaryItems](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/BotTracking/BotTracking.php#L167), [TagManager::addGlossaryItems](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L125)
+[BotTracking::addGlossaryItems](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/BotTracking/BotTracking.php#L167), [TagManager::addGlossaryItems](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L127)
 
 
 ### API.DocumentationGenerator.$token
@@ -531,7 +542,7 @@ Callback Signature:
 
 ### API.getPagesComparisonsDisabledFor
 
-*Defined in [Piwik/Plugins/API/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/API/API.php) in line [808](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/API/API.php#L808)*
+*Defined in [Piwik/Plugins/API/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/API/API.php) in line [817](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/API/API.php#L817)*
 
 If your plugin has pages where you'd like comparison features to be disabled, you can add them
 via this event. Add the pages as "CategoryId.SubcategoryId". **Example**
@@ -551,12 +562,12 @@ Callback Signature:
 
 Usages:
 
-[Live::getPagesComparisonsDisabledFor](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Live/Live.php#L39), [MultiSites::getPagesComparisonsDisabledFor](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/MultiSites/MultiSites.php#L29), [Referrers::getPagesComparisonsDisabledFor](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Referrers/Referrers.php#L100), [SegmentEditor::getPagesComparisonsDisabledFor](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SegmentEditor/SegmentEditor.php#L67), [Transitions::getPagesComparisonsDisabledFor](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Transitions/Transitions.php#L31), [UserCountryMap::getPagesComparisonsDisabledFor](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UserCountryMap/UserCountryMap.php#L39)
+[Live::getPagesComparisonsDisabledFor](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Live/Live.php#L43), [MultiSites::getPagesComparisonsDisabledFor](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/MultiSites/MultiSites.php#L29), [Referrers::getPagesComparisonsDisabledFor](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Referrers/Referrers.php#L100), [SegmentEditor::getPagesComparisonsDisabledFor](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SegmentEditor/SegmentEditor.php#L67), [Transitions::getPagesComparisonsDisabledFor](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Transitions/Transitions.php#L31), [UserCountryMap::getPagesComparisonsDisabledFor](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UserCountryMap/UserCountryMap.php#L39)
 
 
 ### API.getProcessedReport.inner.after
 
-*Defined in [Piwik/Plugins/API/ProcessedReport](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/API/ProcessedReport.php) in line [700](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/API/ProcessedReport.php#L700)*
+*Defined in [Piwik/Plugins/API/ProcessedReport](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/API/ProcessedReport.php) in line [731](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/API/ProcessedReport.php#L731)*
 
 Triggered before the API.getProcessedReport API method fetches
 report data. This event can be used to directly modify the report data returned
@@ -573,7 +584,7 @@ Callback Signature:
 
 ### API.getProcessedReport.inner.before
 
-*Defined in [Piwik/Plugins/API/ProcessedReport](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/API/ProcessedReport.php) in line [679](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/API/ProcessedReport.php#L679)*
+*Defined in [Piwik/Plugins/API/ProcessedReport](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/API/ProcessedReport.php) in line [710](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/API/ProcessedReport.php#L710)*
 
 Triggered before the API.getProcessedReport API method fetches
 report data. This event can be used to modify the parameters of the API request
@@ -589,7 +600,7 @@ Callback Signature:
 
 ### API.getReportMetadata.end
 
-*Defined in [Piwik/Plugins/API/ProcessedReport](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/API/ProcessedReport.php) in line [442](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/API/ProcessedReport.php#L442)*
+*Defined in [Piwik/Plugins/API/ProcessedReport](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/API/ProcessedReport.php) in line [473](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/API/ProcessedReport.php#L473)*
 
 Triggered after all available reports are collected. This event can be used to modify the report metadata of reports in other plugins. You
 could, for example, add custom metrics to every report or remove reports from the list
@@ -665,7 +676,7 @@ Callback Signature:
 
 Usages:
 
-[AnonymousPiwikUsageMeasurement::logStartTimeOfApiCall](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/AnonymousPiwikUsageMeasurement/AnonymousPiwikUsageMeasurement.php#L61), [CustomAlerts::checkApiPermission](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/CustomAlerts.php#L67), [LoginLdap::onApiRequestDispatch](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LoginLdap/LoginLdap.php#L258)
+[AnonymousPiwikUsageMeasurement::logStartTimeOfApiCall](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/AnonymousPiwikUsageMeasurement/AnonymousPiwikUsageMeasurement.php#L61), [CustomAlerts::checkApiPermission](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/CustomAlerts.php#L68), [LoginLdap::onApiRequestDispatch](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LoginLdap/LoginLdap.php#L258)
 
 
 ### API.Request.dispatch.end
@@ -746,7 +757,7 @@ Callback Signature:
 
 ### ArchiveProcessor.ComputeNbUniques.getIdSites
 
-*Defined in [Piwik/ArchiveProcessor](https://github.com/matomo-org/matomo/blob/6.x-dev/core/ArchiveProcessor.php) in line [562](https://github.com/matomo-org/matomo/blob/6.x-dev/core/ArchiveProcessor.php#L562)*
+*Defined in [Piwik/ArchiveProcessor](https://github.com/matomo-org/matomo/blob/6.x-dev/core/ArchiveProcessor.php) in line [628](https://github.com/matomo-org/matomo/blob/6.x-dev/core/ArchiveProcessor.php#L628)*
 
 Triggered to change which site ids should be looked at when processing unique visitors and users.
 
@@ -764,7 +775,7 @@ Callback Signature:
 
 ### ArchiveProcessor.getArchive
 
-*Defined in [Piwik/ArchiveProcessor](https://github.com/matomo-org/matomo/blob/6.x-dev/core/ArchiveProcessor.php) in line [127](https://github.com/matomo-org/matomo/blob/6.x-dev/core/ArchiveProcessor.php#L127)*
+*Defined in [Piwik/ArchiveProcessor](https://github.com/matomo-org/matomo/blob/6.x-dev/core/ArchiveProcessor.php) in line [128](https://github.com/matomo-org/matomo/blob/6.x-dev/core/ArchiveProcessor.php#L128)*
 
 
 
@@ -784,7 +795,7 @@ Callback Signature:
 
 ### ArchiveProcessor.shouldAggregateFromRawData
 
-*Defined in [Piwik/ArchiveProcessor/PluginsArchiver](https://github.com/matomo-org/matomo/blob/6.x-dev/core/ArchiveProcessor/PluginsArchiver.php) in line [88](https://github.com/matomo-org/matomo/blob/6.x-dev/core/ArchiveProcessor/PluginsArchiver.php#L88)*
+*Defined in [Piwik/ArchiveProcessor/PluginsArchiver](https://github.com/matomo-org/matomo/blob/6.x-dev/core/ArchiveProcessor/PluginsArchiver.php) in line [94](https://github.com/matomo-org/matomo/blob/6.x-dev/core/ArchiveProcessor/PluginsArchiver.php#L94)*
 
 Triggered to detect if the archiver should aggregate from raw data by using MySQL queries (when true)
 or by aggregate archives (when false). Typically, data is aggregated from raw data for "day" period, and
@@ -823,7 +834,7 @@ Callback Signature:
 
 Usages:
 
-[CustomDimensions::addRecordBuilders](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomDimensions/CustomDimensions.php#L90), [Goals::addRecordBuilders](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Goals/Goals.php#L138)
+[CustomDimensions::addRecordBuilders](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomDimensions/CustomDimensions.php#L106), [Goals::addRecordBuilders](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Goals/Goals.php#L138)
 
 
 ### Archiver.filterRecordBuilders
@@ -875,7 +886,7 @@ Callback Signature:
 
 ### Archiving.getIdSitesToMarkArchivesAsInvalidated
 
-*Defined in [Piwik/Plugins/PrivacyManager/Model/DataSubjects](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/Model/DataSubjects.php) in line [152](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/Model/DataSubjects.php#L152)*
+*Defined in [Piwik/Plugins/PrivacyManager/Model/DataSubjects](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/Model/DataSubjects.php) in line [195](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/Model/DataSubjects.php#L195)*
 
 
 
@@ -885,7 +896,7 @@ Callback Signature:
 
 ### Archiving.getIdSitesToMarkArchivesAsInvalidated
 
-*Defined in [Piwik/Archive/ArchiveInvalidator](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Archive/ArchiveInvalidator.php) in line [320](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Archive/ArchiveInvalidator.php#L320)*
+*Defined in [Piwik/Archive/ArchiveInvalidator](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Archive/ArchiveInvalidator.php) in line [316](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Archive/ArchiveInvalidator.php#L316)*
 
 Triggered when a Matomo user requested the invalidation of some reporting archives. Using this event, plugin
 developers can automatically invalidate another site, when a site is being invalidated. A plugin may even
@@ -917,7 +928,7 @@ Callback Signature:
 
 ### Archiving.makeNewArchiverObject
 
-*Defined in [Piwik/ArchiveProcessor/PluginsArchiver](https://github.com/matomo-org/matomo/blob/6.x-dev/core/ArchiveProcessor/PluginsArchiver.php) in line [362](https://github.com/matomo-org/matomo/blob/6.x-dev/core/ArchiveProcessor/PluginsArchiver.php#L362)*
+*Defined in [Piwik/ArchiveProcessor/PluginsArchiver](https://github.com/matomo-org/matomo/blob/6.x-dev/core/ArchiveProcessor/PluginsArchiver.php) in line [483](https://github.com/matomo-org/matomo/blob/6.x-dev/core/ArchiveProcessor/PluginsArchiver.php#L483)*
 
 Triggered right after a new **plugin archiver instance** is created. Subscribers to this event can configure the plugin archiver, for example prevent the archiving of a plugin's data
 by calling `$archiver->disable()` method.
@@ -957,7 +968,7 @@ Callback Signature:
 
 Usages:
 
-[CoreHome::addStylesheets](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreHome/CoreHome.php#L74), [Morpheus::addStylesheets](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Morpheus/Morpheus.php#L29)
+[CoreHome::addStylesheets](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreHome/CoreHome.php#L93), [Morpheus::addStylesheets](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Morpheus/Morpheus.php#L29)
 
 
 ### AssetManager.filterMergedJavaScripts
@@ -971,7 +982,7 @@ Callback Signature:
 
 Usages:
 
-[CoreHome::filterMergedJavaScripts](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreHome/CoreHome.php#L120)
+[CoreHome::filterMergedJavaScripts](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreHome/CoreHome.php#L139)
 
 
 ### AssetManager.filterMergedJavaScripts
@@ -985,7 +996,7 @@ Callback Signature:
 
 Usages:
 
-[CoreHome::filterMergedJavaScripts](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreHome/CoreHome.php#L120)
+[CoreHome::filterMergedJavaScripts](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreHome/CoreHome.php#L139)
 
 
 ### AssetManager.filterMergedJavaScripts
@@ -1003,7 +1014,7 @@ Callback Signature:
 
 Usages:
 
-[CoreHome::filterMergedJavaScripts](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreHome/CoreHome.php#L120)
+[CoreHome::filterMergedJavaScripts](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreHome/CoreHome.php#L139)
 
 
 ### AssetManager.filterMergedStylesheets
@@ -1049,7 +1060,7 @@ Callback Signature:
 
 Usages:
 
-[Actions::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Actions/Actions.php#L114), [Annotations::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Annotations/Annotations.php#L52), [AnonymousPiwikUsageMeasurement::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/AnonymousPiwikUsageMeasurement/AnonymousPiwikUsageMeasurement.php#L100), [CoreAdminHome::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreAdminHome/CoreAdminHome.php#L147), [CoreHome::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreHome/CoreHome.php#L172), [CorePluginsAdmin::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CorePluginsAdmin/CorePluginsAdmin.php#L103), [CoreVisualizations::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreVisualizations/CoreVisualizations.php#L59), [CoreVue::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreVue/CoreVue.php#L23), [CustomAlerts::getJavaScriptFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/CustomAlerts.php#L102), [CustomDimensions::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomDimensions/CustomDimensions.php#L206), [Dashboard::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Dashboard/Dashboard.php#L513), [Feedback::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Feedback/Feedback.php#L43), [Insights::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Insights/Insights.php#L30), [Live::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Live/Live.php#L162), [LogViewer::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LogViewer/LogViewer.php#L31), [Login::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Login/Login.php#L254), [LoginLdap::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LoginLdap/LoginLdap.php#L61), [Marketplace::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Marketplace/Marketplace.php#L177), [Overlay::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Overlay/Overlay.php#L32), [PagePerformance::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PagePerformance/PagePerformance.php#L52), [Referrers::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Referrers/Referrers.php#L139), [ScheduledReports::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/ScheduledReports/ScheduledReports.php#L212), [SegmentEditor::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SegmentEditor/SegmentEditor.php#L361), [TagManager::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L976), [Transitions::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Transitions/Transitions.php#L48), [TreemapVisualization::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TreemapVisualization/TreemapVisualization.php#L56), [TwoFactorAuth::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TwoFactorAuth/TwoFactorAuth.php#L118), [UserCountry::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UserCountry/UserCountry.php#L75), [UserCountryMap::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UserCountryMap/UserCountryMap.php#L44), [UserId::getJavaScriptFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UserId/UserId.php#L38), [Widgetize::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Widgetize/Widgetize.php#L26)
+[Actions::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Actions/Actions.php#L114), [Annotations::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Annotations/Annotations.php#L52), [AnonymousPiwikUsageMeasurement::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/AnonymousPiwikUsageMeasurement/AnonymousPiwikUsageMeasurement.php#L100), [CoreAdminHome::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreAdminHome/CoreAdminHome.php#L164), [CoreHome::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreHome/CoreHome.php#L191), [CorePluginsAdmin::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CorePluginsAdmin/CorePluginsAdmin.php#L103), [CoreVisualizations::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreVisualizations/CoreVisualizations.php#L59), [CoreVue::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreVue/CoreVue.php#L23), [CustomAlerts::getJavaScriptFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/CustomAlerts.php#L103), [CustomDimensions::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomDimensions/CustomDimensions.php#L222), [Dashboard::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Dashboard/Dashboard.php#L513), [Feedback::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Feedback/Feedback.php#L43), [Insights::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Insights/Insights.php#L30), [Live::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Live/Live.php#L362), [LogViewer::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LogViewer/LogViewer.php#L31), [Login::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Login/Login.php#L254), [LoginLdap::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LoginLdap/LoginLdap.php#L61), [Marketplace::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Marketplace/Marketplace.php#L177), [Overlay::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Overlay/Overlay.php#L32), [PagePerformance::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PagePerformance/PagePerformance.php#L52), [Referrers::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Referrers/Referrers.php#L139), [ScheduledReports::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/ScheduledReports/ScheduledReports.php#L212), [SegmentEditor::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SegmentEditor/SegmentEditor.php#L362), [TagManager::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L1024), [Transitions::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Transitions/Transitions.php#L48), [TreemapVisualization::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TreemapVisualization/TreemapVisualization.php#L56), [TwoFactorAuth::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TwoFactorAuth/TwoFactorAuth.php#L118), [UserCountry::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UserCountry/UserCountry.php#L75), [UserCountryMap::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UserCountryMap/UserCountryMap.php#L44), [UserId::getJavaScriptFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UserId/UserId.php#L51), [Widgetize::getJsFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Widgetize/Widgetize.php#L26)
 
 
 ### AssetManager.getStylesheetFiles
@@ -1078,7 +1089,7 @@ Callback Signature:
 
 Usages:
 
-[Plugin::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/API/API.php#L1021), [Annotations::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Annotations/Annotations.php#L44), [BotTracking::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/BotTracking/BotTracking.php#L208), [CoreAdminHome::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreAdminHome/CoreAdminHome.php#L136), [CoreHome::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreHome/CoreHome.php#L125), [CorePluginsAdmin::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CorePluginsAdmin/CorePluginsAdmin.php#L83), [CoreVisualizations::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreVisualizations/CoreVisualizations.php#L40), [CustomAlerts::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/CustomAlerts.php#L106), [CustomDimensions::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomDimensions/CustomDimensions.php#L211), [CustomVariables::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomVariables/CustomVariables.php#L139), [DBStats::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/DBStats/DBStats.php#L38), [Dashboard::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Dashboard/Dashboard.php#L521), [DevicesDetection::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/DevicesDetection/DevicesDetection.php#L53), [Diagnostics::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Diagnostics/Diagnostics.php#L44), [Events::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Events/Events.php#L257), [Feedback::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Feedback/Feedback.php#L35), [Goals::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Goals/Goals.php#L480), [Insights::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Insights/Insights.php#L25), [Installation::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Installation/Installation.php#L147), [JsTrackerInstallCheck::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/JsTrackerInstallCheck/JsTrackerInstallCheck.php#L41), [Live::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Live/Live.php#L156), [LogViewer::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LogViewer/LogViewer.php#L26), [Login::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Login/Login.php#L264), [LoginLdap::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LoginLdap/LoginLdap.php#L66), [MarketingCampaignsReporting::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/MarketingCampaignsReporting/MarketingCampaignsReporting.php#L49), [Marketplace::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Marketplace/Marketplace.php#L155), [MobileMessaging::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/MobileMessaging/MobileMessaging.php#L85), [MultiSites::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/MultiSites/MultiSites.php#L107), [PrivacyManager::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/PrivacyManager.php#L628), [ProfessionalServices::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/ProfessionalServices/ProfessionalServices.php#L51), [Referrers::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Referrers/Referrers.php#L105), [RssWidget::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/RssWidget/RssWidget.php#L31), [ScheduledReports::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/ScheduledReports/ScheduledReports.php#L216), [SecurityInfo::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SecurityInfo/SecurityInfo.php#L27), [SegmentEditor::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SegmentEditor/SegmentEditor.php#L370), [SitesManager::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/SitesManager.php#L168), [TagManager::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L959), [Tour::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Tour/Tour.php#L142), [Transitions::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Transitions/Transitions.php#L36), [TreemapVisualization::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TreemapVisualization/TreemapVisualization.php#L50), [TwoFactorAuth::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TwoFactorAuth/TwoFactorAuth.php#L113), [UserCountry::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UserCountry/UserCountry.php#L70), [UserCountryMap::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UserCountryMap/UserCountryMap.php#L55), [UsersManager::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/UsersManager.php#L202), [VisitsSummary::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/VisitsSummary/VisitsSummary.php#L71), [Widgetize::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Widgetize/Widgetize.php#L34)
+[Plugin::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/API/API.php#L1030), [Annotations::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Annotations/Annotations.php#L44), [BotTracking::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/BotTracking/BotTracking.php#L208), [CoreAdminHome::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreAdminHome/CoreAdminHome.php#L151), [CoreHome::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreHome/CoreHome.php#L144), [CorePluginsAdmin::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CorePluginsAdmin/CorePluginsAdmin.php#L83), [CoreVisualizations::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreVisualizations/CoreVisualizations.php#L40), [CustomAlerts::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/CustomAlerts.php#L107), [CustomDimensions::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomDimensions/CustomDimensions.php#L227), [CustomVariables::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomVariables/CustomVariables.php#L139), [DBStats::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/DBStats/DBStats.php#L38), [Dashboard::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Dashboard/Dashboard.php#L521), [DevicesDetection::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/DevicesDetection/DevicesDetection.php#L53), [Diagnostics::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Diagnostics/Diagnostics.php#L44), [Events::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Events/Events.php#L257), [Feedback::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Feedback/Feedback.php#L35), [Goals::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Goals/Goals.php#L480), [Insights::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Insights/Insights.php#L25), [Installation::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Installation/Installation.php#L148), [JsTrackerInstallCheck::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/JsTrackerInstallCheck/JsTrackerInstallCheck.php#L41), [Live::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Live/Live.php#L356), [LogViewer::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LogViewer/LogViewer.php#L26), [Login::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Login/Login.php#L264), [LoginLdap::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LoginLdap/LoginLdap.php#L66), [MarketingCampaignsReporting::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/MarketingCampaignsReporting/MarketingCampaignsReporting.php#L54), [Marketplace::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Marketplace/Marketplace.php#L155), [MobileMessaging::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/MobileMessaging/MobileMessaging.php#L85), [MultiSites::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/MultiSites/MultiSites.php#L107), [PrivacyManager::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/PrivacyManager.php#L803), [ProfessionalServices::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/ProfessionalServices/ProfessionalServices.php#L51), [Referrers::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Referrers/Referrers.php#L105), [RssWidget::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/RssWidget/RssWidget.php#L31), [ScheduledReports::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/ScheduledReports/ScheduledReports.php#L216), [SecurityInfo::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SecurityInfo/SecurityInfo.php#L27), [SegmentEditor::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SegmentEditor/SegmentEditor.php#L371), [SitesManager::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/SitesManager.php#L168), [TagManager::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L1004), [Tour::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Tour/Tour.php#L142), [Transitions::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Transitions/Transitions.php#L36), [TreemapVisualization::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TreemapVisualization/TreemapVisualization.php#L50), [TwoFactorAuth::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TwoFactorAuth/TwoFactorAuth.php#L113), [UserCountry::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UserCountry/UserCountry.php#L70), [UserCountryMap::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UserCountryMap/UserCountryMap.php#L55), [UsersManager::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/UsersManager.php#L202), [VisitsSummary::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/VisitsSummary/VisitsSummary.php#L71), [Widgetize::getStylesheetFiles](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Widgetize/Widgetize.php#L34)
 
 ## Category
 
@@ -1106,7 +1117,7 @@ Callback Signature:
 
 Usages:
 
-[CustomDimensions::addSubcategories](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomDimensions/CustomDimensions.php#L171), [Dashboard::addSubcategories](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Dashboard/Dashboard.php#L126), [Goals::addSubcategories](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Goals/Goals.php#L220)
+[CustomDimensions::addSubcategories](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomDimensions/CustomDimensions.php#L187), [Dashboard::addSubcategories](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Dashboard/Dashboard.php#L126), [Goals::addSubcategories](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Goals/Goals.php#L220)
 
 ## Changes
 
@@ -1242,7 +1253,7 @@ Callback Signature:
 
 Usages:
 
-[Installation::dispatch](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Installation/Installation.php#L120)
+[Installation::dispatch](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Installation/Installation.php#L121)
 
 
 ### Config.beforeSave
@@ -1279,7 +1290,7 @@ Callback Signature:
 
 Usages:
 
-[Installation::dispatch](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Installation/Installation.php#L120), [LanguagesManager::initLanguage](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LanguagesManager/LanguagesManager.php#L104)
+[Installation::dispatch](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Installation/Installation.php#L121), [LanguagesManager::initLanguage](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LanguagesManager/LanguagesManager.php#L104)
 
 ## Console
 
@@ -1348,7 +1359,7 @@ Callback Signature:
 
 ### Controller.triggerAdminNotifications
 
-*Defined in [Piwik/Plugin/ControllerAdmin](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Plugin/ControllerAdmin.php) in line [519](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Plugin/ControllerAdmin.php#L519)*
+*Defined in [Piwik/Plugin/ControllerAdmin](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Plugin/ControllerAdmin.php) in line [523](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Plugin/ControllerAdmin.php#L523)*
 
 Posted when rendering an admin page and notifications about any warnings or errors should be triggered. You can use it for example when you have a plugin that needs to be configured in order to work and the
 plugin has not been configured yet. It can be also used to cancel / remove other notifications by calling
@@ -1364,6 +1375,10 @@ eg `Notification\Manager::cancel($notificationId)`.
              Notification\Manager::notify('fooNotConfigured', $notification);
         }
     }
+
+Usages:
+
+[CoreAdminHome::onTriggerAdminNotifications](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreAdminHome/CoreAdminHome.php#L42)
 
 ## Core
 
@@ -1422,10 +1437,11 @@ Callback Signature:
 - [CoreAdminHome.customLogoChanged](#coreadminhomecustomlogochanged)
 - [CoreAdminHome.encryptionKeyRotated](#coreadminhomeencryptionkeyrotated)
 - [CoreAdminHome.getEncryptionKeyRotationTargets](#coreadminhomegetencryptionkeyrotationtargets)
+- [CoreAdminHome.mailSettingsUpdated](#coreadminhomemailsettingsupdated)
 
 ### CoreAdminHome.archiveReports.complete
 
-*Defined in [Piwik/Plugins/CoreAdminHome/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreAdminHome/API.php) in line [374](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreAdminHome/API.php#L374)*
+*Defined in [Piwik/Plugins/CoreAdminHome/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreAdminHome/API.php) in line [413](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreAdminHome/API.php#L413)*
 
 Triggered after a full archiveReports run completes. Usage example:
 Piwik::addAction('CoreAdminHome.archiveReports.complete', function ($idSite, $period, $segment, $plugin, $report, $isArchivePhpTriggered, $idArchives, $wasCached) { ... });
@@ -1440,7 +1456,7 @@ Usages:
 
 ### CoreAdminHome.archiveReports.start
 
-*Defined in [Piwik/Plugins/CoreAdminHome/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreAdminHome/API.php) in line [343](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreAdminHome/API.php#L343)*
+*Defined in [Piwik/Plugins/CoreAdminHome/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreAdminHome/API.php) in line [382](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreAdminHome/API.php#L382)*
 
 Triggered before a full archiveReports run starts. Usage example:
 Piwik::addAction('CoreAdminHome.archiveReports.start', function ($idSite, $period, $segment, $plugin, $report, $isArchivePhpTriggered) { ... });
@@ -1546,6 +1562,28 @@ Callback Signature:
                        The command prints the message of any exception these callbacks throw, so it
                        must not include the value or the key.
 
+
+### CoreAdminHome.mailSettingsUpdated
+
+*Defined in [Piwik/Plugins/CoreAdminHome/Controller](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreAdminHome/Controller.php) in line [279](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreAdminHome/Controller.php#L279)*
+
+Triggered after the email server settings were saved on the general settings page. The event is posted once for each save, also if no value changed. It is not posted when
+the save fails. It never contains the password.
+
+**Example**
+
+    Piwik::addAction('CoreAdminHome.mailSettingsUpdated', function ($settings) {
+        Log::info('SMTP host: ' . $settings['host']);
+    });
+
+Callback Signature:
+<pre><code>function(function(&#039;transport&#039; =&gt; $mailfunction(&#039;transport&#039;], &#039;host&#039; =&gt; $mailfunction(&#039;host&#039;], &#039;port&#039; =&gt; $mailfunction(&#039;port&#039;], &#039;type&#039; =&gt; $mailfunction(&#039;type&#039;], &#039;username&#039; =&gt; $mailfunction(&#039;username&#039;], &#039;encryption&#039; =&gt; $mailfunction(&#039;encryption&#039;], &#039;noreply_email_name&#039; =&gt; $generalfunction(&#039;noreply_email_name&#039;], &#039;noreply_email_address&#039; =&gt; $generalfunction(&#039;noreply_email_address&#039;], &#039;password_set&#039; =&gt; (string) $mailfunction(&#039;password&#039;] !== &#039;&#039;]]</code></pre>
+
+- array `$settings` The saved settings: `transport`, `host`, `port`, `type`, `username` and
+                       `encryption` of the `[mail]` config section, `noreply_email_name` and
+                       `noreply_email_address` of the `[General]` config section, and
+                       `password_set`, which is `true` if a password is stored.
+
 ## CoreUpdater
 
 - [CoreUpdater.update.end](#coreupdaterupdateend)
@@ -1559,7 +1597,7 @@ Callback Signature:
 
 Usages:
 
-[CustomJsTracker::updateTracker](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomJsTracker/CustomJsTracker.php#L32), [Marketplace::warmCacheAfterUpdate](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Marketplace/Marketplace.php#L113), [TagManager::onPluginActivateOrInstall](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L193)
+[CustomJsTracker::updateTracker](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomJsTracker/CustomJsTracker.php#L32), [Marketplace::warmCacheAfterUpdate](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Marketplace/Marketplace.php#L113), [TagManager::onPluginActivateOrInstall](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L195)
 
 
 ### CoreUpdater.update.end
@@ -1570,7 +1608,7 @@ Triggered after Piwik has been updated.
 
 Usages:
 
-[CustomJsTracker::updateTracker](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomJsTracker/CustomJsTracker.php#L32), [Marketplace::warmCacheAfterUpdate](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Marketplace/Marketplace.php#L113), [TagManager::onPluginActivateOrInstall](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L193)
+[CustomJsTracker::updateTracker](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomJsTracker/CustomJsTracker.php#L32), [Marketplace::warmCacheAfterUpdate](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Marketplace/Marketplace.php#L113), [TagManager::onPluginActivateOrInstall](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L195)
 
 ## CronArchive
 
@@ -1614,7 +1652,7 @@ Callback Signature:
 
 ### CronArchive.end
 
-*Defined in [Piwik/CronArchive](https://github.com/matomo-org/matomo/blob/6.x-dev/core/CronArchive.php) in line [877](https://github.com/matomo-org/matomo/blob/6.x-dev/core/CronArchive.php#L877)*
+*Defined in [Piwik/CronArchive](https://github.com/matomo-org/matomo/blob/6.x-dev/core/CronArchive.php) in line [876](https://github.com/matomo-org/matomo/blob/6.x-dev/core/CronArchive.php#L876)*
 
 This event is triggered after archiving.
 
@@ -1626,7 +1664,7 @@ Callback Signature:
 
 ### CronArchive.filterWebsiteIds
 
-*Defined in [Piwik/CronArchive](https://github.com/matomo-org/matomo/blob/6.x-dev/core/CronArchive.php) in line [1063](https://github.com/matomo-org/matomo/blob/6.x-dev/core/CronArchive.php#L1063)*
+*Defined in [Piwik/CronArchive](https://github.com/matomo-org/matomo/blob/6.x-dev/core/CronArchive.php) in line [1062](https://github.com/matomo-org/matomo/blob/6.x-dev/core/CronArchive.php#L1062)*
 
 Triggered by the **core:archive** console command so plugins can modify the priority of
 websites that the archiving process will be launched for. Plugins can use this hook to add websites to archive, remove websites to archive, or change
@@ -1656,7 +1694,7 @@ Callback Signature:
 
 ### CronArchive.init.finish
 
-*Defined in [Piwik/CronArchive](https://github.com/matomo-org/matomo/blob/6.x-dev/core/CronArchive.php) in line [399](https://github.com/matomo-org/matomo/blob/6.x-dev/core/CronArchive.php#L399)*
+*Defined in [Piwik/CronArchive](https://github.com/matomo-org/matomo/blob/6.x-dev/core/CronArchive.php) in line [398](https://github.com/matomo-org/matomo/blob/6.x-dev/core/CronArchive.php#L398)*
 
 This event is triggered after a CronArchive instance is initialized.
 
@@ -1670,7 +1708,7 @@ Callback Signature:
 
 ### CronArchive.init.start
 
-*Defined in [Piwik/CronArchive](https://github.com/matomo-org/matomo/blob/6.x-dev/core/CronArchive.php) in line [355](https://github.com/matomo-org/matomo/blob/6.x-dev/core/CronArchive.php#L355)*
+*Defined in [Piwik/CronArchive](https://github.com/matomo-org/matomo/blob/6.x-dev/core/CronArchive.php) in line [354](https://github.com/matomo-org/matomo/blob/6.x-dev/core/CronArchive.php#L354)*
 
 This event is triggered during initializing archiving.
 
@@ -1696,7 +1734,7 @@ Callback Signature:
 
 ### CustomAlerts.validateReportParameters
 
-*Defined in [Piwik/Plugins/CustomAlerts/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/API.php) in line [225](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/API.php#L225)*
+*Defined in [Piwik/Plugins/CustomAlerts/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/API.php) in line [230](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/API.php#L230)*
 
 
 
@@ -1705,7 +1743,7 @@ Callback Signature:
 
 Usages:
 
-[CustomAlerts::validateReportParameters](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/CustomAlerts.php#L296)
+[CustomAlerts::validateReportParameters](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/CustomAlerts.php#L293)
 
 ## CustomJsTracker
 
@@ -1748,7 +1786,7 @@ Callback Signature:
 
 Usages:
 
-[PrivacyManager::shouldAddTrackerFile](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/PrivacyManager.php#L1048)
+[PrivacyManager::shouldAddTrackerFile](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/PrivacyManager.php#L1223)
 
 
 ### CustomJsTracker.trackerJsChanged
@@ -1764,7 +1802,7 @@ Callback Signature:
 
 Usages:
 
-[TagManager::regenerateReleasedContainers](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L337)
+[TagManager::regenerateReleasedContainers](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L339)
 
 
 ### CustomJsTracker.trackerJsChanged
@@ -1778,12 +1816,12 @@ Callback Signature:
 
 Usages:
 
-[TagManager::regenerateReleasedContainers](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L337)
+[TagManager::regenerateReleasedContainers](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L339)
 
 
 ### CustomJsTracker.updateTracker
 
-*Defined in [Piwik/Plugins/PrivacyManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/API.php) in line [545](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/API.php#L545)*
+*Defined in [Piwik/Plugins/PrivacyManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/API.php) in line [682](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/API.php#L682)*
 
 
 
@@ -1813,7 +1851,7 @@ Callback Signature:
 
 Usages:
 
-[Installation::displayDbConnectionMessage](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Installation/Installation.php#L62)
+[Installation::displayDbConnectionMessage](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Installation/Installation.php#L63)
 
 
 ### Db.getActionReferenceColumnsByTable
@@ -1870,7 +1908,7 @@ Callback Signature:
 
 Usages:
 
-[AnonymousPiwikUsageMeasurement::getTablesInstalled](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/AnonymousPiwikUsageMeasurement/AnonymousPiwikUsageMeasurement.php#L56), [CustomAlerts::getTablesInstalled](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/CustomAlerts.php#L60), [CustomDimensions::getTablesInstalled](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomDimensions/CustomDimensions.php#L414), [Dashboard::getTablesInstalled](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Dashboard/Dashboard.php#L69), [ExampleLogTables::getTablesInstalled](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/ExampleLogTables/ExampleLogTables.php#L39), [LanguagesManager::getTablesInstalled](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LanguagesManager/LanguagesManager.php#L61), [PrivacyManager::getTablesInstalled](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/PrivacyManager.php#L250), [QueuedTracking::getTablesInstalled](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/QueuedTracking/QueuedTracking.php#L35), [ScheduledReports::getTablesInstalled](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/ScheduledReports/ScheduledReports.php#L112), [SegmentEditor::getTablesInstalled](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SegmentEditor/SegmentEditor.php#L90), [TagManager::getTablesInstalled](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L87)
+[AnonymousPiwikUsageMeasurement::getTablesInstalled](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/AnonymousPiwikUsageMeasurement/AnonymousPiwikUsageMeasurement.php#L56), [CustomAlerts::getTablesInstalled](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/CustomAlerts.php#L61), [CustomDimensions::getTablesInstalled](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomDimensions/CustomDimensions.php#L430), [Dashboard::getTablesInstalled](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Dashboard/Dashboard.php#L69), [ExampleLogTables::getTablesInstalled](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/ExampleLogTables/ExampleLogTables.php#L39), [LanguagesManager::getTablesInstalled](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LanguagesManager/LanguagesManager.php#L61), [PrivacyManager::getTablesInstalled](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/PrivacyManager.php#L266), [QueuedTracking::getTablesInstalled](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/QueuedTracking/QueuedTracking.php#L35), [ScheduledReports::getTablesInstalled](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/ScheduledReports/ScheduledReports.php#L112), [SegmentEditor::getTablesInstalled](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SegmentEditor/SegmentEditor.php#L90), [TagManager::getTablesInstalled](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L89)
 
 ## Dimension
 
@@ -1879,7 +1917,7 @@ Usages:
 
 ### Dimension.addDimensions
 
-*Defined in [Piwik/Columns/Dimension](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Columns/Dimension.php) in line [729](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Columns/Dimension.php#L729)*
+*Defined in [Piwik/Columns/Dimension](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Columns/Dimension.php) in line [732](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Columns/Dimension.php#L732)*
 
 Triggered to add new dimensions that cannot be picked up automatically by the platform. This is useful if the plugin allows a user to create reports / dimensions dynamically. For example
 CustomDimensions or CustomVariables. There are a variable number of dimensions in this case and it
@@ -1900,12 +1938,12 @@ Callback Signature:
 
 Usages:
 
-[CustomDimensions::addDimensions](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomDimensions/CustomDimensions.php#L108), [CustomVariables::addDimensions](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomVariables/CustomVariables.php#L44)
+[CustomDimensions::addDimensions](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomDimensions/CustomDimensions.php#L124), [CustomVariables::addDimensions](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomVariables/CustomVariables.php#L44)
 
 
 ### Dimension.filterDimensions
 
-*Defined in [Piwik/Columns/Dimension](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Columns/Dimension.php) in line [753](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Columns/Dimension.php#L753)*
+*Defined in [Piwik/Columns/Dimension](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Columns/Dimension.php) in line [756](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Columns/Dimension.php#L756)*
 
 Triggered to filter / restrict dimensions. **Example**
 
@@ -1976,7 +2014,7 @@ command).
 
 ### FrontController.modifyErrorPage
 
-*Defined in [Piwik/ExceptionHandler](https://github.com/matomo-org/matomo/blob/6.x-dev/core/ExceptionHandler.php) in line [227](https://github.com/matomo-org/matomo/blob/6.x-dev/core/ExceptionHandler.php#L227)*
+*Defined in [Piwik/ExceptionHandler](https://github.com/matomo-org/matomo/blob/6.x-dev/core/ExceptionHandler.php) in line [289](https://github.com/matomo-org/matomo/blob/6.x-dev/core/ExceptionHandler.php#L289)*
 
 Triggered before a Piwik error page is displayed to the user. This event can be used to modify the content of the error page that is displayed when
 an exception is caught.
@@ -1990,7 +2028,7 @@ Callback Signature:
 
 Usages:
 
-[CoreAdminHome::onModifyErrorPage](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreAdminHome/CoreAdminHome.php#L40)
+[CoreAdminHome::onModifyErrorPage](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreAdminHome/CoreAdminHome.php#L55)
 
 ## Http
 
@@ -1999,7 +2037,7 @@ Usages:
 
 ### Http.sendHttpRequest
 
-*Defined in [Piwik/Http](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Http.php) in line [442](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Http.php#L442)*
+*Defined in [Piwik/Http](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Http.php) in line [446](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Http.php#L446)*
 
 Triggered to send an HTTP request. Allows plugins to resolve the HTTP request themselves or to find out
 when an HTTP request is triggered to log this information for example to a monitoring tool.
@@ -2019,6 +2057,8 @@ Callback Signature:
                      - 'destinationPath' If set, the response of the HTTP request should be saved to this file
                      - 'validateEgressIp' Whether the caller asked for SSRF-safe semantics. A listener
                        resolving the request itself must honour them or leave it unhandled
+                     - 'followRedirects' When false, a listener resolving the request itself must not
+                       follow a redirect, as the request carries a secret
 
 - string &$response A plugin listening to this event should assign the HTTP response it received to this variable, for example "{value: true}"
 
@@ -2029,7 +2069,7 @@ Callback Signature:
 
 ### Http.sendHttpRequest.end
 
-*Defined in [Piwik/Http](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Http.php) in line [1012](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Http.php#L1012)*
+*Defined in [Piwik/Http](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Http.php) in line [1025](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Http.php#L1025)*
 
 Triggered when an HTTP request finished. A plugin can for example listen to this and alter the response,
 status code, or finish a timer in case the plugin is measuring how long it took to execute the request
@@ -2049,6 +2089,8 @@ Callback Signature:
                      - 'destinationPath' If set, the response of the HTTP request should be saved to this file
                      - 'validateEgressIp' Whether the caller asked for SSRF-safe semantics. A listener
                        resolving the request itself must honour them or leave it unhandled
+                     - 'followRedirects' When false, a redirect was not followed and the response is the
+                       redirect response itself
 
 - string &$response The response of the HTTP request, for example "{value: true}"
 
@@ -2062,7 +2104,7 @@ Callback Signature:
 
 ### Insights.addReportToOverview
 
-*Defined in [Piwik/Plugins/Insights/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Insights/API.php) in line [68](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Insights/API.php#L68)*
+*Defined in [Piwik/Plugins/Insights/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Insights/API.php) in line [69](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Insights/API.php#L69)*
 
 Triggered to gather all reports to be displayed in the "Insight" and "Movers And Shakers" overview reports. Plugins that want to add new reports to the overview should subscribe to this event and add reports to the
 incoming array. API parameters can be configured as an array optionally.
@@ -2083,7 +2125,7 @@ Callback Signature:
 
 Usages:
 
-[Actions::addReportToInsightsOverview](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Actions/Actions.php#L107), [MarketingCampaignsReporting::addReportToInsightsOverview](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/MarketingCampaignsReporting/MarketingCampaignsReporting.php#L75), [Referrers::addReportToInsightsOverview](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Referrers/Referrers.php#L158), [UserCountry::addReportToInsightsOverview](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UserCountry/UserCountry.php#L60)
+[Actions::addReportToInsightsOverview](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Actions/Actions.php#L107), [MarketingCampaignsReporting::addReportToInsightsOverview](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/MarketingCampaignsReporting/MarketingCampaignsReporting.php#L80), [Referrers::addReportToInsightsOverview](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Referrers/Referrers.php#L158), [UserCountry::addReportToInsightsOverview](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UserCountry/UserCountry.php#L60)
 
 ## Installation
 
@@ -2103,7 +2145,7 @@ Callback Signature:
 
 Usages:
 
-[GeoIp2::installationFormInit](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/GeoIp2/GeoIp2.php#L79), [PrivacyManager::installationFormInit](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/PrivacyManager.php#L641)
+[GeoIp2::installationFormInit](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/GeoIp2/GeoIp2.php#L79), [PrivacyManager::installationFormInit](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/PrivacyManager.php#L816)
 
 
 ### Installation.defaultSettingsForm.submit
@@ -2119,7 +2161,7 @@ Callback Signature:
 
 Usages:
 
-[GeoIp2::installationFormSubmit](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/GeoIp2/GeoIp2.php#L99), [Marketplace::warmCacheAfterInstallation](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Marketplace/Marketplace.php#L98), [PrivacyManager::installationFormSubmit](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/PrivacyManager.php#L662)
+[GeoIp2::installationFormSubmit](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/GeoIp2/GeoIp2.php#L99), [Marketplace::warmCacheAfterInstallation](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Marketplace/Marketplace.php#L98), [PrivacyManager::installationFormSubmit](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/PrivacyManager.php#L837)
 
 ## LanguagesManager
 
@@ -2181,7 +2223,7 @@ Callback Signature:
 
 ### Live.API.getIdSitesString
 
-*Defined in [Piwik/Plugins/Live/Model](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Live/Model.php) in line [557](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Live/Model.php#L557)*
+*Defined in [Piwik/Plugins/Live/Model](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Live/Model.php) in line [563](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Live/Model.php#L563)*
 
 
 
@@ -2682,7 +2724,7 @@ Usages:
 
 ### Mail.send
 
-*Defined in [Piwik/Mail](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Mail.php) in line [295](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Mail.php#L295)*
+*Defined in [Piwik/Mail](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Mail.php) in line [291](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Mail.php#L291)*
 
 This event is posted right before an email is sent. You can use it to customize the email by, for example, replacing
 the subject/body, changing the from address, etc.
@@ -2695,7 +2737,7 @@ Callback Signature:
 
 ### Mail.shouldSend
 
-*Defined in [Piwik/Mail](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Mail.php) in line [407](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Mail.php#L407)*
+*Defined in [Piwik/Mail](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Mail.php) in line [403](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Mail.php#L403)*
 
 This event is posted before sending an email. You can use it to abort sending a specific email, if you want.
 
@@ -2752,7 +2794,7 @@ Callback Signature:
 
 ### MeasurableSettings.updated
 
-*Defined in [Piwik/Settings/Measurable/MeasurableSettings](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Settings/Measurable/MeasurableSettings.php) in line [137](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Settings/Measurable/MeasurableSettings.php#L137)*
+*Defined in [Piwik/Settings/Measurable/MeasurableSettings](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Settings/Measurable/MeasurableSettings.php) in line [148](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Settings/Measurable/MeasurableSettings.php#L148)*
 
 Triggered after a plugin settings have been updated. **Example**
 
@@ -2793,7 +2835,7 @@ Callback Signature:
 
 Usages:
 
-[CoreHome::addComputedMetrics](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreHome/CoreHome.php#L101), [Ecommerce::addComputedMetrics](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Ecommerce/Ecommerce.php#L66), [Goals::addComputedMetrics](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Goals/Goals.php#L158)
+[CoreHome::addComputedMetrics](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreHome/CoreHome.php#L120), [Ecommerce::addComputedMetrics](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Ecommerce/Ecommerce.php#L66), [Goals::addComputedMetrics](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Goals/Goals.php#L158)
 
 
 ### Metric.addMetrics
@@ -2999,7 +3041,7 @@ Callback Signature:
 
 Usages:
 
-[CustomAlerts::removePhoneNumberFromAllAlerts](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/CustomAlerts.php#L155), [ScheduledReports::deletePhoneNumber](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/ScheduledReports/ScheduledReports.php#L515)
+[CustomAlerts::removePhoneNumberFromAllAlerts](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/CustomAlerts.php#L152), [ScheduledReports::deletePhoneNumber](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/ScheduledReports/ScheduledReports.php#L515)
 
 ## MultiSites
 
@@ -3058,7 +3100,7 @@ Callback Signature:
 
 Usages:
 
-[Plugin::detectIsApiRequest](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/API/API.php#L1011), [CoreUpdater::updateCheck](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreUpdater/CoreUpdater.php#L82), [LanguagesManager::initLanguage](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LanguagesManager/LanguagesManager.php#L104), [UsersManager::onPlatformInitialized](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/UsersManager.php#L115)
+[Plugin::detectIsApiRequest](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/API/API.php#L1020), [CoreUpdater::updateCheck](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreUpdater/CoreUpdater.php#L82), [LanguagesManager::initLanguage](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LanguagesManager/LanguagesManager.php#L104), [UsersManager::onPlatformInitialized](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/UsersManager.php#L115)
 
 
 ### Platform.initialized
@@ -3070,7 +3112,7 @@ before the platform has handled the request. Piwik uses this event to check for 
 
 Usages:
 
-[Plugin::detectIsApiRequest](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/API/API.php#L1011), [CoreUpdater::updateCheck](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreUpdater/CoreUpdater.php#L82), [LanguagesManager::initLanguage](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LanguagesManager/LanguagesManager.php#L104), [UsersManager::onPlatformInitialized](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/UsersManager.php#L115)
+[Plugin::detectIsApiRequest](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/API/API.php#L1020), [CoreUpdater::updateCheck](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreUpdater/CoreUpdater.php#L82), [LanguagesManager::initLanguage](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LanguagesManager/LanguagesManager.php#L104), [UsersManager::onPlatformInitialized](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/UsersManager.php#L115)
 
 ## PluginManager
 
@@ -3082,7 +3124,7 @@ Usages:
 
 ### PluginManager.pluginActivated
 
-*Defined in [Piwik/Plugins/TagManager/tests/Integration/Context/WebContextTest](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/tests/Integration/Context/WebContextTest.php) in line [100](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/tests/Integration/Context/WebContextTest.php#L100)*
+*Defined in [Piwik/Plugins/TagManager/tests/Integration/Context/](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/tests/Integration/Context/WebContextTest.php) in line [143](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/tests/Integration/Context/WebContextTest.php#L143)*
 
 
 
@@ -3091,7 +3133,7 @@ Callback Signature:
 
 Usages:
 
-[CorePluginsAdmin::onPluginActivated](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CorePluginsAdmin/CorePluginsAdmin.php#L66), [CustomJsTracker::updateTracker](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomJsTracker/CustomJsTracker.php#L32), [Marketplace::removePluginTrialRequest](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Marketplace/Marketplace.php#L392), [TagManager::onPluginActivated](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L204)
+[CorePluginsAdmin::onPluginActivated](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CorePluginsAdmin/CorePluginsAdmin.php#L66), [CustomJsTracker::updateTracker](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomJsTracker/CustomJsTracker.php#L32), [Marketplace::removePluginTrialRequest](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Marketplace/Marketplace.php#L392), [TagManager::onPluginActivated](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L206)
 
 
 ### PluginManager.pluginActivated
@@ -3107,7 +3149,7 @@ Callback Signature:
 
 Usages:
 
-[CorePluginsAdmin::onPluginActivated](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CorePluginsAdmin/CorePluginsAdmin.php#L66), [CustomJsTracker::updateTracker](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomJsTracker/CustomJsTracker.php#L32), [Marketplace::removePluginTrialRequest](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Marketplace/Marketplace.php#L392), [TagManager::onPluginActivated](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L204)
+[CorePluginsAdmin::onPluginActivated](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CorePluginsAdmin/CorePluginsAdmin.php#L66), [CustomJsTracker::updateTracker](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomJsTracker/CustomJsTracker.php#L32), [Marketplace::removePluginTrialRequest](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Marketplace/Marketplace.php#L392), [TagManager::onPluginActivated](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L206)
 
 
 ### PluginManager.pluginDeactivated
@@ -3123,12 +3165,12 @@ Callback Signature:
 
 Usages:
 
-[CorePluginsAdmin::removePluginChanges](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CorePluginsAdmin/CorePluginsAdmin.php#L53), [CustomJsTracker::updateTracker](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomJsTracker/CustomJsTracker.php#L32), [TagManager::onPluginActivateOrInstall](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L193)
+[CorePluginsAdmin::removePluginChanges](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CorePluginsAdmin/CorePluginsAdmin.php#L53), [CustomJsTracker::updateTracker](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomJsTracker/CustomJsTracker.php#L32), [TagManager::onPluginActivateOrInstall](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L195)
 
 
 ### PluginManager.pluginInstalled
 
-*Defined in [Piwik/Plugin/Manager](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Plugin/Manager.php) in line [1517](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Plugin/Manager.php#L1517)*
+*Defined in [Piwik/Plugin/Manager](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Plugin/Manager.php) in line [1520](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Plugin/Manager.php#L1520)*
 
 Event triggered after a new plugin has been installed. Note: Might be triggered more than once if the config file is not writable
 
@@ -3139,7 +3181,7 @@ Callback Signature:
 
 Usages:
 
-[CustomJsTracker::updateTracker](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomJsTracker/CustomJsTracker.php#L32), [Marketplace::removePluginTrialRequest](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Marketplace/Marketplace.php#L392), [TagManager::onPluginActivateOrInstall](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L193)
+[CustomJsTracker::updateTracker](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomJsTracker/CustomJsTracker.php#L32), [Marketplace::removePluginTrialRequest](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Marketplace/Marketplace.php#L392), [TagManager::onPluginActivateOrInstall](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L195)
 
 
 ### PluginManager.pluginUninstalled
@@ -3155,11 +3197,12 @@ Callback Signature:
 
 Usages:
 
-[CustomJsTracker::updateTracker](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomJsTracker/CustomJsTracker.php#L32), [TagManager::onPluginActivateOrInstall](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L193)
+[CustomJsTracker::updateTracker](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomJsTracker/CustomJsTracker.php#L32), [TagManager::onPluginActivateOrInstall](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L195)
 
 ## PrivacyManager
 
 - [PrivacyManager.compliancePolicySettingsUpdated](#privacymanagercompliancepolicysettingsupdated)
+- [PrivacyManager.consentAwareAnalyticsUpdated](#privacymanagerconsentawareanalyticsupdated)
 - [PrivacyManager.deleteDataSubjects](#privacymanagerdeletedatasubjects)
 - [PrivacyManager.deleteDataSubjectsForDeletedSites](#privacymanagerdeletedatasubjectsfordeletedsites)
 - [PrivacyManager.deleteLogsOlderThan](#privacymanagerdeletelogsolderthan)
@@ -3168,7 +3211,7 @@ Usages:
 
 ### PrivacyManager.compliancePolicySettingsUpdated
 
-*Defined in [Piwik/Plugins/PrivacyManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/API.php) in line [987](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/API.php#L987)*
+*Defined in [Piwik/Plugins/PrivacyManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/API.php) in line [1270](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/API.php#L1270)*
 
 
 
@@ -3176,9 +3219,19 @@ Callback Signature:
 <pre><code>function(function(&#039;policy&#039; =&gt; $policy::getName(), &#039;idSite&#039; =&gt; $idSite, &#039;policyEnforced&#039; =&gt; !empty($afterfunction(&#039;policyEnforced&#039;]), &#039;changes&#039; =&gt; $changes]]</code></pre>
 
 
+### PrivacyManager.consentAwareAnalyticsUpdated
+
+*Defined in [Piwik/Plugins/PrivacyManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/API.php) in line [1192](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/API.php#L1192)*
+
+
+
+Callback Signature:
+<pre><code>function(function(&#039;idSite&#039; =&gt; $idSite, &#039;enabled&#039; =&gt; $enabled, &#039;previousEnabled&#039; =&gt; $previousEnabled, &#039;enabledForAllWebsites&#039; =&gt; $enabledForAllWebsites]]</code></pre>
+
+
 ### PrivacyManager.deleteDataSubjects
 
-*Defined in [Piwik/Plugins/PrivacyManager/Model/DataSubjects](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/Model/DataSubjects.php) in line [133](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/Model/DataSubjects.php#L133)*
+*Defined in [Piwik/Plugins/PrivacyManager/Model/DataSubjects](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/Model/DataSubjects.php) in line [176](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/Model/DataSubjects.php#L176)*
 
 Lets you delete data subjects to make your plugin GDPR compliant. This can be useful if you have developed a plugin which stores any data for visits but doesn't
 use any core logic to store this data. If core API's are used, for example log tables, then the data may
@@ -3203,7 +3256,7 @@ Callback Signature:
 
 ### PrivacyManager.deleteDataSubjectsForDeletedSites
 
-*Defined in [Piwik/Plugins/PrivacyManager/Model/DataSubjects](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/Model/DataSubjects.php) in line [101](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/Model/DataSubjects.php#L101)*
+*Defined in [Piwik/Plugins/PrivacyManager/Model/DataSubjects](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/Model/DataSubjects.php) in line [114](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/Model/DataSubjects.php#L114)*
 
 Lets you delete data subjects to make your plugin GDPR compliant. This can be useful if you have developed a plugin which stores any data for specific sites, not bound to a visit but doesn't
 use any core logic to store this data. If core API's are used, for example log tables, then the data may
@@ -3256,7 +3309,7 @@ Usages:
 
 ### PrivacyManager.exportDataSubjects
 
-*Defined in [Piwik/Plugins/PrivacyManager/Model/DataSubjects](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/Model/DataSubjects.php) in line [472](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/Model/DataSubjects.php#L472)*
+*Defined in [Piwik/Plugins/PrivacyManager/Model/DataSubjects](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/Model/DataSubjects.php) in line [515](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/Model/DataSubjects.php#L515)*
 
 Lets you enrich the data export for one or multiple data subjects to make your plugin GDPR compliant. This can be useful if you have developed a plugin which stores any data for visits but doesn't
 use any core logic to store this data. If core API's are used, for example log tables, then the data may
@@ -3382,7 +3435,7 @@ Callback Signature:
 
 Usages:
 
-[CustomDimensions::addReports](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomDimensions/CustomDimensions.php#L128)
+[CustomDimensions::addReports](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomDimensions/CustomDimensions.php#L144)
 
 
 ### Report.filterReports
@@ -3407,7 +3460,7 @@ Callback Signature:
 
 Usages:
 
-[MarketingCampaignsReporting::removeOriginalCampaignReport](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/MarketingCampaignsReporting/MarketingCampaignsReporting.php#L101)
+[MarketingCampaignsReporting::removeOriginalCampaignReport](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/MarketingCampaignsReporting/MarketingCampaignsReporting.php#L106)
 
 
 ### Report.unsubscribe
@@ -3426,6 +3479,7 @@ Callback Signature:
 - [Request.dispatch.end](#requestdispatchend)
 - [Request.dispatchCoreAndPluginUpdatesScreen](#requestdispatchcoreandpluginupdatesscreen)
 - [Request.getRenamedModuleAndAction](#requestgetrenamedmoduleandaction)
+- [Request.initAuthenticationObject](#requestinitauthenticationobject)
 - [Request.initAuthenticationObject](#requestinitauthenticationobject)
 - [Request.initAuthenticationObject](#requestinitauthenticationobject)
 - [Request.initAuthenticationObject](#requestinitauthenticationobject)
@@ -3455,7 +3509,7 @@ Callback Signature:
 
 Usages:
 
-[CustomAlerts::checkControllerPermission](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/CustomAlerts.php#L79), [Installation::dispatchIfNotInstalledYet](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Installation/Installation.php#L82), [LanguagesManager::initLanguage](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LanguagesManager/LanguagesManager.php#L104), [Marketplace::createPluginTrialNotification](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Marketplace/Marketplace.php#L383)
+[CustomAlerts::checkControllerPermission](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/CustomAlerts.php#L80), [Installation::dispatchIfNotInstalledYet](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Installation/Installation.php#L83), [LanguagesManager::initLanguage](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LanguagesManager/LanguagesManager.php#L104), [Marketplace::createPluginTrialNotification](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Marketplace/Marketplace.php#L383)
 
 
 ### Request.dispatch.end
@@ -3516,6 +3570,17 @@ Usages:
 
 ### Request.initAuthenticationObject
 
+*Defined in [Piwik/Plugins/TrackingSpamPrevention/Tracker/RequestProcessor](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TrackingSpamPrevention/Tracker/RequestProcessor.php) in line [111](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TrackingSpamPrevention/Tracker/RequestProcessor.php#L111)*
+
+
+
+Usages:
+
+[Login::onInitAuthenticationObject](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Login/Login.php#L120), [LoginLdap::initAuthenticationObject](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LoginLdap/LoginLdap.php#L228)
+
+
+### Request.initAuthenticationObject
+
 *Defined in [Piwik/Plugins/BulkTracking/Tracker/Handler](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/BulkTracking/Tracker/Handler.php) in line [135](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/BulkTracking/Tracker/Handler.php#L135)*
 
 
@@ -3527,7 +3592,7 @@ Usages:
 
 ### Request.initAuthenticationObject
 
-*Defined in [Piwik/Tracker/Request](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker/Request.php) in line [269](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker/Request.php#L269)*
+*Defined in [Piwik/Tracker/Request](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker/Request.php) in line [273](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker/Request.php#L273)*
 
 
 
@@ -3639,7 +3704,7 @@ Callback Signature:
 
 Usages:
 
-[PrivacyManager::shouldDisablePostProcessing](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/PrivacyManager.php#L197)
+[PrivacyManager::shouldDisablePostProcessing](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/PrivacyManager.php#L213)
 
 ## ScheduledReports
 
@@ -3932,7 +3997,7 @@ Callback Signature:
 
 Usages:
 
-[CustomAlerts::startingScheduledTask](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/CustomAlerts.php#L214)
+[CustomAlerts::startingScheduledTask](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/CustomAlerts.php#L211)
 
 
 ### ScheduledTasks.execute.end
@@ -3949,7 +4014,7 @@ Callback Signature:
 
 Usages:
 
-[CustomAlerts::endingScheduledTask](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/CustomAlerts.php#L234)
+[CustomAlerts::endingScheduledTask](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/CustomAlerts.php#L231)
 
 
 ### ScheduledTasks.shouldExecuteTask
@@ -4013,7 +4078,7 @@ Callback Signature:
 
 Usages:
 
-[CoreHome::filterSegments](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreHome/CoreHome.php#L461), [DevicesDetection::filterSegments](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/DevicesDetection/DevicesDetection.php#L78), [Ecommerce::filterSegments](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Ecommerce/Ecommerce.php#L87), [Goals::filterSegments](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Goals/Goals.php#L612), [Resolution::filterSegments](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Resolution/Resolution.php#L39), [VisitTime::filterSegments](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/VisitTime/VisitTime.php#L25)
+[CoreHome::filterSegments](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreHome/CoreHome.php#L480), [DevicesDetection::filterSegments](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/DevicesDetection/DevicesDetection.php#L78), [Ecommerce::filterSegments](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Ecommerce/Ecommerce.php#L87), [Goals::filterSegments](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Goals/Goals.php#L612), [Resolution::filterSegments](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Resolution/Resolution.php#L39), [VisitTime::filterSegments](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/VisitTime/VisitTime.php#L25)
 
 ## SegmentEditor
 
@@ -4060,7 +4125,7 @@ Usages:
 
 ### Segments.getKnownSegmentsToArchiveAllSites
 
-*Defined in [Piwik/SettingsPiwik](https://github.com/matomo-org/matomo/blob/6.x-dev/core/SettingsPiwik.php) in line [102](https://github.com/matomo-org/matomo/blob/6.x-dev/core/SettingsPiwik.php#L102)*
+*Defined in [Piwik/SettingsPiwik](https://github.com/matomo-org/matomo/blob/6.x-dev/core/SettingsPiwik.php) in line [106](https://github.com/matomo-org/matomo/blob/6.x-dev/core/SettingsPiwik.php#L106)*
 
 Triggered during the cron archiving process to collect segments that
 should be pre-processed for all websites. The archiving process will be launched
@@ -4096,7 +4161,7 @@ Usages:
 
 ### Segments.getKnownSegmentsToArchiveForSite
 
-*Defined in [Piwik/SettingsPiwik](https://github.com/matomo-org/matomo/blob/6.x-dev/core/SettingsPiwik.php) in line [152](https://github.com/matomo-org/matomo/blob/6.x-dev/core/SettingsPiwik.php#L152)*
+*Defined in [Piwik/SettingsPiwik](https://github.com/matomo-org/matomo/blob/6.x-dev/core/SettingsPiwik.php) in line [156](https://github.com/matomo-org/matomo/blob/6.x-dev/core/SettingsPiwik.php#L156)*
 
 Triggered during the cron archiving process to collect segments that
 should be pre-processed for one specific site. The archiving process will be launched
@@ -4153,6 +4218,7 @@ Callback Signature:
 - [SitesManager.deleteSite.end](#sitesmanagerdeletesiteend)
 - [SitesManager.getImageTrackingCode](#sitesmanagergetimagetrackingcode)
 - [SitesManager.getMessagesToWarnOnSiteRemoval](#sitesmanagergetmessagestowarnonsiteremoval)
+- [SitesManager.globalSettingsUpdated](#sitesmanagerglobalsettingsupdated)
 - [SitesManager.shouldPerformEmptySiteCheck](#sitesmanagershouldperformemptysitecheck)
 - [SitesManager.siteWithoutData.showInviteTeamMemberLink](#sitesmanagersitewithoutdatashowinviteteammemberlink)
 
@@ -4169,7 +4235,7 @@ Callback Signature:
 
 Usages:
 
-[TagManager::onSiteAdded](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L993)
+[TagManager::onSiteAdded](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L1041)
 
 
 ### SitesManager.deleteSite.end
@@ -4187,7 +4253,7 @@ Callback Signature:
 
 Usages:
 
-[CustomAlerts::deleteAlertsForSite](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/CustomAlerts.php#L136), [CustomDimensions::deleteCustomDimensionDefinitionsForSite](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomDimensions/CustomDimensions.php#L279), [Goals::deleteSiteGoals](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Goals/Goals.php#L287), [PrivacyManager::deleteSiteSpecificAnonymisationSettings](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/PrivacyManager.php#L1131), [ProfessionalServices::deletePromotionTriggerCache](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/ProfessionalServices/ProfessionalServices.php#L142), [ScheduledReports::deleteSiteReport](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/ScheduledReports/ScheduledReports.php#L202), [SegmentEditor::onDeleteSite](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SegmentEditor/SegmentEditor.php#L75), [SitesManager::onSiteDeleted](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/SitesManager.php#L154), [TagManager::onSiteDeleted](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L1002), [UsersManager::deleteSite](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/UsersManager.php#L158)
+[CustomAlerts::deleteAlertsForSite](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/CustomAlerts.php#L133), [CustomDimensions::deleteCustomDimensionDefinitionsForSite](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomDimensions/CustomDimensions.php#L295), [Goals::deleteSiteGoals](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Goals/Goals.php#L287), [PrivacyManager::deleteSiteSpecificAnonymisationSettings](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/PrivacyManager.php#L1306), [ProfessionalServices::deletePromotionTriggerCache](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/ProfessionalServices/ProfessionalServices.php#L142), [ScheduledReports::deleteSiteReport](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/ScheduledReports/ScheduledReports.php#L202), [SegmentEditor::onDeleteSite](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SegmentEditor/SegmentEditor.php#L75), [SitesManager::onSiteDeleted](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/SitesManager.php#L154), [TagManager::onSiteDeleted](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L1050), [UsersManager::deleteSite](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/UsersManager.php#L158)
 
 
 ### SitesManager.getImageTrackingCode
@@ -4227,7 +4293,31 @@ Callback Signature:
 
 Usages:
 
-[TagManager::getMessagesToWarnOnSiteRemoval](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L1039)
+[TagManager::getMessagesToWarnOnSiteRemoval](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L1087)
+
+
+### SitesManager.globalSettingsUpdated
+
+*Defined in [Piwik/Plugins/SitesManager/Controller](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/Controller.php) in line [173](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/Controller.php#L173)*
+
+Triggered after the global website settings were saved on the global settings page. The event is posted once for each save, also if no value changed. If the save fails part
+way, the values saved before the failure stay saved. The event is then posted only if
+these values changed a setting. It is not posted when one of the `SitesManager.setGlobal*`,
+`SitesManager.setKeepURLFragmentsGlobal`, `SitesManager.setDefaultCurrency` or
+`SitesManager.setDefaultTimezone` API methods is called directly.
+
+**Example**
+
+    Piwik::addAction('SitesManager.globalSettingsUpdated', function ($settings) {
+        Log::info('Global excluded IPs: ' . $settings['excludedIpsGlobal']);
+    });
+
+Callback Signature:
+<pre><code>function($settingsAfterSave]</code></pre>
+
+- array `$settings` The current global website settings after the save, with the same
+                       keys as the `SitesManager.getGlobalSettings` controller action
+                       returns, but without the compliance policy information.
 
 
 ### SitesManager.shouldPerformEmptySiteCheck
@@ -4248,7 +4338,7 @@ Callback Signature:
 
 ### SitesManager.siteWithoutData.showInviteTeamMemberLink
 
-*Defined in [Piwik/Plugins/SitesManager/Controller](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/Controller.php) in line [381](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/Controller.php#L381)*
+*Defined in [Piwik/Plugins/SitesManager/Controller](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/Controller.php) in line [434](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/Controller.php#L434)*
 
 Triggered before rendering the invite team member link on the no data page. This event can be used to hide the link, for example if inviting users is handled
 outside of Matomo.
@@ -4282,7 +4372,7 @@ Callback Signature:
 
 Usages:
 
-[CoreAdminHome::addSystemSummaryItems](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreAdminHome/CoreAdminHome.php#L118), [CorePluginsAdmin::addSystemSummaryItems](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CorePluginsAdmin/CorePluginsAdmin.php#L77), [Goals::addSystemSummaryItems](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Goals/Goals.php#L150), [SegmentEditor::addSystemSummaryItems](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SegmentEditor/SegmentEditor.php#L98), [SitesManager::addSystemSummaryItems](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/SitesManager.php#L76), [TagManager::addSystemSummaryItems](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L321), [UsersManager::addSystemSummaryItems](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/UsersManager.php#L92)
+[CoreAdminHome::addSystemSummaryItems](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreAdminHome/CoreAdminHome.php#L133), [CorePluginsAdmin::addSystemSummaryItems](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CorePluginsAdmin/CorePluginsAdmin.php#L77), [Goals::addSystemSummaryItems](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Goals/Goals.php#L150), [SegmentEditor::addSystemSummaryItems](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SegmentEditor/SegmentEditor.php#L98), [SitesManager::addSystemSummaryItems](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/SitesManager.php#L76), [TagManager::addSystemSummaryItems](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L323), [UsersManager::addSystemSummaryItems](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/UsersManager.php#L92)
 
 
 ### System.filterSystemSummaryItems
@@ -4312,7 +4402,7 @@ Callback Signature:
 
 ### SystemSettings.updated
 
-*Defined in [Piwik/Settings/Plugin/SystemSettings](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Settings/Plugin/SystemSettings.php) in line [104](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Settings/Plugin/SystemSettings.php#L104)*
+*Defined in [Piwik/Settings/Plugin/SystemSettings](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Settings/Plugin/SystemSettings.php) in line [106](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Settings/Plugin/SystemSettings.php#L106)*
 
 Triggered after system settings have been updated. **Example**
 
@@ -4423,7 +4513,7 @@ Callback Signature:
 
 ### TagManager.deleteContainer.end
 
-*Defined in [Piwik/Plugins/TagManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php) in line [1345](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php#L1345)*
+*Defined in [Piwik/Plugins/TagManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php) in line [1324](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php#L1324)*
 
 
 
@@ -4433,7 +4523,7 @@ Callback Signature:
 
 ### TagManager.deleteContainerTag.end
 
-*Defined in [Piwik/Plugins/TagManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php) in line [613](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php#L613)*
+*Defined in [Piwik/Plugins/TagManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php) in line [621](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php#L621)*
 
 
 
@@ -4443,7 +4533,7 @@ Callback Signature:
 
 ### TagManager.deleteContainerTrigger.end
 
-*Defined in [Piwik/Plugins/TagManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php) in line [832](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php#L832)*
+*Defined in [Piwik/Plugins/TagManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php) in line [844](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php#L844)*
 
 
 
@@ -4453,7 +4543,7 @@ Callback Signature:
 
 ### TagManager.deleteContainerVariable.end
 
-*Defined in [Piwik/Plugins/TagManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php) in line [1075](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php#L1075)*
+*Defined in [Piwik/Plugins/TagManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php) in line [1053](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php#L1053)*
 
 
 
@@ -4463,7 +4553,7 @@ Callback Signature:
 
 ### TagManager.deleteContainerVersion.end
 
-*Defined in [Piwik/Plugins/TagManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php) in line [1294](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php#L1294)*
+*Defined in [Piwik/Plugins/TagManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php) in line [1273](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php#L1273)*
 
 
 
@@ -4536,7 +4626,7 @@ Callback Signature:
 
 ### TagManager.pauseContainerTag.end
 
-*Defined in [Piwik/Plugins/TagManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php) in line [643](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php#L643)*
+*Defined in [Piwik/Plugins/TagManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php) in line [652](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php#L652)*
 
 
 
@@ -4555,12 +4645,12 @@ Callback Signature:
 
 Usages:
 
-[TagManager::regenerateReleasedContainers](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L337)
+[TagManager::regenerateReleasedContainers](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L339)
 
 
 ### TagManager.resumeContainerTag.end
 
-*Defined in [Piwik/Plugins/TagManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php) in line [677](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php#L677)*
+*Defined in [Piwik/Plugins/TagManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php) in line [687](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php#L687)*
 
 
 
@@ -4600,7 +4690,7 @@ Usages:
 
 ### Template.afterGDPROverviewIntro
 
-*Defined in [Piwik/Plugins/PrivacyManager/Controller](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/Controller.php) in line [120](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/Controller.php#L120)*
+*Defined in [Piwik/Plugins/PrivacyManager/Controller](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/Controller.php) in line [122](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/Controller.php#L122)*
 
 
 
@@ -4663,7 +4753,7 @@ Callback Signature:
 
 Usages:
 
-[Plugin::getJsGlobalVariables](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/API/API.php#L1030), [AnonymousPiwikUsageMeasurement::addMatomoClientTracking](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/AnonymousPiwikUsageMeasurement/AnonymousPiwikUsageMeasurement.php#L107), [CoreAdminHome::addJsGlobalVariables](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreAdminHome/CoreAdminHome.php#L162), [LanguagesManager::jsGlobalVariables](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LanguagesManager/LanguagesManager.php#L83), [Live::addJsGlobalVariables](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Live/Live.php#L45), [Transitions::addJsGlobalVariables](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Transitions/Transitions.php#L123)
+[Plugin::getJsGlobalVariables](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/API/API.php#L1039), [AnonymousPiwikUsageMeasurement::addMatomoClientTracking](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/AnonymousPiwikUsageMeasurement/AnonymousPiwikUsageMeasurement.php#L107), [CoreAdminHome::addJsGlobalVariables](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreAdminHome/CoreAdminHome.php#L179), [LanguagesManager::jsGlobalVariables](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LanguagesManager/LanguagesManager.php#L83), [Live::addJsGlobalVariables](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Live/Live.php#L49), [Transitions::addJsGlobalVariables](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Transitions/Transitions.php#L123)
 
 
 ### Template.jsGlobalVariables
@@ -4677,7 +4767,7 @@ Callback Signature:
 
 Usages:
 
-[Plugin::getJsGlobalVariables](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/API/API.php#L1030), [AnonymousPiwikUsageMeasurement::addMatomoClientTracking](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/AnonymousPiwikUsageMeasurement/AnonymousPiwikUsageMeasurement.php#L107), [CoreAdminHome::addJsGlobalVariables](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreAdminHome/CoreAdminHome.php#L162), [LanguagesManager::jsGlobalVariables](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LanguagesManager/LanguagesManager.php#L83), [Live::addJsGlobalVariables](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Live/Live.php#L45), [Transitions::addJsGlobalVariables](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Transitions/Transitions.php#L123)
+[Plugin::getJsGlobalVariables](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/API/API.php#L1039), [AnonymousPiwikUsageMeasurement::addMatomoClientTracking](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/AnonymousPiwikUsageMeasurement/AnonymousPiwikUsageMeasurement.php#L107), [CoreAdminHome::addJsGlobalVariables](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreAdminHome/CoreAdminHome.php#L179), [LanguagesManager::jsGlobalVariables](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LanguagesManager/LanguagesManager.php#L83), [Live::addJsGlobalVariables](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Live/Live.php#L49), [Transitions::addJsGlobalVariables](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Transitions/Transitions.php#L123)
 
 
 ### Template.jsGlobalVariables
@@ -4691,7 +4781,7 @@ Callback Signature:
 
 Usages:
 
-[Plugin::getJsGlobalVariables](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/API/API.php#L1030), [AnonymousPiwikUsageMeasurement::addMatomoClientTracking](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/AnonymousPiwikUsageMeasurement/AnonymousPiwikUsageMeasurement.php#L107), [CoreAdminHome::addJsGlobalVariables](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreAdminHome/CoreAdminHome.php#L162), [LanguagesManager::jsGlobalVariables](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LanguagesManager/LanguagesManager.php#L83), [Live::addJsGlobalVariables](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Live/Live.php#L45), [Transitions::addJsGlobalVariables](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Transitions/Transitions.php#L123)
+[Plugin::getJsGlobalVariables](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/API/API.php#L1039), [AnonymousPiwikUsageMeasurement::addMatomoClientTracking](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/AnonymousPiwikUsageMeasurement/AnonymousPiwikUsageMeasurement.php#L107), [CoreAdminHome::addJsGlobalVariables](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreAdminHome/CoreAdminHome.php#L179), [LanguagesManager::jsGlobalVariables](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LanguagesManager/LanguagesManager.php#L83), [Live::addJsGlobalVariables](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Live/Live.php#L49), [Transitions::addJsGlobalVariables](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Transitions/Transitions.php#L123)
 
 
 ### Template.jsGlobalVariables
@@ -4705,7 +4795,7 @@ Callback Signature:
 
 Usages:
 
-[Plugin::getJsGlobalVariables](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/API/API.php#L1030), [AnonymousPiwikUsageMeasurement::addMatomoClientTracking](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/AnonymousPiwikUsageMeasurement/AnonymousPiwikUsageMeasurement.php#L107), [CoreAdminHome::addJsGlobalVariables](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreAdminHome/CoreAdminHome.php#L162), [LanguagesManager::jsGlobalVariables](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LanguagesManager/LanguagesManager.php#L83), [Live::addJsGlobalVariables](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Live/Live.php#L45), [Transitions::addJsGlobalVariables](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Transitions/Transitions.php#L123)
+[Plugin::getJsGlobalVariables](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/API/API.php#L1039), [AnonymousPiwikUsageMeasurement::addMatomoClientTracking](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/AnonymousPiwikUsageMeasurement/AnonymousPiwikUsageMeasurement.php#L107), [CoreAdminHome::addJsGlobalVariables](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreAdminHome/CoreAdminHome.php#L179), [LanguagesManager::jsGlobalVariables](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LanguagesManager/LanguagesManager.php#L83), [Live::addJsGlobalVariables](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Live/Live.php#L49), [Transitions::addJsGlobalVariables](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Transitions/Transitions.php#L123)
 
 
 ### Template.loginCancelResetPasswordContent
@@ -4722,7 +4812,7 @@ Callback Signature:
 
 ### Template.siteWithoutData.afterTrackingMethods
 
-*Defined in [Piwik/Plugins/SitesManager/Controller](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/Controller.php) in line [364](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/Controller.php#L364)*
+*Defined in [Piwik/Plugins/SitesManager/Controller](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/Controller.php) in line [417](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/Controller.php#L417)*
 
 Triggered on the no data page after the list of tracking methods and the section
 allowing users to temporarily hide the page. This event can be used to render additional content at the bottom of the no data page.
@@ -4737,7 +4827,7 @@ Callback Signature:
 
 ### Template.siteWithoutDataTab. . $obj::getId() . .content
 
-*Defined in [Piwik/Plugins/SitesManager/Controller](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/Controller.php) in line [221](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/Controller.php#L221)*
+*Defined in [Piwik/Plugins/SitesManager/Controller](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/Controller.php) in line [274](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/Controller.php#L274)*
 
 Event that can be used to manipulate the content of a certain tab on the no data page
 
@@ -4751,7 +4841,7 @@ Callback Signature:
 
 ### Template.siteWithoutDataTab. . $obj::getId() . .others
 
-*Defined in [Piwik/Plugins/SitesManager/Controller](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/Controller.php) in line [228](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/Controller.php#L228)*
+*Defined in [Piwik/Plugins/SitesManager/Controller](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/Controller.php) in line [281](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/Controller.php#L281)*
 
 Event that can be used to manipulate the content of a record on the others tab on the no data page
 
@@ -4761,6 +4851,33 @@ Callback Signature:
 - string `&$othersInstruction` Content of the record
 
 - \SiteContentDetector `$detector` Instance of SiteContentDetector, holding current detection results
+
+## Theme
+
+- [Theme.configureThemeVariables](#themeconfigurethemevariables)
+
+### Theme.configureThemeVariables
+
+*Defined in [Piwik/Plugin/ThemeStyles](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Plugin/ThemeStyles.php) in line [611](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Plugin/ThemeStyles.php#L611)*
+
+Triggered when the theme variables are created, so themes can change colors and fonts. A value is either one string for both modes or an array of the light and the dark mode value.
+
+**Example**
+
+    public function configureThemeVariables(ThemeStyles $vars): void
+    {
+        $vars->fontFamilyBase = 'Arial, Verdana, sans-serif';
+        $vars->colorBrand = ['#5793d4', '#5793d4'];
+    }
+
+Callback Signature:
+<pre><code>function($result]</code></pre>
+
+- [ThemeStyles](/api-reference/Piwik/Plugin/ThemeStyles) `$vars` The theme variables to change.
+
+Usages:
+
+[ExampleTheme::configureThemeVariables](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/ExampleTheme/ExampleTheme.php#L23)
 
 ## Tour
 
@@ -4801,7 +4918,7 @@ Callback Signature:
 
 ### Tracker.Cache.getSiteAttributes
 
-*Defined in [Piwik/Tracker/Cache](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker/Cache.php) in line [135](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker/Cache.php#L135)*
+*Defined in [Piwik/Tracker/Cache](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker/Cache.php) in line [137](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker/Cache.php#L137)*
 
 Triggered to get the attributes of a site entity that might be used by the
 Tracker. Plugins add new site attributes for use in other tracking events must
@@ -4824,12 +4941,12 @@ Callback Signature:
 
 Usages:
 
-[CustomDimensions::addCustomDimensionsAttributes](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomDimensions/CustomDimensions.php#L263), [Goals::fetchGoalsFromDb](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Goals/Goals.php#L485), [PrivacyManager::setTrackerCacheSiteAttributes](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/PrivacyManager.php#L620), [UsersManager::recordAdminUsersInCache](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/UsersManager.php#L129)
+[CustomDimensions::addCustomDimensionsAttributes](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomDimensions/CustomDimensions.php#L279), [Goals::fetchGoalsFromDb](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Goals/Goals.php#L485), [PrivacyManager::setTrackerCacheSiteAttributes](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/PrivacyManager.php#L793), [UserId::setTrackerCacheSiteAttributes](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UserId/UserId.php#L40), [UsersManager::recordAdminUsersInCache](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/UsersManager.php#L129)
 
 
 ### Tracker.detectReferrerAIAssistant
 
-*Defined in [Piwik/Plugins/Referrers/Columns/Base](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Referrers/Columns/Base.php) in line [426](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Referrers/Columns/Base.php#L426)*
+*Defined in [Piwik/Plugins/Referrers/Columns/Base](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Referrers/Columns/Base.php) in line [440](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Referrers/Columns/Base.php#L440)*
 
 Triggered when detecting the AI of a referrer URL. Plugins can use this event to provide custom AI detection logic.
 
@@ -4847,7 +4964,7 @@ Callback Signature:
 
 ### Tracker.detectReferrerSearchEngine
 
-*Defined in [Piwik/Plugins/Referrers/Columns/Base](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Referrers/Columns/Base.php) in line [324](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Referrers/Columns/Base.php#L324)*
+*Defined in [Piwik/Plugins/Referrers/Columns/Base](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Referrers/Columns/Base.php) in line [338](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Referrers/Columns/Base.php#L338)*
 
 Triggered when detecting the search engine of a referrer URL. Plugins can use this event to provide custom search engine detection
 logic.
@@ -4869,7 +4986,7 @@ Callback Signature:
 
 ### Tracker.detectReferrerSocialNetwork
 
-*Defined in [Piwik/Plugins/Referrers/Columns/Base](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Referrers/Columns/Base.php) in line [375](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Referrers/Columns/Base.php#L375)*
+*Defined in [Piwik/Plugins/Referrers/Columns/Base](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Referrers/Columns/Base.php) in line [389](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Referrers/Columns/Base.php#L389)*
 
 Triggered when detecting the social network of a referrer URL. Plugins can use this event to provide custom social network detection
 logic.
@@ -4888,14 +5005,14 @@ Callback Signature:
 
 ### Tracker.end
 
-*Defined in [Piwik/Tracker](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker.php) in line [135](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker.php#L135)*
+*Defined in [Piwik/Plugins/QueuedTracking/Commands/Process](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/QueuedTracking/Commands/Process.php) in line [141](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/QueuedTracking/Commands/Process.php#L141)*
 
 
 
 
 ### Tracker.end
 
-*Defined in [Piwik/Plugins/QueuedTracking/Commands/Process](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/QueuedTracking/Commands/Process.php) in line [141](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/QueuedTracking/Commands/Process.php#L141)*
+*Defined in [Piwik/Tracker](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker.php) in line [145](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker.php#L145)*
 
 
 
@@ -4964,7 +5081,7 @@ Callback Signature:
 
 ### Tracker.isBotRequest
 
-*Defined in [Piwik/Tracker](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker.php) in line [179](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker.php#L179)*
+*Defined in [Piwik/Tracker](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker.php) in line [198](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker.php#L198)*
 
 Allows overwriting the Bot detection done using Device Detector
 Use this event if you want to have a request handled as bot request instead of a normal visit
@@ -4994,7 +5111,7 @@ Callback Signature:
                        to `false`. Event subscribers should set it to `true` in
                        order to exclude the request.
 
-- \Request `$request` The request object which contains all of the request's information
+- [Request](/api-reference/Piwik/Tracker/Request) `$request` The request object which contains all of the request's information
 
 Usages:
 
@@ -5031,12 +5148,12 @@ Callback Signature:
 
 Usages:
 
-[MarketingCampaignsReporting::getQueryParametersToExclude](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/MarketingCampaignsReporting/MarketingCampaignsReporting.php#L66), [TagManager::getQueryParametersToExclude](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L250)
+[MarketingCampaignsReporting::getQueryParametersToExclude](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/MarketingCampaignsReporting/MarketingCampaignsReporting.php#L71), [TagManager::getQueryParametersToExclude](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L252)
 
 
 ### Tracker.Request.getIdSite
 
-*Defined in [Piwik/Tracker/Request](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker/Request.php) in line [671](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker/Request.php#L671)*
+*Defined in [Piwik/Tracker/Request](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker/Request.php) in line [716](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker/Request.php#L716)*
 
 Triggered when obtaining the ID of the site we are tracking a visit for. This event can be used to change the site ID so data is tracked for a different
 website.
@@ -5054,7 +5171,7 @@ Callback Signature:
 
 ### Tracker.setTrackerCacheGeneral
 
-*Defined in [Piwik/Tracker/Cache](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker/Cache.php) in line [216](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker/Cache.php#L216)*
+*Defined in [Piwik/Tracker/Cache](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker/Cache.php) in line [218](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Tracker/Cache.php#L218)*
 
 Triggered before the [general tracker cache](/guides/all-about-tracking#the-tracker-cache)
 is saved to disk. This event can be used to add extra content to the cache. Data that is used during tracking but is expensive to compute/query should be
@@ -5078,7 +5195,7 @@ Callback Signature:
 
 Usages:
 
-[CoreHome::setTrackerCacheGeneral](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreHome/CoreHome.php#L64), [CustomDimensions::setTrackerCacheGeneral](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomDimensions/CustomDimensions.php#L401), [CustomVariables::getCacheGeneral](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomVariables/CustomVariables.php#L91), [PrivacyManager::setTrackerCacheGeneral](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/PrivacyManager.php#L608), [Referrers::setTrackerCacheGeneral](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Referrers/Referrers.php#L143), [SitesManager::setTrackerCacheGeneral](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/SitesManager.php#L216), [TrackingSpamPrevention::setTrackerCacheGeneral](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TrackingSpamPrevention/TrackingSpamPrevention.php#L62), [UserCountry::setTrackerCacheGeneral](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UserCountry/UserCountry.php#L65)
+[CoreHome::setTrackerCacheGeneral](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreHome/CoreHome.php#L83), [CustomDimensions::setTrackerCacheGeneral](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomDimensions/CustomDimensions.php#L417), [CustomVariables::getCacheGeneral](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomVariables/CustomVariables.php#L91), [PrivacyManager::setTrackerCacheGeneral](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/PrivacyManager.php#L781), [Referrers::setTrackerCacheGeneral](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Referrers/Referrers.php#L143), [SitesManager::setTrackerCacheGeneral](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/SitesManager.php#L216), [TrackingSpamPrevention::setTrackerCacheGeneral](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TrackingSpamPrevention/TrackingSpamPrevention.php#L62), [UserCountry::setTrackerCacheGeneral](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UserCountry/UserCountry.php#L65)
 
 ## TrackingSpamPrevention
 
@@ -5086,7 +5203,7 @@ Usages:
 
 ### TrackingSpamPrevention.banIp
 
-*Defined in [Piwik/Plugins/TrackingSpamPrevention/BlockedIpRanges](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TrackingSpamPrevention/BlockedIpRanges.php) in line [153](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TrackingSpamPrevention/BlockedIpRanges.php#L153)*
+*Defined in [Piwik/Plugins/TrackingSpamPrevention/BlockedIpRanges](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TrackingSpamPrevention/BlockedIpRanges.php) in line [151](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TrackingSpamPrevention/BlockedIpRanges.php#L151)*
 
 This event is posted when an IP is being banned from tracking. You can use it for example to notify someone
 that this IP was banned.
@@ -5130,7 +5247,7 @@ Callback Signature:
 
 Usages:
 
-[AIProviders::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/AIProviders/AIProviders.php#L92), [Plugin::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/API/API.php#L1046), [Annotations::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Annotations/Annotations.php#L36), [BotTracking::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/BotTracking/BotTracking.php#L185), [CoreAdminHome::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreAdminHome/CoreAdminHome.php#L173), [CoreHome::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreHome/CoreHome.php#L207), [CorePluginsAdmin::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CorePluginsAdmin/CorePluginsAdmin.php#L108), [CoreVisualizations::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreVisualizations/CoreVisualizations.php#L69), [CustomAlerts::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/CustomAlerts.php#L244), [CustomDimensions::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomDimensions/CustomDimensions.php#L284), [CustomVariables::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomVariables/CustomVariables.php#L120), [DBStats::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/DBStats/DBStats.php#L31), [Dashboard::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Dashboard/Dashboard.php#L544), [DevicesDetection::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/DevicesDetection/DevicesDetection.php#L31), [Diagnostics::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Diagnostics/Diagnostics.php#L36), [Ecommerce::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Ecommerce/Ecommerce.php#L36), [Feedback::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Feedback/Feedback.php#L47), [GeoIp2::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/GeoIp2/GeoIp2.php#L44), [Goals::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Goals/Goals.php#L491), [Installation::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Installation/Installation.php#L42), [Intl::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Intl/Intl.php#L21), [JsTrackerInstallCheck::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/JsTrackerInstallCheck/JsTrackerInstallCheck.php#L31), [LanguagesManager::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LanguagesManager/LanguagesManager.php#L50), [Live::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Live/Live.php#L172), [LogViewer::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LogViewer/LogViewer.php#L36), [Login::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Login/Login.php#L97), [LoginLdap::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LoginLdap/LoginLdap.php#L76), [Marketplace::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Marketplace/Marketplace.php#L182), [MobileMessaging::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/MobileMessaging/MobileMessaging.php#L90), [MultiSites::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/MultiSites/MultiSites.php#L53), [Overlay::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Overlay/Overlay.php#L38), [PagePerformance::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PagePerformance/PagePerformance.php#L59), [PrivacyManager::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/PrivacyManager.php#L260), [ProfessionalServices::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/ProfessionalServices/ProfessionalServices.php#L147), [Referrers::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Referrers/Referrers.php#L110), [ScheduledReports::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/ScheduledReports/ScheduledReports.php#L125), [SecurityInfo::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SecurityInfo/SecurityInfo.php#L32), [SegmentEditor::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SegmentEditor/SegmentEditor.php#L395), [SitesManager::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/SitesManager.php#L376), [TagManager::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L421), [TasksTimetable::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TasksTimetable/TasksTimetable.php#L25), [Tour::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Tour/Tour.php#L147), [Transitions::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Transitions/Transitions.php#L53), [TwoFactorAuth::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TwoFactorAuth/TwoFactorAuth.php#L50), [UserCountry::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UserCountry/UserCountry.php#L43), [UserCountryMap::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UserCountryMap/UserCountryMap.php#L61), [UserId::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UserId/UserId.php#L48), [UsersManager::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/UsersManager.php#L318), [VisitorGenerator::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/VisitorGenerator/VisitorGenerator.php#L24), [Widgetize::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Widgetize/Widgetize.php#L43)
+[AIProviders::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/AIProviders/AIProviders.php#L92), [Plugin::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/API/API.php#L1055), [Annotations::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Annotations/Annotations.php#L36), [BotTracking::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/BotTracking/BotTracking.php#L185), [CoreAdminHome::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreAdminHome/CoreAdminHome.php#L190), [CoreHome::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreHome/CoreHome.php#L226), [CorePluginsAdmin::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CorePluginsAdmin/CorePluginsAdmin.php#L108), [CoreVisualizations::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreVisualizations/CoreVisualizations.php#L69), [CustomAlerts::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/CustomAlerts.php#L241), [CustomDimensions::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomDimensions/CustomDimensions.php#L300), [CustomVariables::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomVariables/CustomVariables.php#L120), [DBStats::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/DBStats/DBStats.php#L31), [Dashboard::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Dashboard/Dashboard.php#L544), [DevicesDetection::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/DevicesDetection/DevicesDetection.php#L31), [Diagnostics::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Diagnostics/Diagnostics.php#L36), [Ecommerce::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Ecommerce/Ecommerce.php#L36), [Feedback::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Feedback/Feedback.php#L47), [GeoIp2::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/GeoIp2/GeoIp2.php#L44), [Goals::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Goals/Goals.php#L491), [Installation::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Installation/Installation.php#L43), [Intl::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Intl/Intl.php#L21), [JsTrackerInstallCheck::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/JsTrackerInstallCheck/JsTrackerInstallCheck.php#L31), [LanguagesManager::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LanguagesManager/LanguagesManager.php#L50), [Live::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Live/Live.php#L372), [LogViewer::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LogViewer/LogViewer.php#L36), [Login::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Login/Login.php#L97), [LoginLdap::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LoginLdap/LoginLdap.php#L76), [Marketplace::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Marketplace/Marketplace.php#L182), [MobileMessaging::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/MobileMessaging/MobileMessaging.php#L90), [MultiSites::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/MultiSites/MultiSites.php#L53), [Overlay::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Overlay/Overlay.php#L38), [PagePerformance::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PagePerformance/PagePerformance.php#L59), [PrivacyManager::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/PrivacyManager.php#L420), [ProfessionalServices::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/ProfessionalServices/ProfessionalServices.php#L147), [Referrers::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Referrers/Referrers.php#L110), [ScheduledReports::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/ScheduledReports/ScheduledReports.php#L125), [SecurityInfo::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SecurityInfo/SecurityInfo.php#L32), [SegmentEditor::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SegmentEditor/SegmentEditor.php#L396), [SitesManager::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/SitesManager.php#L376), [TagManager::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L432), [TasksTimetable::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TasksTimetable/TasksTimetable.php#L25), [Tour::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Tour/Tour.php#L147), [Transitions::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Transitions/Transitions.php#L53), [TwoFactorAuth::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TwoFactorAuth/TwoFactorAuth.php#L50), [UserCountry::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UserCountry/UserCountry.php#L43), [UserCountryMap::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UserCountryMap/UserCountryMap.php#L61), [UserId::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UserId/UserId.php#L61), [UsersManager::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/UsersManager.php#L318), [VisitorGenerator::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/VisitorGenerator/VisitorGenerator.php#L24), [Widgetize::getClientSideTranslationKeys](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Widgetize/Widgetize.php#L43)
 
 ## TwoFactorAuth
 
@@ -5255,7 +5372,7 @@ Usages:
 
 ### UserSettings.updated
 
-*Defined in [Piwik/Settings/Plugin/UserSettings](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Settings/Plugin/UserSettings.php) in line [87](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Settings/Plugin/UserSettings.php#L87)*
+*Defined in [Piwik/Settings/Plugin/UserSettings](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Settings/Plugin/UserSettings.php) in line [88](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Settings/Plugin/UserSettings.php#L88)*
 
 Triggered after user settings have been updated. **Example**
 
@@ -5293,7 +5410,7 @@ Callback Signature:
 
 ### UsersManager.addUser.end
 
-*Defined in [Piwik/Plugins/UsersManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php) in line [790](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php#L790)*
+*Defined in [Piwik/Plugins/UsersManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php) in line [797](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php#L797)*
 
 Triggered after a new user is created.
 
@@ -5334,7 +5451,7 @@ Usages:
 
 ### UsersManager.createUser
 
-*Defined in [Piwik/Plugins/UsersManager/Model](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/Model.php) in line [997](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/Model.php#L997)*
+*Defined in [Piwik/Plugins/UsersManager/Model](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/Model.php) in line [998](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/Model.php#L998)*
 
 
 
@@ -5343,12 +5460,12 @@ Callback Signature:
 
 Usages:
 
-[ScheduledReports::deleteUserReport](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/ScheduledReports/ScheduledReports.php#L658)
+[CustomAlerts::deleteAlertsForLogin](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/CustomAlerts.php#L115), [ScheduledReports::deleteUserReport](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/ScheduledReports/ScheduledReports.php#L658)
 
 
 ### UsersManager.deleteUser
 
-*Defined in [Piwik/Plugins/UsersManager/Model](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/Model.php) in line [1466](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/Model.php#L1466)*
+*Defined in [Piwik/Plugins/UsersManager/Model](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/Model.php) in line [1467](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/Model.php#L1467)*
 
 
 
@@ -5357,12 +5474,12 @@ Callback Signature:
 
 Usages:
 
-[CoreAdminHome::cleanupUser](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreAdminHome/CoreAdminHome.php#L131), [CoreVisualizations::deleteUser](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreVisualizations/CoreVisualizations.php#L35), [CustomAlerts::deleteAlertsForLogin](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/CustomAlerts.php#L111), [Dashboard::deleteDashboardLayout](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Dashboard/Dashboard.php#L529), [LanguagesManager::deleteUserLanguage](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LanguagesManager/LanguagesManager.php#L124), [LoginLdap::onUserDeleted](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LoginLdap/LoginLdap.php#L342), [Marketplace::anonymizePluginTrialRequests](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Marketplace/Marketplace.php#L401), [ScheduledReports::deleteUserReport](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/ScheduledReports/ScheduledReports.php#L658), [SegmentEditor::onDeleteUser](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SegmentEditor/SegmentEditor.php#L477), [TagManager::onUserDeleted](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L1030)
+[CoreAdminHome::cleanupUser](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreAdminHome/CoreAdminHome.php#L146), [CoreVisualizations::deleteUser](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreVisualizations/CoreVisualizations.php#L35), [CustomAlerts::deleteAlertsForLogin](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/CustomAlerts.php#L115), [Dashboard::deleteDashboardLayout](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Dashboard/Dashboard.php#L529), [LanguagesManager::deleteUserLanguage](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LanguagesManager/LanguagesManager.php#L124), [LoginLdap::onUserDeleted](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LoginLdap/LoginLdap.php#L342), [Marketplace::anonymizePluginTrialRequests](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Marketplace/Marketplace.php#L401), [ScheduledReports::deleteUserReport](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/ScheduledReports/ScheduledReports.php#L658), [SegmentEditor::onDeleteUser](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SegmentEditor/SegmentEditor.php#L478), [TagManager::onUserDeleted](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L1078)
 
 
 ### UsersManager.deleteUser
 
-*Defined in [Piwik/Plugins/TagManager/tests/Integration/APITest](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/tests/Integration/APITest.php) in line [1855](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/tests/Integration/APITest.php#L1855)*
+*Defined in [Piwik/Plugins/TagManager/tests/Integration/APITest](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/tests/Integration/APITest.php) in line [2058](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/tests/Integration/APITest.php#L2058)*
 
 
 
@@ -5371,25 +5488,25 @@ Callback Signature:
 
 Usages:
 
-[CoreAdminHome::cleanupUser](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreAdminHome/CoreAdminHome.php#L131), [CoreVisualizations::deleteUser](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreVisualizations/CoreVisualizations.php#L35), [CustomAlerts::deleteAlertsForLogin](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/CustomAlerts.php#L111), [Dashboard::deleteDashboardLayout](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Dashboard/Dashboard.php#L529), [LanguagesManager::deleteUserLanguage](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LanguagesManager/LanguagesManager.php#L124), [LoginLdap::onUserDeleted](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LoginLdap/LoginLdap.php#L342), [Marketplace::anonymizePluginTrialRequests](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Marketplace/Marketplace.php#L401), [ScheduledReports::deleteUserReport](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/ScheduledReports/ScheduledReports.php#L658), [SegmentEditor::onDeleteUser](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SegmentEditor/SegmentEditor.php#L477), [TagManager::onUserDeleted](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L1030)
+[CoreAdminHome::cleanupUser](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreAdminHome/CoreAdminHome.php#L146), [CoreVisualizations::deleteUser](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CoreVisualizations/CoreVisualizations.php#L35), [CustomAlerts::deleteAlertsForLogin](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/CustomAlerts.php#L115), [Dashboard::deleteDashboardLayout](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Dashboard/Dashboard.php#L529), [LanguagesManager::deleteUserLanguage](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LanguagesManager/LanguagesManager.php#L124), [LoginLdap::onUserDeleted](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/LoginLdap/LoginLdap.php#L342), [Marketplace::anonymizePluginTrialRequests](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Marketplace/Marketplace.php#L401), [ScheduledReports::deleteUserReport](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/ScheduledReports/ScheduledReports.php#L658), [SegmentEditor::onDeleteUser](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SegmentEditor/SegmentEditor.php#L478), [TagManager::onUserDeleted](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/TagManager.php#L1078)
 
 
 ### UsersManager.getDefaultDates
 
-*Defined in [Piwik/Plugins/UsersManager/Controller](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/Controller.php) in line [236](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/Controller.php#L236)*
+*Defined in [Piwik/Plugins/UsersManager/UserPreferences/DefaultReportDate](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/UserPreferences/DefaultReportDate.php) in line [97](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/UserPreferences/DefaultReportDate.php#L97)*
 
 Triggered when the list of available dates is requested, for example for the
 User Settings > Report date to load by default.
 
 Callback Signature:
-<pre><code>function(&amp;$dates)</code></pre>
+<pre><code>function(&amp;$dates]</code></pre>
 
 - array &$dates Array of (date => translation)
 
 
 ### UsersManager.getInviteVueComponents
 
-*Defined in [Piwik/Plugins/UsersManager/Controller](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/Controller.php) in line [162](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/Controller.php#L162)*
+*Defined in [Piwik/Plugins/UsersManager/Controller](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/Controller.php) in line [164](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/Controller.php#L164)*
 
 
 
@@ -5431,7 +5548,7 @@ Callback Signature:
 
 ### UsersManager.inviteUser.end
 
-*Defined in [Piwik/Plugins/UsersManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php) in line [841](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php#L841)*
+*Defined in [Piwik/Plugins/UsersManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php) in line [848](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php#L848)*
 
 Triggered after a new user was invited.
 
@@ -5449,7 +5566,7 @@ Usages:
 
 ### UsersManager.inviteUser.generateInviteLinkToken
 
-*Defined in [Piwik/Plugins/UsersManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php) in line [1916](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php#L1916)*
+*Defined in [Piwik/Plugins/UsersManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php) in line [1923](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php#L1923)*
 
 Triggered after a new user invite token was generated.
 
@@ -5463,7 +5580,7 @@ Callback Signature:
 
 ### UsersManager.inviteUser.resendInvite
 
-*Defined in [Piwik/Plugins/UsersManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php) in line [1858](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php#L1858)*
+*Defined in [Piwik/Plugins/UsersManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php) in line [1865](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php#L1865)*
 
 Triggered after an invitation was resent.
 
@@ -5486,12 +5603,12 @@ Callback Signature:
 
 Usages:
 
-[CustomAlerts::removeAlertsForUser](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/CustomAlerts.php#L319), [ScheduledReports::deleteUserReportForSites](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/ScheduledReports/ScheduledReports.php#L663)
+[CustomAlerts::removeAlertsForUser](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/CustomAlerts.php#L316), [ScheduledReports::deleteUserReportForSites](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/ScheduledReports/ScheduledReports.php#L663)
 
 
 ### UsersManager.removeSiteAccess
 
-*Defined in [Piwik/Plugins/CustomAlerts/tests/Integration/CustomAlertsTest](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/tests/Integration/CustomAlertsTest.php) in line [208](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/tests/Integration/CustomAlertsTest.php#L208)*
+*Defined in [Piwik/Plugins/CustomAlerts/tests/Integration/CustomAlertsTest](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/tests/Integration/CustomAlertsTest.php) in line [273](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/tests/Integration/CustomAlertsTest.php#L273)*
 
 
 
@@ -5500,12 +5617,12 @@ Callback Signature:
 
 Usages:
 
-[CustomAlerts::removeAlertsForUser](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/CustomAlerts.php#L319), [ScheduledReports::deleteUserReportForSites](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/ScheduledReports/ScheduledReports.php#L663)
+[CustomAlerts::removeAlertsForUser](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/CustomAlerts.php#L316), [ScheduledReports::deleteUserReportForSites](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/ScheduledReports/ScheduledReports.php#L663)
 
 
 ### UsersManager.removeSiteAccess
 
-*Defined in [Piwik/Plugins/CustomAlerts/tests/Integration/CustomAlertsTest](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/tests/Integration/CustomAlertsTest.php) in line [217](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/tests/Integration/CustomAlertsTest.php#L217)*
+*Defined in [Piwik/Plugins/CustomAlerts/tests/Integration/CustomAlertsTest](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/tests/Integration/CustomAlertsTest.php) in line [282](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/tests/Integration/CustomAlertsTest.php#L282)*
 
 
 
@@ -5514,12 +5631,12 @@ Callback Signature:
 
 Usages:
 
-[CustomAlerts::removeAlertsForUser](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/CustomAlerts.php#L319), [ScheduledReports::deleteUserReportForSites](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/ScheduledReports/ScheduledReports.php#L663)
+[CustomAlerts::removeAlertsForUser](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/CustomAlerts.php#L316), [ScheduledReports::deleteUserReportForSites](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/ScheduledReports/ScheduledReports.php#L663)
 
 
 ### UsersManager.removeSiteAccess
 
-*Defined in [Piwik/Plugins/UsersManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php) in line [1284](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php#L1284)*
+*Defined in [Piwik/Plugins/UsersManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php) in line [1291](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php#L1291)*
 
 
 
@@ -5528,12 +5645,12 @@ Callback Signature:
 
 Usages:
 
-[CustomAlerts::removeAlertsForUser](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/CustomAlerts.php#L319), [ScheduledReports::deleteUserReportForSites](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/ScheduledReports/ScheduledReports.php#L663)
+[CustomAlerts::removeAlertsForUser](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/CustomAlerts.php#L316), [ScheduledReports::deleteUserReportForSites](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/ScheduledReports/ScheduledReports.php#L663)
 
 
 ### UsersManager.updateUser.end
 
-*Defined in [Piwik/Plugins/UsersManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php) in line [1049](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php#L1049)*
+*Defined in [Piwik/Plugins/UsersManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php) in line [1056](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php#L1056)*
 
 Triggered after an existing user has been updated. Event notify about password change.
 
@@ -5556,7 +5673,7 @@ Callback Signature:
 
 ### ViewDataTable.configure
 
-*Defined in [Piwik/Plugin/ViewDataTable](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Plugin/ViewDataTable.php) in line [280](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Plugin/ViewDataTable.php#L280)*
+*Defined in [Piwik/Plugin/ViewDataTable](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Plugin/ViewDataTable.php) in line [281](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Plugin/ViewDataTable.php#L281)*
 
 Triggered during [ViewDataTable](/api-reference/Piwik/Plugin/ViewDataTable) construction. Subscribers should customize
 the view based on the report that is being displayed. This event is triggered before view configuration properties are overwritten by saved settings or request
@@ -5590,7 +5707,7 @@ Usages:
 
 ### ViewDataTable.configure.end
 
-*Defined in [Piwik/Plugin/ViewDataTable](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Plugin/ViewDataTable.php) in line [324](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Plugin/ViewDataTable.php#L324)*
+*Defined in [Piwik/Plugin/ViewDataTable](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Plugin/ViewDataTable.php) in line [325](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Plugin/ViewDataTable.php#L325)*
 
 Triggered after [ViewDataTable](/api-reference/Piwik/Plugin/ViewDataTable) construction. Subscribers should customize
 the view based on the report that is being displayed. This event is triggered after all view configuration values have been overwritten by saved settings or
@@ -5645,7 +5762,7 @@ Usages:
 
 ### Visualization.beforeRender
 
-*Defined in [Piwik/Plugin/Visualization](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Plugin/Visualization.php) in line [852](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Plugin/Visualization.php#L852)*
+*Defined in [Piwik/Plugin/Visualization](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Plugin/Visualization.php) in line [857](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Plugin/Visualization.php#L857)*
 
 Posted immediately before rendering the view. Plugins can use this event to perform last minute
 configuration of the view based on it's data or the report being viewed.
@@ -5657,7 +5774,7 @@ Callback Signature:
 
 Usages:
 
-[PrivacyManager::onConfigureVisualisation](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/PrivacyManager.php#L207)
+[PrivacyManager::onConfigureVisualisation](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/PrivacyManager/PrivacyManager.php#L223)
 
 ## Widget
 

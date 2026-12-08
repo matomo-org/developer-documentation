@@ -20,6 +20,7 @@ Methods
 
 The abstract class defines the following methods:
 
+- [`__construct()`](#__construct) &mdash; Creates a period that contains the given date.
 - [`__sleep()`](#__sleep)
 - [`__wakeup()`](#__wakeup)
 - [`isMultiplePeriod()`](#ismultipleperiod) &mdash; Returns true if `$dateString` and `$period` represent multiple periods.
@@ -41,6 +42,20 @@ The abstract class defines the following methods:
 - [`getLocalizedShortString()`](#getlocalizedshortstring) &mdash; Returns a short string description of this period that is localized with the currently used language.
 - [`getLocalizedLongString()`](#getlocalizedlongstring) &mdash; Returns a long string description of this period that is localized with the currently used language.
 - [`getRangeString()`](#getrangestring) &mdash; Returns the date range string comprising two dates
+
+<a name="__construct" id="__construct"></a>
+<a name="__construct" id="__construct"></a>
+### `__construct()`
+
+Creates a period that contains the given date. Plugins should normally use
+[Factory::build()](/api-reference/Piwik/Period/Factory#build); construct `Day`, `Week`, `Month` or `Year` directly when it must not
+depend on the periods enabled for the API (`Range` has its own constructor).
+
+#### Signature
+
+-  It accepts the following parameter(s):
+    - `$date` ([`Date`](../Piwik/Date.md)) &mdash;
+       A date within the period.
 
 <a name="__sleep" id="__sleep"></a>
 <a name="__sleep" id="__sleep"></a>

@@ -147,7 +147,7 @@ If you want to create an Archive instance with an array of Period instances, use
        Segment definition or false if no segment should be used. [Segment](/api-reference/Piwik/Segment)
     - `$_restrictSitesToLogin` (`string`|`null`|`false`) &mdash;
        Used only when running as a scheduled task.
-- It returns a `Piwik\Archive\ArchiveQuery` value.
+- It returns a [`ArchiveQuery`](../Piwik/Archive/ArchiveQuery.md) value.
 
 <a name="factory" id="factory"></a>
 <a name="factory" id="factory"></a>
@@ -175,7 +175,7 @@ use [build()](/api-reference/Piwik/Archive#build).
        Whether `'all'` sites are being queried or not. If true, then the result of querying functions will be indexed by site, regardless of whether `count($idSites) == 1`.
     - `$isMultipleDate` (`bool`) &mdash;
        Whether multiple dates are being queried or not. If true, then the result of querying functions will be indexed by period, regardless of whether `count($periods) == 1`.
-- It returns a `Piwik\Archive\ArchiveQuery` value.
+- It returns a [`ArchiveQuery`](../Piwik/Archive/ArchiveQuery.md) value.
 
 <a name="shouldskiparchiveifskippingsegmentarchivefortoday" id="shouldskiparchiveifskippingsegmentarchivefortoday"></a>
 <a name="shouldSkipArchiveIfSkippingSegmentArchiveForToday" id="shouldSkipArchiveIfSkippingSegmentArchiveForToday"></a>
@@ -211,12 +211,12 @@ will be indexed by site ID first, then period.
 
 -  It accepts the following parameter(s):
     - `$names` (`string`|`string[]`) &mdash;
-       One or more archive names, eg, `'nb_visits'`, `'Referrers_distinctKeywords'`, etc.
+       One or more record names.
 
 - *Returns:*  `float`|`array` &mdash;
-    `false` if there is no data to return, a single numeric value if we're not querying
-                            for multiple sites/periods, or an array if multiple sites, periods or names are
-                            queried for.
+    An array indexed by site ID and period (each only when the result is indexed by it),
+                    then record name; a row with data also holds a `_metadata` entry. Only when one name is
+                    queried, the result is not indexed and there is no data, `0.0` is returned instead.
 
 <a name="getdatatablefromnumeric" id="getdatatablefromnumeric"></a>
 <a name="getDataTableFromNumeric" id="getDataTableFromNumeric"></a>
@@ -240,12 +240,11 @@ _Note: Every DataTable instance returned will have at most one row in it. The co
 #### Signature
 
 -  It accepts the following parameter(s):
-    - `$names` (`string`|`array`) &mdash;
-       One or more archive names, eg, 'nb_visits', 'Referrers_distinctKeywords', etc.
+    - `$names` (`string`|`string[]`) &mdash;
+       One or more record names.
 
 - *Returns:*  [`DataTable`](../Piwik/DataTable.md)|[`Map`](../Piwik/DataTable/Map.md) &mdash;
-    A DataTable if multiple sites and periods were not requested.
-                                An appropriately indexed DataTable\Map if otherwise.
+    A DataTable, or a DataTable\Map when the result is indexed by site or period.
 
 <a name="getdatatable" id="getdatatable"></a>
 <a name="getDataTable" id="getDataTable"></a>
@@ -270,13 +269,12 @@ indexed by period.
 
 -  It accepts the following parameter(s):
     - `$name` (`string`) &mdash;
-       The name of the record to get. This method can only query one record at a time.
+       The record name.
     - `$idSubtable` (`int`|`string`|`null`) &mdash;
-       The ID of the subtable to get (if any).
+       The ID of the subtable to return, or `null` for the root table.
 
 - *Returns:*  [`DataTable`](../Piwik/DataTable.md)|[`Map`](../Piwik/DataTable/Map.md) &mdash;
-    A DataTable if multiple sites and periods were not requested.
-                                An appropriately indexed [Map](/api-reference/Piwik/DataTable/Map) if otherwise.
+    A DataTable, or a DataTable\Map when the result is indexed by site or period.
 
 <a name="getdatatableexpanded" id="getdatatableexpanded"></a>
 <a name="getDataTableExpanded" id="getDataTableExpanded"></a>
@@ -298,16 +296,16 @@ indexed by period.
 
 -  It accepts the following parameter(s):
     - `$name` (`string`) &mdash;
-       The name of the record to get.
+       The record name.
     - `$idSubtable` (`int`|`string`|`null`) &mdash;
-       The ID of the subtable to get (if any). The subtable will be expanded.
+       The ID of the subtable to start from, or `null` for the root table.
     - `$depth` (`int`|`null`) &mdash;
-       The maximum number of subtable levels to load. If null, all levels are loaded. For example, if `1` is supplied, then the DataTable returned will have its subtables loaded. Those subtables, however, will NOT have their subtables loaded.
+       The maximum depth of subtables to load, or `null` for all.
     - `$addMetadataSubtableId` (`bool`) &mdash;
-       Whether to add the database subtable ID as metadata to each datatable, or not.
+       Whether to add the subtable ID to the row metadata.
 
 - *Returns:*  [`DataTable`](../Piwik/DataTable.md)|[`Map`](../Piwik/DataTable/Map.md) &mdash;
-    
+    A DataTable, or a DataTable\Map when the result is indexed by site or period.
 
 <a name="getparams" id="getparams"></a>
 <a name="getParams" id="getParams"></a>

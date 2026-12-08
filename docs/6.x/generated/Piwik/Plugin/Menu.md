@@ -20,6 +20,7 @@ The class defines the following methods:
 - [`__construct()`](#__construct)
 - [`urlForDefaultAction()`](#urlfordefaultaction) &mdash; Generates a URL for the default action of the plugin controller.
 - [`urlForAction()`](#urlforaction) &mdash; Generates a URL for the given action.
+- [`urlForActionWithDefaultUserParams()`](#urlforactionwithdefaultuserparams) &mdash; Generates a URL to the given action of the current module, and it will also append some URL query parameters from the User preferences: idSite, period, date.
 - [`urlForDefaultUserParams()`](#urlfordefaultuserparams) &mdash; Returns the &idSite=X&period=Y&date=Z query string fragment, fetched from current logged-in user's preferences.
 - [`configureTopMenu()`](#configuretopmenu) &mdash; Configures the top menu which is supposed to contain analytics related items such as the "All Websites Dashboard".
 - [`configureAdminMenu()`](#configureadminmenu) &mdash; Configures the admin menu which is supposed to contain only administration related items such as "Websites", "Users" or "Settings".
@@ -61,8 +62,7 @@ $menu->addItem('MyPlugin_MyPlugin', '', $this->urlForDefaultAction(), $orderId =
 Since Matomo 2.7.0
 
 Generates a URL for the given action. In your plugin controller you have to create a method with the same name
-as this method will be executed when a user clicks on the menu item. If you want to generate a URL for the
-action of another module, meaning not your plugin, you should use the method urlForModuleAction().
+as this method will be executed when a user clicks on the menu item.
 
 #### Signature
 
@@ -72,6 +72,28 @@ action of another module, meaning not your plugin, you should use the method url
     - `$additionalParams` (`array`) &mdash;
        Optional URL parameters that will be appended to the URL
 - It returns a `array` value.
+
+<a name="urlforactionwithdefaultuserparams" id="urlforactionwithdefaultuserparams"></a>
+<a name="urlForActionWithDefaultUserParams" id="urlForActionWithDefaultUserParams"></a>
+### `urlForActionWithDefaultUserParams()`
+
+Generates a URL to the given action of the current module, and it will also append some URL query parameters from the
+User preferences: idSite, period, date. The `date` and `period` of the current request, and `$additionalParams`,
+take precedence over the preferences. If you do not need the parameters idSite, period and date to be generated
+use [urlForAction()](/api-reference/Piwik/Plugin/Menu#urlforaction) instead.
+
+Throws an exception if no website can be found to use as the default idSite.
+
+#### Signature
+
+-  It accepts the following parameter(s):
+    - `$controllerAction` (`string`) &mdash;
+       The name of the action that should be executed within your controller
+    - `$additionalParams` (`array`) &mdash;
+       Optional URL parameters that will be appended to the URL
+
+- *Returns:*  `array` &mdash;
+    Returns the array of query parameter names and values to the given module action and idSite date and period.
 
 <a name="urlfordefaultuserparams" id="urlfordefaultuserparams"></a>
 <a name="urlForDefaultUserParams" id="urlForDefaultUserParams"></a>

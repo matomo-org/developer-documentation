@@ -29,6 +29,7 @@ The class defines the following methods:
 - [`isUserHasSomeAdminAccess()`](#isuserhassomeadminaccess) &mdash; Returns `true` if the current user has admin access to at least one site.
 - [`checkUserHasSomeWriteAccess()`](#checkuserhassomewriteaccess) &mdash; Checks that the current user has write access to at least one site.
 - [`isUserHasSomeWriteAccess()`](#isuserhassomewriteaccess) &mdash; Returns `true` if the current user has write access to at least one site.
+- [`checkUserHasCapability()`](#checkuserhascapability) &mdash; Checks that the current user has the given capability for the given sites and throws a `NoAccessException` otherwise.
 - [`isUserHasCapability()`](#isuserhascapability) &mdash; Returns `true` if the current user has the given capability for the given sites.
 - [`checkUserHasSomeAdminAccess()`](#checkuserhassomeadminaccess) &mdash; Checks that the current user has admin access to at least one site.
 - [`isUserHasViewAccess()`](#isuserhasviewaccess) &mdash; Returns `true` if the user has view access to the requested list of sites.
@@ -231,6 +232,22 @@ Returns `true` if the current user has write access to at least one site.
 #### Signature
 
 - It returns a `bool` value.
+
+<a name="checkuserhascapability" id="checkuserhascapability"></a>
+<a name="checkUserHasCapability" id="checkUserHasCapability"></a>
+### `checkUserHasCapability()`
+
+Checks that the current user has the given capability for the given sites and throws a `NoAccessException`
+otherwise. Super users always pass; other users need the capability and at least view access for every given site.
+
+#### Signature
+
+-  It accepts the following parameter(s):
+    - `$idSites` (`int`|`array`|`string`) &mdash;
+       A site ID, a list of site IDs, a comma separated string of site IDs or 'all' (all sites the user has at least view access to).
+    - `$capability` (`string`) &mdash;
+       The ID of the capability, eg 'tagmanager_write'.
+- It does not return anything or a mixed result.
 
 <a name="isuserhascapability" id="isuserhascapability"></a>
 <a name="isUserHasCapability" id="isUserHasCapability"></a>

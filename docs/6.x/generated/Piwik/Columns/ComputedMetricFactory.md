@@ -25,5 +25,5 @@ The class defines the following methods:
       
     - `$aggregation`
       
-- It returns a `Piwik\Plugin\ComputedMetric` value.
+- It returns a [`ComputedMetric`](../../Piwik/Plugin/ComputedMetric.md) value.
 

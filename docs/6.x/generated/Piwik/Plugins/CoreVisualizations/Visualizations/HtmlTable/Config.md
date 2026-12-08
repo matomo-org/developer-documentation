@@ -3,7 +3,9 @@
 Config
 ======
 
-Configuration for the HtmlTable visualization.
+Display properties of the HtmlTable visualization.
+
+Set them via `$view->config` in Report::configureView().
 
 Properties
 ----------
@@ -80,6 +82,21 @@ This class defines the following properties:
 - [`$report_id`](#$report_id) Inherited from [`Config`](../../../../../Piwik/ViewDataTable/Config.md)
 - [`$controllerName`](#$controllername) Inherited from [`Config`](../../../../../Piwik/ViewDataTable/Config.md)
 - [`$controllerAction`](#$controlleraction) Inherited from [`Config`](../../../../../Piwik/ViewDataTable/Config.md)
+- [`$show_embedded_subtable`](#$show_embedded_subtable) &mdash; If this property is set to true, subtables will be shown as embedded in the original table.
+- [`$show_expanded`](#$show_expanded) &mdash; Controls whether the entire DataTable should be rendered (including subtables) or just one specific table in the tree.
+- [`$replace_row_with_subtable`](#$replace_row_with_subtable) &mdash; When showing an expanded datatable, this property controls whether rows with subtables are replaced with their subtables, or if they are shown alongside their subtables.
+- [`$disable_row_actions`](#$disable_row_actions) &mdash; Controls whether any DataTable Row Action icons are shown.
+- [`$disable_row_evolution`](#$disable_row_evolution) &mdash; Controls whether the row evolution DataTable Row Action icon is shown or not.
+- [`$keep_summary_row`](#$keep_summary_row) &mdash; Has no effect: core only reads `keep_summary_row` from the request config.
+- [`$show_extra_columns`](#$show_extra_columns) &mdash; Set to true by the AllColumns visualization, which chooses the extra columns itself.
+- [`$show_goals_columns`](#$show_goals_columns) &mdash; Set to true by the Goals visualization, which adds the goal columns itself.
+- [`$disable_subtable_when_show_goals`](#$disable_subtable_when_show_goals) &mdash; If true, subtables will not be loaded when rows are clicked, but only if the 'show_goals_columns' property is also true.
+- [`$highlight_summary_row`](#$highlight_summary_row) &mdash; If true, the summary row will be colored differently than all other DataTable rows.
+- [`$show_totals_row`](#$show_totals_row) &mdash; If true, the totals row can be shown and the option to toggle it is offered.
+- [`$report_ratio_columns`](#$report_ratio_columns) &mdash; A list of columns that support showing the ratio percentage on hover.
+- [`$report_supports_percentage_values`](#$report_supports_percentage_values) &mdash; Whether this report displays at least one column that has a meaningful percentage value, ie.
+- [`$min_label_width`](#$min_label_width) &mdash; The minimum width for the label column in table visualizations.
+- [`$max_label_width`](#$max_label_width) &mdash; The maximum allowed width for the label column in table visualizations.
 
 <a name="$clientsideproperties" id="$clientsideproperties"></a>
 <a name="clientSideProperties" id="clientSideProperties"></a>
@@ -930,6 +947,196 @@ Disable comparison support for this specific usage of a ViewDataTable.
 
 - Its type is not specified.
 
+
+<a name="$show_embedded_subtable" id="$show_embedded_subtable"></a>
+<a name="show_embedded_subtable" id="show_embedded_subtable"></a>
+### `$show_embedded_subtable`
+
+If this property is set to true, subtables will be shown as embedded in the original table.
+
+If false, subtables will be shown as whole tables between rows.
+
+Default value: false
+
+#### Signature
+
+- It is a `bool` value.
+
+<a name="$show_expanded" id="$show_expanded"></a>
+<a name="show_expanded" id="show_expanded"></a>
+### `$show_expanded`
+
+Controls whether the entire DataTable should be rendered (including subtables) or just one
+specific table in the tree.
+
+Default value: false
+
+#### Signature
+
+- It is a `bool` value.
+
+<a name="$replace_row_with_subtable" id="$replace_row_with_subtable"></a>
+<a name="replace_row_with_subtable" id="replace_row_with_subtable"></a>
+### `$replace_row_with_subtable`
+
+When showing an expanded datatable, this property controls whether rows with subtables are
+replaced with their subtables, or if they are shown alongside their subtables.
+
+Default value: false
+
+#### Signature
+
+- It is a `bool` value.
+
+<a name="$disable_row_actions" id="$disable_row_actions"></a>
+<a name="disable_row_actions" id="disable_row_actions"></a>
+### `$disable_row_actions`
+
+Controls whether any DataTable Row Action icons are shown. If true, no icons are shown.
+
+Default value: false
+
+#### Signature
+
+- It is a `bool` value.
+
+<a name="$disable_row_evolution" id="$disable_row_evolution"></a>
+<a name="disable_row_evolution" id="disable_row_evolution"></a>
+### `$disable_row_evolution`
+
+Controls whether the row evolution DataTable Row Action icon is shown or not.
+
+Default value: false
+
+#### Signature
+
+- It is a `bool` value.
+
+<a name="$keep_summary_row" id="$keep_summary_row"></a>
+<a name="keep_summary_row" id="keep_summary_row"></a>
+### `$keep_summary_row`
+
+Has no effect: core only reads `keep_summary_row` from the request config. To show the summary row on every
+page of the datatable view, set `$view->requestConfig->keep_summary_row` instead.
+
+Default value: false
+
+#### Signature
+
+- It is a `bool` value.
+
+<a name="$show_extra_columns" id="$show_extra_columns"></a>
+<a name="show_extra_columns" id="show_extra_columns"></a>
+### `$show_extra_columns`
+
+Set to true by the AllColumns visualization, which chooses the extra columns itself. Core does not
+read it otherwise, so setting it on another table has no effect.
+
+Default value: false
+
+#### Signature
+
+- It is a `bool` value.
+
+<a name="$show_goals_columns" id="$show_goals_columns"></a>
+<a name="show_goals_columns" id="show_goals_columns"></a>
+### `$show_goals_columns`
+
+Set to true by the Goals visualization, which adds the goal columns itself. Core only reads it to
+disable subtables together with $disable_subtable_when_show_goals.
+
+Default value: false
+
+#### Signature
+
+- It is a `bool` value.
+
+<a name="$disable_subtable_when_show_goals" id="$disable_subtable_when_show_goals"></a>
+<a name="disable_subtable_when_show_goals" id="disable_subtable_when_show_goals"></a>
+### `$disable_subtable_when_show_goals`
+
+If true, subtables will not be loaded when rows are clicked, but only if the
+'show_goals_columns' property is also true. In the Goals visualization it also disables flattening.
+
+Default value: false
+
+#### Signature
+
+- It is a `bool` value.
+
+<a name="$highlight_summary_row" id="$highlight_summary_row"></a>
+<a name="highlight_summary_row" id="highlight_summary_row"></a>
+### `$highlight_summary_row`
+
+If true, the summary row will be colored differently than all other DataTable rows.
+
+Default value: false
+
+#### Signature
+
+- It is a `bool` value.
+
+<a name="$show_totals_row" id="$show_totals_row"></a>
+<a name="show_totals_row" id="show_totals_row"></a>
+### `$show_totals_row`
+
+If true, the totals row can be shown and the option to toggle it is offered. The row only appears
+when the request keeps the totals row (`keep_totals_row`), and never for subtables. The Goals visualization
+always sets it to false.
+
+Default value: true
+
+#### Signature
+
+- It is a `bool` value.
+
+<a name="$report_ratio_columns" id="$report_ratio_columns"></a>
+<a name="report_ratio_columns" id="report_ratio_columns"></a>
+### `$report_ratio_columns`
+
+A list of columns that support showing the ratio percentage on hover.
+
+#### Signature
+
+- It is a `Piwik\Plugins\CoreVisualizations\Visualizations\HtmlTable\array&lt;int,` value.
+
+<a name="$report_supports_percentage_values" id="$report_supports_percentage_values"></a>
+<a name="report_supports_percentage_values" id="report_supports_percentage_values"></a>
+### `$report_supports_percentage_values`
+
+Whether this report displays at least one column that has a meaningful percentage value,
+ie. whether the setting to show percentage values should be offered for this report.
+
+Derived from columns_to_display, so it is only accurate once those are final. A visualization
+that rewrites the columns after HtmlTable::beforeRender() has run must set this again.
+
+#### Signature
+
+- It is a `bool` value.
+
+<a name="$min_label_width" id="$min_label_width"></a>
+<a name="min_label_width" id="min_label_width"></a>
+### `$min_label_width`
+
+The minimum width for the label column in table visualizations.
+
+#### Signature
+
+- It can be one of the following types:
+    - `null`
+    - `int`
+
+<a name="$max_label_width" id="$max_label_width"></a>
+<a name="max_label_width" id="max_label_width"></a>
+### `$max_label_width`
+
+The maximum allowed width for the label column in table visualizations.
+
+#### Signature
+
+- It can be one of the following types:
+    - `null`
+    - `int`
 
 Methods
 -------

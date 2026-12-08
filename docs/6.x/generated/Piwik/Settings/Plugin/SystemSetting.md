@@ -15,8 +15,10 @@ The class defines the following methods:
 - [`__construct()`](#__construct)
 - [`getName()`](#getname) &mdash; Get the name of the setting. Inherited from [`Setting`](../../../Piwik/Settings/Setting.md)
 - [`getType()`](#gettype) &mdash; Get the PHP type of the setting. Inherited from [`Setting`](../../../Piwik/Settings/Setting.md)
+- [`setConfigureCallback()`](#setconfigurecallback) &mdash; Sets the callback that configures the field displayed in the UI for this setting. Inherited from [`Setting`](../../../Piwik/Settings/Setting.md)
 - [`getDefaultValue()`](#getdefaultvalue) Inherited from [`Setting`](../../../Piwik/Settings/Setting.md)
 - [`setDefaultValue()`](#setdefaultvalue) &mdash; Sets/overwrites the current default value Inherited from [`Setting`](../../../Piwik/Settings/Setting.md)
+- [`configureField()`](#configurefield) &mdash; Returns the field configuration of this setting, creating it via the configure callback if needed. Inherited from [`Setting`](../../../Piwik/Settings/Setting.md)
 - [`setIsWritableByCurrentUser()`](#setiswritablebycurrentuser) &mdash; Set whether setting is writable or not. Inherited from [`Setting`](../../../Piwik/Settings/Setting.md)
 - [`isWritableByCurrentUser()`](#iswritablebycurrentuser) &mdash; Returns `true` if this setting is writable for the current user, `false` if otherwise.
 - [`save()`](#save) &mdash; Saves (persists) the value for this setting in the database if a value has been actually set. Inherited from [`Setting`](../../../Piwik/Settings/Setting.md)
@@ -59,6 +61,19 @@ Get the PHP type of the setting.
 
 - It returns a `string` value.
 
+<a name="setconfigurecallback" id="setconfigurecallback"></a>
+<a name="setConfigureCallback" id="setConfigureCallback"></a>
+### `setConfigureCallback()`
+
+Sets the callback that configures the field displayed in the UI for this setting.
+
+#### Signature
+
+-  It accepts the following parameter(s):
+    - `$callback` ([`Closure`](http://php.net/class.Closure)) &mdash;
+       Receives the FieldConfig instance to configure.
+- It does not return anything or a mixed result.
+
 <a name="getdefaultvalue" id="getdefaultvalue"></a>
 <a name="getDefaultValue" id="getDefaultValue"></a>
 ### `getDefaultValue()`
@@ -79,6 +94,20 @@ Sets/overwrites the current default value
     - `$defaultValue` (`string`) &mdash;
       
 - It does not return anything or a mixed result.
+
+<a name="configurefield" id="configurefield"></a>
+<a name="configureField" id="configureField"></a>
+### `configureField()`
+
+Returns the field configuration of this setting, creating it via the configure callback if needed.
+
+#### Signature
+
+
+- *Returns:*  [`FieldConfig`](../../../Piwik/Settings/FieldConfig.md) &mdash;
+    The configured field.
+- It throws one of the following exceptions:
+    - [`Exception`](http://php.net/class.Exception)
 
 <a name="setiswritablebycurrentuser" id="setiswritablebycurrentuser"></a>
 <a name="setIsWritableByCurrentUser" id="setIsWritableByCurrentUser"></a>

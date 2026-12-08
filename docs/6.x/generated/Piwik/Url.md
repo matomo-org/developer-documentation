@@ -58,6 +58,7 @@ The class defines the following methods:
 - [`redirectToUrl()`](#redirecttourl) &mdash; Redirects the user to the specified URL.
 - [`getReferrer()`](#getreferrer) &mdash; Returns the **HTTP_REFERER** `$_SERVER` variable, or `false` if not found.
 - [`isLocalUrl()`](#islocalurl) &mdash; Returns `true` if the URL points to something on the same host, `false` if otherwise.
+- [`addCampaignParametersToMatomoLink()`](#addcampaignparameterstomatomolink) &mdash; Add campaign parameters to URLs linking to matomo.org to improve understanding of how online help is being used for different parts of the application, no personally identifiable information is included, just the area of the application from which the link originated.
 
 <a name="getcurrenturl" id="getcurrenturl"></a>
 <a name="getCurrentUrl" id="getCurrentUrl"></a>
@@ -278,4 +279,37 @@ Returns `true` if the URL points to something on the same host, `false` if other
 
 - *Returns:*  `bool` &mdash;
     True if local; false otherwise.
+
+<a name="addcampaignparameterstomatomolink" id="addcampaignparameterstomatomolink"></a>
+<a name="addCampaignParametersToMatomoLink" id="addCampaignParametersToMatomoLink"></a>
+### `addCampaignParametersToMatomoLink()`
+
+Add campaign parameters to URLs linking to matomo.org to improve understanding of how online help is being
+used for different parts of the application, no personally identifiable information is included, just the area
+of the application from which the link originated.
+
+#### Signature
+
+-  It accepts the following parameter(s):
+    - `$url` (`string`|`null`) &mdash;
+       The absolute URL to add the parameters to, eg. `https://matomo.org/faq/456`.
+    - `$campaign` (`string`|`null`) &mdash;
+       Optional campaign override, defaults to 'Matomo_App'
+    - `$source` (`string`|`null`) &mdash;
+       Optional campaign source override, defaults to either 'Matomo_App_OnPremise' or 'Matomo_App_Cloud'
+    - `$medium` (`string`|`null`) &mdash;
+       Optional campaign medium, defaults to App.[module].[action] where module and action are taken from the currently viewed application page, eg. 'CoreAdminHome.trackingCodeGenerator'
+    - `$group` (`string`|`null`) &mdash;
+       Optional campaign group, omitted when not given
+    - `$content` (`string`|`null`) &mdash;
+       Optional campaign content, omitted when not given
+    - `$placement` (`string`|`null`) &mdash;
+       Optional campaign placement, omitted when not given
+
+- *Returns:*  `string`|`null` &mdash;
+    is string ? string : null) The https URL with the campaign parameters; the unchanged URL if its
+                                         host is not matomo.org or its www, developer, plugins or shop
+                                         subdomain, if disabled by the `disable_tracking_matomo_app_links`
+                                         setting, or if no medium is given and there is no current module and
+                                         action.
 

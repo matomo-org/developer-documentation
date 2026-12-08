@@ -7,6 +7,24 @@ Class VisitorDetailsAbstract
 
 This class can be implemented in a plugin to extend the Live reports, visits log and profile
 
+Properties
+----------
+
+This abstract class defines the following properties:
+
+- [`$details`](#$details) &mdash; The visitor raw data, set before each call of [extendVisitorDetails()](/api-reference/Piwik/Plugins/Live/VisitorDetailsAbstract#extendvisitordetails).
+
+<a name="$details" id="$details"></a>
+<a name="details" id="details"></a>
+### `$details`
+
+The visitor raw data, set before each call of [extendVisitorDetails()](/api-reference/Piwik/Plugins/Live/VisitorDetailsAbstract#extendvisitordetails). In other methods it can be empty
+or belong to another visit.
+
+#### Signature
+
+- It is a `array` value.
+
 Methods
 -------
 
@@ -166,7 +184,7 @@ Called when rendering a single Action
 **Example:**
 
     public function renderAction($action, $previousAction, $visitorDetails) {
-        if ($action['type'] != Action::TYPE_CONTENT) {
+        if ($action['type'] != Action::TYPE_CONTENT_NAME) {
             return;
         }
 

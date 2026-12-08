@@ -15,19 +15,50 @@ Properties
 
 This class defines the following properties:
 
+- [`$module`](#$module) &mdash; The name of the module which is supposed to be equal to the name of the plugin.
+- [`$action`](#$action) &mdash; The name of the action.
 - [`$name`](#$name) &mdash; The translated name of the report.
+- [`$documentation`](#$documentation) &mdash; A translated documentation which explains the report.
+- [`$onlineGuideUrl`](#$onlineguideurl) &mdash; URL linking to an online guide for this report or plugin.
 - [`$categoryId`](#$categoryid) &mdash; The translation key of the category the report belongs to.
 - [`$subcategoryId`](#$subcategoryid) &mdash; The translation key of the subcategory the report belongs to.
 - [`$metrics`](#$metrics) &mdash; An array of supported metrics.
 - [`$processedMetrics`](#$processedmetrics) &mdash; The processed metrics this report supports, eg `avg_time_on_site` or `nb_actions_per_visit`.
+- [`$metricSemanticTypes`](#$metricsemantictypes) &mdash; The semantic types for all metrics this report displays (including processed metrics).
 - [`$hasGoalMetrics`](#$hasgoalmetrics) &mdash; Set this property to true in case your report supports goal metrics.
 - [`$supportsFlatten`](#$supportsflatten) &mdash; Set this property to false in case your report can't/shouldn't be flattened.
 - [`$constantRowsCount`](#$constantrowscount) &mdash; Set it to boolean `true` if your report always returns a constant count of rows, for instance always 24 rows for 1-24 hours.
 - [`$isSubtableReport`](#$issubtablereport) &mdash; Set it to boolean `true` if this report is a subtable report and won't be used as a standalone report.
 - [`$parameters`](#$parameters) &mdash; Some reports may require additional URL parameters that need to be sent when a report is requested.
+- [`$dimension`](#$dimension) &mdash; An instance of a dimension if the report has one.
 - [`$actionToLoadSubTables`](#$actiontoloadsubtables) &mdash; The name of the API action to load a subtable if supported.
 - [`$order`](#$order) &mdash; The order of the report.
 - [`$recursiveLabelSeparator`](#$recursivelabelseparator) &mdash; Separator for building recursive labels (or paths)
+- [`$defaultSortColumn`](#$defaultsortcolumn) &mdash; Default sort column.
+- [`$defaultSortOrderDesc`](#$defaultsortorderdesc) &mdash; Default sort desc.
+- [`$rowIdentifier`](#$rowidentifier) &mdash; The column that uniquely identifies a row in this report.
+
+<a name="$module" id="$module"></a>
+<a name="module" id="module"></a>
+### `$module`
+
+The name of the module which is supposed to be equal to the name of the plugin. The module is detected
+automatically.
+
+#### Signature
+
+- It is a `string` value.
+
+<a name="$action" id="$action"></a>
+<a name="action" id="action"></a>
+### `$action`
+
+The name of the action. The action is detected automatically depending on the file name. A corresponding action
+should exist in the API as well.
+
+#### Signature
+
+- It is a `string` value.
 
 <a name="$name" id="$name"></a>
 <a name="name" id="name"></a>
@@ -35,6 +66,26 @@ This class defines the following properties:
 
 The translated name of the report. The name will be used for instance in the mobile app or if another report
 defines this report as a related report.
+
+#### Signature
+
+- It is a `string` value.
+
+<a name="$documentation" id="$documentation"></a>
+<a name="documentation" id="documentation"></a>
+### `$documentation`
+
+A translated documentation which explains the report.
+
+#### Signature
+
+- It is a `string` value.
+
+<a name="$onlineguideurl" id="$onlineguideurl"></a>
+<a name="onlineGuideUrl" id="onlineGuideUrl"></a>
+### `$onlineGuideUrl`
+
+URL linking to an online guide for this report or plugin.
 
 #### Signature
 
@@ -90,6 +141,23 @@ Eg `array('avg_time_on_site', 'nb_actions_per_visit', ...)`
 #### Signature
 
 - It is a `array` value.
+
+<a name="$metricsemantictypes" id="$metricsemantictypes"></a>
+<a name="metricSemanticTypes" id="metricSemanticTypes"></a>
+### `$metricSemanticTypes`
+
+The semantic types for all metrics this report displays (including processed metrics).
+
+For metrics not listed here (or if null), the type comes from [Metric::getSemanticType()](/api-reference/Piwik/Plugin/Metric#getsemantictype)
+for metric instances, and is otherwise deduced from the metric name or taken from
+[Metrics::getDefaultMetricSemanticTypes()](/api-reference/Piwik/Metrics#getdefaultmetricsemantictypes).
+
+#### Signature
+
+- It can be one of the following types:
+    - `null`
+    - `Piwik\Plugin\(string`
+    - `Piwik\Plugin\null)`
 
 <a name="$hasgoalmetrics" id="$hasgoalmetrics"></a>
 <a name="hasGoalMetrics" id="hasGoalMetrics"></a>
@@ -148,6 +216,19 @@ a "goal" report might need a "goalId": `array('idgoal' => 5)`.
     - `null`
     - `array`
 
+<a name="$dimension" id="$dimension"></a>
+<a name="dimension" id="dimension"></a>
+### `$dimension`
+
+An instance of a dimension if the report has one. You can create a new dimension using the Piwik console CLI tool
+if needed.
+
+#### Signature
+
+- It can be one of the following types:
+    - [`Dimension`](../../Piwik/Columns/Dimension.md)
+    - `null`
+
 <a name="$actiontoloadsubtables" id="$actiontoloadsubtables"></a>
 <a name="actionToLoadSubTables" id="actionToLoadSubTables"></a>
 ### `$actionToLoadSubTables`
@@ -181,6 +262,46 @@ Separator for building recursive labels (or paths)
 
 - It is a `string` value.
 
+<a name="$defaultsortcolumn" id="$defaultsortcolumn"></a>
+<a name="defaultSortColumn" id="defaultSortColumn"></a>
+### `$defaultSortColumn`
+
+Default sort column. Either a column name or a column id.
+
+#### Signature
+
+- It can be one of the following types:
+    - `string`
+    - `int`
+
+<a name="$defaultsortorderdesc" id="$defaultsortorderdesc"></a>
+<a name="defaultSortOrderDesc" id="defaultSortOrderDesc"></a>
+### `$defaultSortOrderDesc`
+
+Default sort desc. If true will sort by default desc, if false will sort by default asc
+
+#### Signature
+
+- It is a `bool` value.
+
+<a name="$rowidentifier" id="$rowidentifier"></a>
+<a name="rowIdentifier" id="rowIdentifier"></a>
+### `$rowIdentifier`
+
+The column that uniquely identifies a row in this report. Normally
+this is the 'label' column, but it is sometimes the case that the label column is
+not unique. In this case, another column or metadata is used to uniquely identify a row, but
+we don't want to display it to the user, perhaps because it is a numeric ID and not a human
+readable value.
+
+This property is used by features like Row Evolution which compares the same row in
+multiple instances of a report. Being able to find corresponding rows in reports for other
+periods/sites/etc. is required for such features.
+
+#### Signature
+
+- It is a `string` value.
+
 Methods
 -------
 
@@ -204,9 +325,16 @@ The class defines the following methods:
 - [`getMetricsDocumentation()`](#getmetricsdocumentation) &mdash; Returns an array of metric documentations and their corresponding translations.
 - [`configureReportMetadata()`](#configurereportmetadata) &mdash; If the report is enabled the report metadata for this report will be built and added to the list of available reports.
 - [`getDocumentation()`](#getdocumentation) &mdash; Get report documentation.
+- [`getDefaultSortColumn()`](#getdefaultsortcolumn) &mdash; Get the default sort column.
 - [`getSecondarySortColumnCallback()`](#getsecondarysortcolumncallback) &mdash; Allows to define a callback that will be used to determine the secondary column to sort by
 - [`getRelatedReports()`](#getrelatedreports) &mdash; Get the list of related reports if there are any.
+- [`getName()`](#getname) &mdash; Get the translated name of the report.
+- [`getModule()`](#getmodule) &mdash; Get the name of the module.
+- [`getAction()`](#getaction) &mdash; Get the name of the action.
 - [`getParameters()`](#getparameters)
+- [`getCategoryId()`](#getcategoryid) &mdash; Get the id of the category the report belongs to.
+- [`getSubcategoryId()`](#getsubcategoryid) &mdash; Get the id of the subcategory the report belongs to.
+- [`getDimension()`](#getdimension) &mdash; Get the dimension of the report, if it has one.
 - [`getSubtableDimension()`](#getsubtabledimension) &mdash; Returns the Dimension instance of this report's subtable report.
 - [`getNthLevelTableDimension()`](#getnthleveltabledimension) &mdash; Returns the Dimension instance of the subtable report of this report's subtable report based on level.
 - [`isSubtableReport()`](#issubtablereport) &mdash; Returns true if the report is for another report's subtable, false if otherwise.
@@ -497,6 +625,18 @@ Get report documentation.
 
 - It returns a `string` value.
 
+<a name="getdefaultsortcolumn" id="getdefaultsortcolumn"></a>
+<a name="getDefaultSortColumn" id="getDefaultSortColumn"></a>
+### `getDefaultSortColumn()`
+
+Get the default sort column.
+
+#### Signature
+
+
+- *Returns:*  `string`|`int` &mdash;
+    A column name or a column id.
+
 <a name="getsecondarysortcolumncallback" id="getsecondarysortcolumncallback"></a>
 <a name="getSecondarySortColumnCallback" id="getSecondarySortColumnCallback"></a>
 ### `getSecondarySortColumnCallback()`
@@ -537,6 +677,42 @@ recommended related report.
 - *Returns:*  `Piwik\Plugin\(Report`|`Piwik\Plugin\null)` &mdash;
     
 
+<a name="getname" id="getname"></a>
+<a name="getName" id="getName"></a>
+### `getName()`
+
+Get the translated name of the report.
+
+#### Signature
+
+
+- *Returns:*  `string`|`null` &mdash;
+    The translated report name as set in [init()](/api-reference/Piwik/Plugin/Report#init), or null if none is set.
+
+<a name="getmodule" id="getmodule"></a>
+<a name="getModule" id="getModule"></a>
+### `getModule()`
+
+Get the name of the module.
+
+#### Signature
+
+
+- *Returns:*  `string` &mdash;
+    The module (plugin) name.
+
+<a name="getaction" id="getaction"></a>
+<a name="getAction" id="getAction"></a>
+### `getAction()`
+
+Get the name of the action.
+
+#### Signature
+
+
+- *Returns:*  `string` &mdash;
+    The action name.
+
 <a name="getparameters" id="getparameters"></a>
 <a name="getParameters" id="getParameters"></a>
 ### `getParameters()`
@@ -544,6 +720,42 @@ recommended related report.
 #### Signature
 
 - It does not return anything or a mixed result.
+
+<a name="getcategoryid" id="getcategoryid"></a>
+<a name="getCategoryId" id="getCategoryId"></a>
+### `getCategoryId()`
+
+Get the id of the category the report belongs to.
+
+#### Signature
+
+
+- *Returns:*  `string`|`null` &mdash;
+    The category id, or null if none is set.
+
+<a name="getsubcategoryid" id="getsubcategoryid"></a>
+<a name="getSubcategoryId" id="getSubcategoryId"></a>
+### `getSubcategoryId()`
+
+Get the id of the subcategory the report belongs to.
+
+#### Signature
+
+
+- *Returns:*  `string`|`null` &mdash;
+    The subcategory id, or null if none is set.
+
+<a name="getdimension" id="getdimension"></a>
+<a name="getDimension" id="getDimension"></a>
+### `getDimension()`
+
+Get the dimension of the report, if it has one.
+
+#### Signature
+
+
+- *Returns:*  [`Dimension`](../../Piwik/Columns/Dimension.md)|`null` &mdash;
+    The dimension, or null if the report has none.
 
 <a name="getsubtabledimension" id="getsubtabledimension"></a>
 <a name="getSubtableDimension" id="getSubtableDimension"></a>
