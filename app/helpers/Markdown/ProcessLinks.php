@@ -29,7 +29,8 @@ class ProcessLinks implements MarkdownParserInterface
 
         $urlPrefix = Environment::getCurrentUrlPrefix();
         if ($urlPrefix) {
-            $html = preg_replace('/href="\/(.+?)"/', 'href="' . $urlPrefix . '/${1}"', $html);
+            // static files under /img/ are served from the same path for every version, so they are not prefixed
+            $html = preg_replace('/href="\/(?!img\/)(.+?)"/', 'href="' . $urlPrefix . '/${1}"', $html);
             $html = preg_replace('/href="(.+?)developer.matomo.org\/(.+?)"/i', 'href="${1}' . DOCS_DOMAIN . $urlPrefix . '/${2}"', $html);
             $html = preg_replace('/href="(.+?)developer.piwik.org\/(.+?)"/i', 'href="${1}' . DOCS_DOMAIN . $urlPrefix . '/${2}"', $html);
         }

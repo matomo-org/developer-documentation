@@ -21,7 +21,7 @@ Did you know? You can [extend the database](/guides/extending-database) with a p
 
 <a href="/img/6.x/matomo-entity-diagram.png"><img src="/img/matomo-entity-diagram.png" alt="Matomo database entity diagram"/></a>
 
-**Note:** This entity diagram shows the schema of a clean installation of Matomo 6.1.0-b2 with the plugins that are enabled by default. Tables and columns added by other plugins (for example the premium features described below) are not included, and the archive tables are shown once as `archive_numeric_{year}_{month}` and `archive_blob_{year}_{month}`. Click the image to view it in full size.
+**Note:** This entity diagram shows the schema of a clean installation of Matomo 6.1.0-b2 with the plugins that are enabled by default. Tables and columns added by other plugins (for example the premium features described below) are not included, and the archive tables are shown once as `archive_numeric_{year}_{month}` and `archive_blob_{year}_{month}`. Column types are shown abbreviated, without attributes such as `UNSIGNED`. Click the image to view it in full size.
 
 All table names on this page are shown without the table prefix configured in `config/config.ini.php` (`tables_prefix`, which the installer suggests as `matomo_`). The authoritative definitions of core tables live in [core/Db/Schema/Mysql.php](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Db/Schema/Mysql.php); most columns of the `log_*` tables are added by [dimensions](/guides/dimensions), so the exact set of columns depends on which plugins are activated.
 
@@ -95,7 +95,7 @@ Each visit contains the following information:
 - `campaign_placement`: the campaign placement (requires the [MarketingCampaignsReporting plugin](https://plugins.matomo.org/MarketingCampaignsReporting))
 - `config_id`: a hash of all the visit's configuration options, including the OS, browser name, browser version, browser language, IP address and  all browser plugin information
 - `profilable`: either 0 or 1. If no visitorId or userId was used, then the value is `0`. This means no profile can be created for this specific visitor meaning visitor profile would in most cases only show one visit, features like new/returning visit won't work for this visitor etc.
-- `consent`: `1` if the visitor reported that they gave consent during this visit, `NULL` if consent was never reported. A refusal is not recorded, so `NULL` does not mean consent was refused.
+- `consent`: `1` if the visitor gave consent during this visit, `NULL` if unknown. A refusal is not recorded, so `NULL` does not mean consent was refused. In Matomo 6.1.0-b2 the column and the `consentState` segment exist, but the tracker does not set the column yet. In later 6.x versions it is set to `1` only when consent-aware analytics is enabled for the website (and cookieless tracking is not forced) and a request of the visit reports consent (`consent=1`, which the JavaScript tracker sends after `setConsentGiven()` or `rememberConsentGiven()`).
 - `ai_agent_name`: the ID of the AI agent that made this visit on behalf of a user (eg, `ChatGPT` or `NovaAct`), or `NULL` if no AI agent was detected. A change of AI agent starts a new visit. Set by the [AIAgents](https://github.com/matomo-org/matomo/tree/6.x-dev/plugins/AIAgents) plugin.
 - `config_os`: a short string identifiying the operating system used to make this visit. See [Device Detector](https://github.com/matomo-org/device-detector) for more info
 - `config_os_version`: a string identifying the version of the operating system used to make this visit
@@ -124,7 +124,7 @@ Each visit contains the following information:
 - `location_latitude`: the latitude of the visitor while he/she visited the site. Set by the [UserCountry](https://github.com/matomo-org/matomo/tree/6.x-dev/plugins/UserCountry) plugin.
 - `location_longitude`: the longitude of the visitor while he/she visited the site. Set by the [UserCountry](https://github.com/matomo-org/matomo/tree/6.x-dev/plugins/UserCountry) plugin.
 - `custom_dimension_1`, `custom_dimension_2`, ...: the values of visit-scoped [custom dimensions](https://matomo.org/docs/custom-dimensions/). Five columns are created by default and more can be added with the `customdimensions:add-custom-dimension` command. Managed by the [CustomDimensions](https://github.com/matomo-org/matomo/tree/6.x-dev/plugins/CustomDimensions) plugin.
-- `last_idlink_va`: the `idlink_va` of the most recent action of this visit (used to calculate the time spent and exits of action-scoped custom dimensions). Added by the CustomDimensions plugin.
+- `last_idlink_va`: the `idlink_va` of the most recent action of this visit (used to calculate the time spent and exits of action-scoped custom dimensions). Only maintained for websites that have at least one action-scoped custom dimension. Added by the CustomDimensions plugin.
 
 The following `custom_var_*` columns only exist if the [CustomVariables](https://plugins.matomo.org/CustomVariables) plugin is installed (more slots can be added with the `customvariables:set-max-custom-variables` command):
 
@@ -161,7 +161,7 @@ Visit actions contain the following information:
 - `idvisitor`: the visitor ID (an 8 byte binary string)
 - `idvisit`: the ID of the visit this action belongs to
 - `server_time`: the datetime the action was tracked in the UTC timezone
-- `idpageview`: a 6 character page view ID generated by the JavaScript tracker. All actions tracked on the same page view share this ID.
+- `idpageview`: the first 6 characters of the page view ID (`pv_id`) sent by the tracker. The JavaScript tracker generates a random 6 character ID for each page view, so all actions tracked on the same page view share it. Longer custom IDs set with `setPageViewId()` are truncated, so IDs that start with the same 6 characters get the same value. `log_page_view_time.idpageview` stores such IDs as an MD5 prefix instead, so the two columns can differ for the same page view: join the two tables on `idlink_va`.
 - `idaction_url`: the ID of the URL action type for this action
 - `idaction_url_ref`: the ID of the URL action type for the previous action in the visit
 - `idaction_name`: the ID of the page title action type for this action. For site searches this is the search keyword and for events it is the event name.
@@ -203,9 +203,9 @@ The following columns are also stored for each action:
 The following [page performance](https://matomo.org/faq/how-to/how-do-i-see-page-performance-reports/) columns are set by the [PagePerformance](https://github.com/matomo-org/matomo/tree/6.x-dev/plugins/PagePerformance) plugin and are stored in milliseconds:
 
 - `time_dom_completion`: (domComplete – domInteractive) How long it takes for the browser to load images/videos and execute any Javascript code listening for the DOMContentLoaded event after the webpage has loaded and a user can already interact with it.
-- `time_dom_processing`: (domInteractive – domLoading) How long the browser spends loading the webpage after the response has been fully received and until the user can start interacting with it.
+- `time_dom_processing`: (domInteractive – domLoading, or domInteractive – responseEnd in browsers that don't provide domLoading) How long the browser spends loading the webpage after the response has been fully received and until the user can start interacting with it.
 - `time_network`: (connectEnd – fetchStart) How long it takes to connect to server. This includes the time needed to lookup DNS and establish a TCP connection. This value might be 0 after the first request to a domain as the browser might cache the connection.
-- `time_on_load`: (loadEventEnd – loadEventStart) How long it takes for the browser to execute Javascript code waiting for the window.load event (when the DOM was completely rendered). 
+- `time_on_load`: (loadEventEnd – loadEventStart) How long it takes for the browser to execute Javascript code waiting for the window.load event (when the DOM was completely rendered).
 - `time_server`: (responseStart – requestStart) How long it takes the server to generate page. This is the time between the server receiving the request and starting to serve the response.
 - `time_transfer`: (responseEnd – responseStart) How long it takes the browser to download the response from the server. Technically speaking, this is the time between receiving the first byte until the response is complete. 
 
@@ -217,14 +217,14 @@ The `index_idvisit` index allows Piwik to quickly query the visit actions for a 
 
 The `index_idsite_servertime` index is used when aggregating visit actions. It allows quick access to the visit actions that were tracked for a specific website during a specific period and lets us avoid a table scan through the whole table.
 
-The `time_spent_ref_action` column contains the time spent by the visitor on their previous pageview. The previous pageview's Page URL as defined by `idaction_url_ref`  and previous pageview's Page Title as defined by `idaction_name_ref`. This is the legacy way of measuring the time spent on a page: since Matomo 6.0 the time spent on each page view is primarily recorded in the [`log_page_view_time`](#log-data-persistence-page-view-time) table, and `time_spent_ref_action` is only used as a fallback for time that is not covered by a `log_page_view_time` row (for example for data tracked before Matomo 6.0, or when accurate page view time recording is disabled). Matomo only uses a `time_spent_ref_action` value if the time interval it covers does not overlap with a time span already recorded in `log_page_view_time` for the same page in the same visit.
+The `time_spent_ref_action` column contains the time spent by the visitor on their previous pageview. The previous pageview's Page URL as defined by `idaction_url_ref`  and previous pageview's Page Title as defined by `idaction_name_ref`. This is the legacy way of measuring the time spent on a page: since Matomo 6.0 the time spent on each page view is primarily recorded in the [`log_page_view_time`](#log-data-persistence-page-view-time) table, and `time_spent_ref_action` is only used as a fallback for time that is not covered by a `log_page_view_time` row (for example for data tracked before Matomo 6.0, or when accurate page view time recording is disabled). Matomo skips a `time_spent_ref_action` value if the time interval it covers overlaps with a time span already recorded in `log_page_view_time` for the same page in the same visit, or if the latest `log_page_view_time` row of the visit before the hit is a measured row (`time_spent` > 0) of the same page. The second check covers rows that the cap shortened, whose recorded span then does not overlap the legacy interval.
 
 For example, to get the legacy time spent on a particular Page URL: first get the corresponding `idaction_url` value for this Page URL, then query eg. `SELECT count(*) as page_hits, sum(time_spent_ref_action) as total_time_spent_in_seconds FROM log_link_visit_action WHERE idaction_url_ref = IDACTION_URL_ID_HERE`. Note: to ensure you collect accurate time spent on each page, [enable the Heartbeat timer](https://developer.matomo.org/guides/tracking-javascript-guide#accurately-measure-the-time-spent-on-each-page).
 
 <a name="log-data-persistence-page-view-time"></a>
 ### Page view time
 
-Since Matomo 6.0, the time spent on each page view is recorded in the `log_page_view_time` table. A row is created for every page view and site search; its `time_spent` is then increased by later requests of the same visit (for example the next page view, events, or heartbeat pings) until the page view is closed. When the JavaScript tracker sends a page view ID (`pv_id`), the time is attributed to the correct page view even when the visitor has several tabs open.
+Since Matomo 6.0, the time spent on each page view is recorded in the `log_page_view_time` table. A row is created for every page view and site search; its `time_spent` is then increased by later requests of the same visit (for example the next page view, events, or heartbeat pings). A new page view or site search updates the most recent earlier row of the visit, regardless of the tab it was in. Other requests that send a page view ID (`pv_id`, sent by the JavaScript tracker) update the most recent row with that ID, even after another page view was tracked, so the time of heartbeats and events is usually credited to the right page view when the visitor has several tabs open. Other requests without a page view ID update the most recent row of the visit.
 
 Each row contains the following information:
 
@@ -232,11 +232,11 @@ Each row contains the following information:
 - `idsite`: the ID of the website.
 - `idvisit`: the ID of the visit.
 - `idlink_va`: the ID of the `log_link_visit_action` row of the page view this time belongs to.
-- `idpageview`: the page view ID sent by the tracker (`pv_id`), or `NULL` if none was sent.
+- `idpageview`: the page view ID sent by the tracker (`pv_id`), or `NULL` if none was sent. IDs that are longer than 6 characters or contain anything but printable ASCII characters (no spaces) are stored as the first 6 characters of their MD5 hash instead.
 - `idaction_url`: the ID of the URL action type of the page view.
 - `idaction_name`: the ID of the page title action type of the page view.
 - `server_time`: the datetime of the page view in the UTC timezone.
-- `time_spent`: the time spent on this page view in seconds. A single measurement is capped at the `[Tracker] visit_standard_length` setting. A row that was never closed (for example the last page of a visit) has a value of `0`.
+- `time_spent`: the time spent on this page view in seconds. A single measurement is capped at the `[Tracker] visit_standard_length` setting. A value of `0` means there is no measurement yet, for example for the last page of a visit.
 
 Recording can be disabled with the `[Tracker] record_accurate_page_view_time = 0` setting in `config/config.ini.php` (or for a single site in a section such as `[Tracker_1]` for the site with ID 1). In that case, and for data tracked before this table existed, reports use `log_link_visit_action.time_spent_ref_action` instead.
 
@@ -301,7 +301,7 @@ Some plugins are not using the `log_action` / `log_link_visit_action` tables to 
 <a name="log-data-persistence-bot-requests"></a>
 #### Bot requests
 
-Requests made by bots (for example AI chatbots fetching a page on behalf of a user) are not stored as visits. Instead the [BotTracking](https://github.com/matomo-org/matomo/tree/6.x-dev/plugins/BotTracking) plugin stores them in the `log_bot_request` table:
+Requests that are detected as made by bots (for example AI chatbots fetching a page on behalf of a user) can be tracked separately. The [BotTracking](https://github.com/matomo-org/matomo/tree/6.x-dev/plugins/BotTracking) plugin stores them in the `log_bot_request` table instead of as visits, if the tracking request enables bot tracking with `recMode=1` (only bot requests are processed, other requests are discarded) or `recMode=2` (bot requests are handled here, other requests as visits). Only bots the plugin recognises, currently AI assistants such as `ChatGPT-User` or `Claude-User`, are stored; other detected bots are discarded. Without `recMode`, every request goes through the regular visit pipeline, where a bot may be excluded. See [tracking bots](/api-reference/tracking-api#tracking-bots) in the Tracking API reference:
 
 - `idrequest`: Unique ID for this record.
 - `idsite`: the ID of the website.
@@ -450,7 +450,7 @@ When archives need to be (re)processed, for example because older log data was t
 <a name="archive-data-failures"></a>
 ### Archive failures
 
-Since Matomo 6.1, archives that `core:archive` failed to process are recorded in the `archive_failures` table. Their invalidations, and those of the periods built from them, are put on hold until a retry delay has passed, and for good once the maximum number of attempts is reached.
+Since Matomo 6.1, archives that `core:archive` failed to process are recorded in the `archive_failures` table. Their invalidations, and those of the periods built from them, are put on hold until a retry delay has passed (`[General] archive_failure_retry_delays`). After `[General] archive_failure_max_attempts` failed attempts they are no longer retried automatically, until they are reset with `./console core:archive-failures --reset`.
 
 - `idfailure`: Unique ID for this record.
 - `idsite`: the ID of the website.
@@ -469,7 +469,7 @@ Since Matomo 6.1, archives that `core:archive` failed to process are recorded in
 <a name="archive-data-archiving-metrics"></a>
 ### Archiving metrics
 
-Since Matomo 5.7, the time it took to process each archive is stored in the `archiving_metrics` table by the [ArchivingMetrics](https://github.com/matomo-org/matomo/tree/6.x-dev/plugins/ArchivingMetrics) plugin. Only archives processed by the `core:archive` command are recorded.
+Since Matomo 5.7, the time it took to process each archive is stored in the `archiving_metrics` table by the [ArchivingMetrics](https://github.com/matomo-org/matomo/tree/6.x-dev/plugins/ArchivingMetrics) plugin. Rows are only written while the ArchivingMetrics plugin is activated, and only for archives processed by the `core:archive` command. Archives that were already up to date (cached), plugin-specific archives, and runs that resulted in no or several archive IDs are not recorded.
 
 - `metadataid`: Unique ID for this record.
 - `idarchive`: the ID of the archive that was processed.
@@ -617,7 +617,7 @@ Each user can have multiple personal authentication tokens (`token_auth`). They 
 - `password`: a hash of the token. The token itself is never stored. The `uniq_password` unique key ensures each token hash exists only once.
 - `hash_algo`: the hash algorithm used to hash the token.
 - `system_token`: `1` if the token was created by Matomo internally rather than by the user, `0` otherwise. System tokens are not listed in the user's personal security settings.
-- `last_used`: the datetime the token was last used.
+- `last_used`: the datetime of the last recorded use of the token, or `NULL` if no use was recorded yet. To avoid table locks it is updated at most once every 10 minutes per token, so it can lag behind by up to 10 minutes.
 - `date_created`: the datetime the token was created.
 - `date_expired`: the datetime the token expires, or `NULL` if it does not expire.
 - `secure_only`: `1` if the token may only be sent in a secure way (in a POST request body or an `Authorization` header) and is rejected when sent as a URL query parameter, `0` otherwise. (This column was called `post_only` until Matomo 5.0.0-rc2.)
@@ -722,7 +722,7 @@ Matomo core also creates the following tables:
 - `changes`: the entries shown in the "What's new" notification (one row per change, with `plugin_name`, `version`, `title`, `description` and a link).
 - `session`: sessions of users logged in to the Matomo UI.
 - `brute_force_log`: failed login attempts, used by the brute force detection.
-- `tracking_failure`: the most recent tracking failures of each website, for example tracking requests for a website that doesn't exist.
+- `tracking_failure`: tracking failures of each website, for example tracking requests for a website that doesn't exist. Only the first recorded failure of each failure type per website is stored, with its date and request, until it is cleaned up. Later failures of the same type don't replace it.
 - `locks`: locks used to make sure only one process performs a given task at a time, for example when archiving.
 - `sequence`: sequences used to generate unique IDs, for example the `idarchive` of each archive table.
 - `logger_message`: log messages, if Matomo is configured to log to the database.
@@ -764,9 +764,9 @@ All configured heatmaps and session recordings are stored in this table.
 - `login`: The login of the user who created the heatmap or session recording. Used to notify this user once it has ended.
 - `finished_notified`: `1` if the creator was already notified that the heatmap or session recording has ended, `0` otherwise.
 - `screenshot_deleted_date`: For heatmaps, the date time when the captured DOM snapshot (`page_treemirror`) was deleted. The snapshot is then captured again (automatically, or manually if `capture_manually` is `1`), which resets this column to `NULL`.
-- `auto_repeat`: If value is `1`, a copy of the heatmap or session recording is created automatically once it has ended, so recording continues.
+- `auto_repeat`: If value is `1`, a copy of the heatmap or session recording is created automatically once it has ended. The copy does not record straight away: it is created with status "onhold" and a `scheduled_date` 30 days after the original ended.
 - `repeat_source_idsitehsr`: For a heatmap or session recording that was created by `auto_repeat`, the `idsitehsr` it was copied from. A unique key ensures only one copy is created for each record.
-- `scheduled_date`: The date time when a heatmap or session recording with status "onhold" (for example a copy created by `auto_repeat`) is activated and starts recording.
+- `scheduled_date`: The date time when a heatmap or session recording with status "onhold" (a copy created by `auto_repeat`) is activated and starts recording.
 
 <a name="table-log_hsr"></a>
 #### log_hsr
@@ -850,9 +850,9 @@ Every activity logged by this feature will be stored in this table.
 - `country`: A country code where the user was located when this activity happened. 
 - `ip`: The IP address of the client that triggered this activity.
 - `object_type`: The type of the object this activity relates to (for example `custom_report`, `heatmap`, `session_recording`, `goal` or `tm_container`), if any.
-- `object_id`: The ID of the object this activity relates to. For objects that are only unique per website, such as goals, it is stored as `<idSite>-<id>`.
+- `object_id`: The ID of the object this activity relates to. Goals, which are only unique per website, are stored as `<idSite>-<id>`.
 - `object_name`: The name of the object at the time of this activity.
-- `object_context`: Additional context about the object, or an empty string if the object has no context.
+- `object_context`: What tells objects with the same name apart: the Tag Manager container name for tags, triggers, variables and versions, and the website name for other objects that belong to a single website. An empty string if the object has no context, and `NULL` if the activity has no object.
 
 The `index_object` index on (`object_type`, `object_id`, `ts_created`) is used to show the history of a single object.
 
@@ -1007,7 +1007,7 @@ Learn more about [A/B Testing](https://matomo.org/docs/ab-testing/).
 - `start_date`:  Date time when the A/B test was created.
 - `modified_date`: Date time when the A/B test was last updated.
 - `end_date`: Date time when the A/B test ended / finished.
-- `forward_utm_params`: `1` if UTM campaign parameters of the current URL should be forwarded to the redirect URL of a variation, `0` otherwise.
+- `forward_utm_params`: `1` if the campaign parameters of the current URL should be forwarded to the redirect URL of a variation, `0` otherwise. Despite the name, this covers every campaign parameter Matomo recognises (for example `mtm_*`, `matomo_*`, `pk_*` and `utm_*` parameters), not only UTM parameters. It is ignored when `forward_all_query_params` is `1`.
 - `forward_all_query_params`: `1` if all query parameters of the current URL should be forwarded to the redirect URL of a variation, `0` otherwise.
 
 <a name="table-experiments_strategy"></a>
@@ -1053,9 +1053,9 @@ Each funnel configuration is stored in this table. The configured steps for each
 
 - `idfunnel`: The unique ID of a funnel.
 - `idsite`: The ID of the website.
-- `idgoal`: The unique ID of a goal this funnel belongs to.
+- `idgoal`: The ID of the goal this funnel belongs to, or `0` for the ecommerce sales funnel and for funnels that are not linked to a goal.
 - `revision`: An integer counter that increases when the funnel steps are changed in a way that requires the reports to be processed again. The revision is part of the archive record names, so reports of a changed funnel are not mixed with data of its previous configuration.
-- `name`: The name of the funnel.
+- `name`: The name of the funnel. Only set for funnels that are not linked to a goal. `NULL` for goal funnels and for the ecommerce sales funnel, which is the row with `idgoal = 0` and `name IS NULL`.
 - `description`: An optional description of the funnel.
 - `created_date`: Date time when this funnel was created.
 - `activated`: `1` if the funnel is active and reports should be generated. `0` if the funnel is deactivated.
@@ -1102,7 +1102,7 @@ Learn more about [Custom Reports](https://matomo.org/docs/custom-reports/).
 This table stores the configuration of each custom report.
 
 - `idcustomreport`: The unique ID of this custom report.
-- `idsite`: The ID of the website.
+- `idsite`: The ID of the website the report belongs to. `0` for reports that are shown for all websites, and `-1` for reports that are shown for several websites (listed in `multiple_idsites`).
 - `revision`: An integer counter that increases every time a user updates the custom report. This helps us to "invalidate" all existing reports when a report is changed.
 - `report_type`: Either "table" or "evolution".
 - `name`: The name of this custom report.
@@ -1118,7 +1118,7 @@ This table stores the configuration of each custom report.
 - `updated_date`: Date time when this report was last updated.
 - `updated_by`: The login of the user who last updated this report.
 - `status`: The status of this report which can be "active", "paused" or "deleted".
-- `multiple_idsites`: For reports that are shown for several websites, a comma separated list of the website IDs. Empty for reports that belong to a single website.
+- `multiple_idsites`: For reports that are shown for several websites, a comma separated list of the website IDs. Empty for reports that belong to a single website. Rows created before the plugin's 5.2.0 update can contain `NULL` instead of an empty string.
 
 <a name="table-custom_metrics"></a>
 #### custom_metrics
