@@ -23,6 +23,8 @@ Matomo has guides available for setting up consent tracking with the following p
 
 Using Matomo Tag Manager? See [our integration guides](https://matomo.org/subcategory/consent-managers-cmp-getting-started-with-tag-manager/) for supported consent manager platforms.
 
+These guides do not cover Hybrid Tracking. If your website uses [Hybrid Tracking](/guides/tracking-consent-hybrid), call `requireConsentForRestrictedData()` instead, and report consent with `setConsentGiven()` or `rememberConsentGiven()` as that guide describes.
+
 If you're not using one of these consent managers, you can follow the steps below to ask your users for tracking and cookie consent before their data is processed within Matomo.
 
 ## Step 1: require consent

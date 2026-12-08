@@ -11,11 +11,9 @@ Without Hybrid Tracking, a compliance policy applies the same restrictions to ev
 * **Visitors who have not given consent** are measured from their first page view, with the restrictions the policy requires.
 * **Visitors who have given consent** are also measured with the data the policy withholds: campaign names and keywords, full referrer URLs, User ID, ecommerce order ID, device model, full browser and operating system versions, screen resolution, an IP address anonymised only as far as the website's own settings (and the location detected from it), and the URL parameters the policy's PII filter removes. Settings an administrator configured for the website, such as referrer or IP anonymisation and excluded URL parameters, still apply.
 
-This guide explains how to set up your tracking code and consent manager for Hybrid Tracking. If you are not using a compliance policy, see [Tracking & Cookie Consent](/guides/tracking-consent) instead.
+Heatmaps, Session Recordings, A/B Testing and Advertising Conversion Export also work for consenting visitors where a policy disables them (see [Premium features](#premium-features)).
 
-<div markdown="1" class="alert alert-info">
-Hybrid Tracking is being released in stages. This guide covers the data listed above. Heatmaps, Session Recordings, A/B Testing and Advertising Conversion Export will treat consenting visitors differently in a later stage.
-</div>
+This guide explains how to set up your tracking code and consent manager for Hybrid Tracking. If you are not using a compliance policy, see [Tracking & Cookie Consent](/guides/tracking-consent) instead.
 
 ## How it works
 
@@ -179,11 +177,21 @@ To report on consenting visitors, use the `consentState` [segment](/api-referenc
 
 On a website whose compliance policy disables the visits log, turning on Hybrid Tracking also brings back the Visits Log, the Visitor Profile, the Real-time widget and map, and the Ecommerce log, with only the visits of visitors who gave consent. The GDPR tools can find and export these visits too, even with Hybrid Tracking off, so that their visitors' requests to access or erase their data can still be answered.
 
+## Premium features
+
+Where a compliance policy disables one of these features on a website with Hybrid Tracking, it stays available for visitors who have given consent. Where an administrator disabled the feature themselves, it stays disabled. With an earlier version of the plugin than the one listed, the policy applies to every visitor.
+
+* **Heatmaps and Session Recordings** (from version 6.0.12): heatmaps and session recordings are kept instead of being deleted, and record only visitors who have given consent. When consent is given on the page the visitor arrived on, recording starts straight away. When it is given on a later page, recording starts with the next page view, which starts a new consenting visit.
+* **A/B Testing** (from version 6.1.5): experiments are kept instead of being deleted, and run only for visitors who have given consent. Nothing is recorded for other visitors. Redirect experiments only enrol a visitor whose consent is remembered in a cookie on the Matomo host, so they enrol nobody where the website is on another host, such as with Matomo Cloud, or where consent is given with `requireConsent()`.
+* **Advertising Conversion Export** (from version 6.0.8): click IDs are stored only for visits with consent. Exports can be created and downloaded again, and only contain conversions whose visit, and the visit of the click they are attributed to, had consent.
+
+If you turn Hybrid Tracking off while the policy is still enforced, the heatmaps, session recordings and experiments kept for consenting visitors stop, and are deleted as the policy requires.
+
 ## Known limitations
 
 * **Marketing Campaigns Reporting plugin:** its campaign dimensions are kept for consenting visitors from version 6.1.0. With an earlier version, they stay masked for every visitor.
+* **Provider plugin:** when consent arrives on the page the visitor arrived on and the visit's IP address is taken again, the provider is detected again from version 6.0.4. With an earlier version, the visit keeps the provider detected from the anonymised IP address.
 * **Roll-up websites** offer the setting but never receive tracking requests, so it has no effect on them.
-* **Heatmaps, Session Recordings, A/B Testing and Advertising Conversion Export** do not yet treat consenting visitors differently.
 * **Third-party cookie:** where the policy disables it (`use_third_party_id_cookie`), it stays off for consenting visitors too.
 * **Page URLs with parameters the PII filter removes** are recorded under two URLs: the full one for consenting visitors and the cleaned one for the others. Page URL lookups, the Overlay and the search by full URL in the pages report find both and report them together.
 * **Device Model and Screen Resolution reports**, and the `deviceModel` and `resolution` segments, are available again for a single website with Hybrid Tracking. When several websites are requested at once, they can stay unavailable.
