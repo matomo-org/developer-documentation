@@ -1899,7 +1899,7 @@ Callback Signature:
 
 ### Db.getTablesInstalled
 
-*Defined in [Piwik/Db/Schema/Mysql](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Db/Schema/Mysql.php) in line [581](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Db/Schema/Mysql.php#L581)*
+*Defined in [Piwik/Db/Schema/Mysql](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Db/Schema/Mysql.php) in line [580](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Db/Schema/Mysql.php#L580)*
 
 
 
