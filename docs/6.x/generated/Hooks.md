@@ -1734,7 +1734,7 @@ Callback Signature:
 
 ### CustomAlerts.validateReportParameters
 
-*Defined in [Piwik/Plugins/CustomAlerts/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/API.php) in line [230](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/API.php#L230)*
+*Defined in [Piwik/Plugins/CustomAlerts/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/API.php) in line [275](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/CustomAlerts/API.php#L275)*
 
 
 
