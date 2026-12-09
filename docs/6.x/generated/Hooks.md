@@ -3645,7 +3645,7 @@ to set the global authentication object (which must derive from [Auth](/api-refe
 **Example**
 
     Piwik::addAction('Request.initAuthenticationObject', function() {
-        StaticContainer::getContainer()->set('Piwik\Auth', new MyAuthImplementation());
+        StaticContainer::get(Container::class)->set('Piwik\Auth', new MyAuthImplementation());
     });
 
 Usages:

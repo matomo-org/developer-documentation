@@ -30,6 +30,7 @@ This is a complete list of available classes:
 - [`Columns\Updater`](Piwik/Columns/Updater.md) &mdash; Class that handles dimension updates
 - [`Common`](Piwik/Common.md) &mdash; Contains helper methods used by both Piwik Core and the Piwik Tracking engine.
 - [`Config`](Piwik/Config.md) &mdash; Singleton that provides read & write access to Piwik's INI configuration.
+- [`Container\Container`](Piwik/Container/Container.md) &mdash; The DI container.
 - [`Container\StaticContainer`](Piwik/Container/StaticContainer.md) &mdash; Static access to the DI container.
 - [`DI`](Piwik/DI.md) &mdash; Proxy class for using DI related methods
 - [`DataAccess\ArchivingDbAdapter`](Piwik/DataAccess/ArchivingDbAdapter.md) &mdash; Wraps a database adapter for archiving queries.
@@ -76,8 +77,8 @@ This is a complete list of available classes:
 - [`Db`](Piwik/Db.md) &mdash; Contains SQL related helper functions for Piwik's MySQL database.
 - [`DbHelper`](Piwik/DbHelper.md) &mdash; Contains database related helper functions.
 - [`Development`](Piwik/Development.md) &mdash; Development related checks and tools.
-- [`Exception\DI\DependencyException`](Piwik/Exception/DI/DependencyException.md) &mdash; Thrown when a container entry exists but cannot be created, e.g.
-- [`Exception\DI\NotFoundException`](Piwik/Exception/DI/NotFoundException.md) &mdash; Thrown when no container entry is registered under the requested name.
+- [`Exception\DI\DependencyException`](Piwik/Exception/DI/DependencyException.md) &mdash; Thrown when a container entry, or the class or interface of that name, cannot be resolved, e.g.
+- [`Exception\DI\NotFoundException`](Piwik/Exception/DI/NotFoundException.md) &mdash; Thrown when a name requested from the container is neither a container entry nor the name of an existing class or interface.
 - [`Exception\InvalidRequestParameterException`](Piwik/Exception/InvalidRequestParameterException.md) &mdash; Exception for a tracking request with an invalid parameter value.
 - [`Exception\NoPrivilegesException`](Piwik/Exception/NoPrivilegesException.md) &mdash; Exception for a user who lacks the privileges for an action.
 - [`Exception\ThingNotFoundException`](Piwik/Exception/ThingNotFoundException.md) &mdash; Exception for a requested entity that does not exist.
