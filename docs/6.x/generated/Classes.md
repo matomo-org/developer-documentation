@@ -29,6 +29,8 @@ This is a complete list of available classes:
 - [`Columns\MetricsList`](Piwik/Columns/MetricsList.md) &mdash; Manages the global list of metrics that can be used in reports.
 - [`Columns\Updater`](Piwik/Columns/Updater.md) &mdash; Class that handles dimension updates
 - [`Common`](Piwik/Common.md) &mdash; Contains helper methods used by both Piwik Core and the Piwik Tracking engine.
+- [`Concurrency\Lock`](Piwik/Concurrency/Lock.md) &mdash; A lock stored in a lock backend, so that it also excludes other processes and servers.
+- [`Concurrency\LockFactory`](Piwik/Concurrency/LockFactory.md) &mdash; Creates [Lock](/api-reference/Piwik/Concurrency/Lock) instances that store their locks in the configured lock backend.
 - [`Config`](Piwik/Config.md) &mdash; Singleton that provides read & write access to Piwik's INI configuration.
 - [`Container\Container`](Piwik/Container/Container.md) &mdash; The DI container.
 - [`Container\StaticContainer`](Piwik/Container/StaticContainer.md) &mdash; Static access to the DI container.
@@ -232,6 +234,7 @@ This is a complete list of available classes:
 - [`Plugins\PagePerformance\Columns\Metrics\AverageTimeOnLoad`](Piwik/Plugins/PagePerformance/Columns/Metrics/AverageTimeOnLoad.md) &mdash; The average amount of time browser needs to execute javascript waiting for window.load event.
 - [`Plugins\PagePerformance\Columns\Metrics\AverageTimeServer`](Piwik/Plugins/PagePerformance/Columns/Metrics/AverageTimeServer.md) &mdash; The average amount of time the server needs to start serving a page.
 - [`Plugins\PagePerformance\Columns\Metrics\AverageTimeTransfer`](Piwik/Plugins/PagePerformance/Columns/Metrics/AverageTimeTransfer.md) &mdash; The average amount of time it takes to transfer a page.
+- [`Plugins\QueuedTracking\Queue\Lock`](Piwik/Plugins/QueuedTracking/Queue/Lock.md)
 - [`Plugins\Referrers\Columns\Metrics\VisitorsFromReferrerPercent`](Piwik/Plugins/Referrers/Columns/Metrics/VisitorsFromReferrerPercent.md)
 - [`Plugins\TagManager\MenuTagManager`](Piwik/Plugins/TagManager/MenuTagManager.md) &mdash; Contains menu entries for the Tag Manager menu.
 - [`Plugins\TagManager\Template\BaseTemplate`](Piwik/Plugins/TagManager/Template/BaseTemplate.md)
@@ -254,6 +257,7 @@ This is a complete list of available classes:
 - [`Scheduler\Schedule\Schedule`](Piwik/Scheduler/Schedule/Schedule.md) &mdash; Describes the interval on which a scheduled task is executed.
 - [`Scheduler\Schedule\SpecificTime`](Piwik/Scheduler/Schedule/SpecificTime.md)
 - [`Scheduler\Schedule\Weekly`](Piwik/Scheduler/Schedule/Weekly.md) &mdash; Weekly class is used to schedule tasks every week.
+- [`Scheduler\ScheduledTaskLock`](Piwik/Scheduler/ScheduledTaskLock.md)
 - [`Scheduler\Scheduler`](Piwik/Scheduler/Scheduler.md) &mdash; Schedules task execution.
 - [`Scheduler\Task`](Piwik/Scheduler/Task.md) &mdash; Describes a task that should be executed on a given time.
 - [`Segment`](Piwik/Segment.md) &mdash; Limits the set of visits Piwik uses when aggregating analytics data.

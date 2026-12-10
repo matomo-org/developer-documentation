@@ -4224,7 +4224,7 @@ Callback Signature:
 
 ### SitesManager.addSite.end
 
-*Defined in [Piwik/Plugins/SitesManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/API.php) in line [935](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/API.php#L935)*
+*Defined in [Piwik/Plugins/SitesManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/API.php) in line [934](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/API.php#L934)*
 
 Triggered after a site has been added.
 
@@ -4240,7 +4240,7 @@ Usages:
 
 ### SitesManager.deleteSite.end
 
-*Defined in [Piwik/Plugins/SitesManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/API.php) in line [1078](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/API.php#L1078)*
+*Defined in [Piwik/Plugins/SitesManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/API.php) in line [1077](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/API.php#L1077)*
 
 Triggered after a site has been deleted. Plugins can use this event to remove site specific values or settings, such as removing all
 goals that belong to a specific website. If you store any data related to a website you
@@ -4258,7 +4258,7 @@ Usages:
 
 ### SitesManager.getImageTrackingCode
 
-*Defined in [Piwik/Plugins/SitesManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/API.php) in line [261](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/API.php#L261)*
+*Defined in [Piwik/Plugins/SitesManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/API.php) in line [260](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/API.php#L260)*
 
 Triggered when generating image link tracking code server side. Plugins can use
 this event to customise the image tracking code that is displayed to the
@@ -4280,7 +4280,7 @@ Callback Signature:
 
 ### SitesManager.getMessagesToWarnOnSiteRemoval
 
-*Defined in [Piwik/Plugins/SitesManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/API.php) in line [554](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/API.php#L554)*
+*Defined in [Piwik/Plugins/SitesManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/API.php) in line [553](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/API.php#L553)*
 
 Triggered before a modal to delete a measurable is displayed A plugin can listen to it and add additional information to be displayed in the measurable delete modal body
 
@@ -5410,7 +5410,7 @@ Callback Signature:
 
 ### UsersManager.addUser.end
 
-*Defined in [Piwik/Plugins/UsersManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php) in line [797](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php#L797)*
+*Defined in [Piwik/Plugins/UsersManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php) in line [796](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php#L796)*
 
 Triggered after a new user is created.
 
@@ -5548,7 +5548,7 @@ Callback Signature:
 
 ### UsersManager.inviteUser.end
 
-*Defined in [Piwik/Plugins/UsersManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php) in line [848](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php#L848)*
+*Defined in [Piwik/Plugins/UsersManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php) in line [847](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php#L847)*
 
 Triggered after a new user was invited.
 
@@ -5566,7 +5566,7 @@ Usages:
 
 ### UsersManager.inviteUser.generateInviteLinkToken
 
-*Defined in [Piwik/Plugins/UsersManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php) in line [1923](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php#L1923)*
+*Defined in [Piwik/Plugins/UsersManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php) in line [1922](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php#L1922)*
 
 Triggered after a new user invite token was generated.
 
@@ -5580,7 +5580,7 @@ Callback Signature:
 
 ### UsersManager.inviteUser.resendInvite
 
-*Defined in [Piwik/Plugins/UsersManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php) in line [1865](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php#L1865)*
+*Defined in [Piwik/Plugins/UsersManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php) in line [1864](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php#L1864)*
 
 Triggered after an invitation was resent.
 
@@ -5636,7 +5636,7 @@ Usages:
 
 ### UsersManager.removeSiteAccess
 
-*Defined in [Piwik/Plugins/UsersManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php) in line [1291](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php#L1291)*
+*Defined in [Piwik/Plugins/UsersManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php) in line [1290](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php#L1290)*
 
 
 
@@ -5650,7 +5650,7 @@ Usages:
 
 ### UsersManager.updateUser.end
 
-*Defined in [Piwik/Plugins/UsersManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php) in line [1056](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php#L1056)*
+*Defined in [Piwik/Plugins/UsersManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php) in line [1055](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/UsersManager/API.php#L1055)*
 
 Triggered after an existing user has been updated. Event notify about password change.
 

@@ -10,6 +10,7 @@ Index
 - [`AuthResult`](Piwik/AuthResult.md) &mdash; *Class in namespace* `Piwik`- [`$acceptValues`](Piwik/Columns/Dimension.md#$acceptvalues) &mdash; *Property in class* [`Dimension`](Piwik/Columns/Dimension.md)
 - [`$allowAnonymous`](Piwik/Columns/Dimension.md#$allowanonymous) &mdash; *Property in class* [`Dimension`](Piwik/Columns/Dimension.md)
 - [`ActionNameJoin`](Piwik/Columns/Join/ActionNameJoin.md) &mdash; *Class in namespace* [`Piwik\Columns\Join`](Piwik/Columns/Join)- [`addMetric()`](Piwik/Columns/MetricsList.md#addmetric) &mdash; *Method in class* [`MetricsList`](Piwik/Columns/MetricsList.md)
+- [`acquireLock()`](Piwik/Concurrency/Lock.md#acquirelock) &mdash; *Method in class* [`Lock`](Piwik/Concurrency/Lock.md)
 - [`autowire()`](Piwik/DI.md#autowire) &mdash; *Method in class* [`DI`](Piwik/DI.md)
 - [`add()`](Piwik/DI.md#add) &mdash; *Method in class* [`DI`](Piwik/DI.md)
 - [`ArchivingDbAdapter`](Piwik/DataAccess/ArchivingDbAdapter.md) &mdash; *Class in namespace* `Piwik\DataAccess`- [`applyQueuedFilters()`](Piwik/DataTable.md#applyqueuedfilters) &mdash; *Method in class* [`DataTable`](Piwik/DataTable.md)
@@ -134,7 +135,8 @@ Index
 - [`createComputedMetric()`](Piwik/Columns/DimensionMetricFactory.md#createcomputedmetric) &mdash; *Method in class* [`DimensionMetricFactory`](Piwik/Columns/DimensionMetricFactory.md)
 - [`createMetric()`](Piwik/Columns/DimensionMetricFactory.md#createmetric) &mdash; *Method in class* [`DimensionMetricFactory`](Piwik/Columns/DimensionMetricFactory.md)
 - [`createSegment()`](Piwik/Columns/DimensionSegmentFactory.md#createsegment) &mdash; *Method in class* [`DimensionSegmentFactory`](Piwik/Columns/DimensionSegmentFactory.md)
-- [`Common`](Piwik/Common.md) &mdash; *Class in namespace* `Piwik`- [`Config`](Piwik/Config.md) &mdash; *Class in namespace* `Piwik`- [`Container`](Piwik/Container/Container.md) &mdash; *Class in namespace* `Piwik\Container`- [`create()`](Piwik/DI.md#create) &mdash; *Method in class* [`DI`](Piwik/DI.md)
+- [`Common`](Piwik/Common.md) &mdash; *Class in namespace* `Piwik`- [`create()`](Piwik/Concurrency/LockFactory.md#create) &mdash; *Method in class* [`LockFactory`](Piwik/Concurrency/LockFactory.md)
+- [`Config`](Piwik/Config.md) &mdash; *Class in namespace* `Piwik`- [`Container`](Piwik/Container/Container.md) &mdash; *Class in namespace* `Piwik\Container`- [`create()`](Piwik/DI.md#create) &mdash; *Method in class* [`DI`](Piwik/DI.md)
 - [`clearQueuedFilters()`](Piwik/DataTable.md#clearqueuedfilters) &mdash; *Method in class* [`DataTable`](Piwik/DataTable.md)
 - [`CalculateEvolutionFilter`](Piwik/DataTable/Filter/CalculateEvolutionFilter.md) &mdash; *Class in namespace* `Piwik\DataTable\Filter`- [`calculate()`](Piwik/DataTable/Filter/CalculateEvolutionFilter.md#calculate) &mdash; *Method in class* [`CalculateEvolutionFilter`](Piwik/DataTable/Filter/CalculateEvolutionFilter.md)
 - [`ColumnCallbackAddColumn`](Piwik/DataTable/Filter/ColumnCallbackAddColumn.md) &mdash; *Class in namespace* `Piwik\DataTable\Filter`- [`ColumnCallbackAddColumnPercentage`](Piwik/DataTable/Filter/ColumnCallbackAddColumnPercentage.md) &mdash; *Class in namespace* `Piwik\DataTable\Filter`- [`ColumnCallbackAddColumnQuotient`](Piwik/DataTable/Filter/ColumnCallbackAddColumnQuotient.md) &mdash; *Class in namespace* `Piwik\DataTable\Filter`- [`ColumnCallbackAddMetadata`](Piwik/DataTable/Filter/ColumnCallbackAddMetadata.md) &mdash; *Class in namespace* `Piwik\DataTable\Filter`- [`ColumnCallbackDeleteMetadata`](Piwik/DataTable/Filter/ColumnCallbackDeleteMetadata.md) &mdash; *Class in namespace* `Piwik\DataTable\Filter`- [`ColumnCallbackDeleteRow`](Piwik/DataTable/Filter/ColumnCallbackDeleteRow.md) &mdash; *Class in namespace* `Piwik\DataTable\Filter`- [`ColumnCallbackReplace`](Piwik/DataTable/Filter/ColumnCallbackReplace.md) &mdash; *Class in namespace* `Piwik\DataTable\Filter`- [`ColumnDelete`](Piwik/DataTable/Filter/ColumnDelete.md) &mdash; *Class in namespace* `Piwik\DataTable\Filter`- [`compareWeek()`](Piwik/Date.md#compareweek) &mdash; *Method in class* [`Date`](Piwik/Date.md)
@@ -356,6 +358,7 @@ Index
 
 ## E
 
+- [`extendLock()`](Piwik/Concurrency/Lock.md#extendlock) &mdash; *Method in class* [`Lock`](Piwik/Concurrency/Lock.md)
 - [`env()`](Piwik/DI.md#env) &mdash; *Method in class* [`DI`](Piwik/DI.md)
 - [`enableRecursiveSort()`](Piwik/DataTable.md#enablerecursivesort) &mdash; *Method in class* [`DataTable`](Piwik/DataTable.md)
 - [`enableRecursiveFilters()`](Piwik/DataTable.md#enablerecursivefilters) &mdash; *Method in class* [`DataTable`](Piwik/DataTable.md)
@@ -1087,6 +1090,7 @@ Index
 - [`isAnonymousAllowed()`](Piwik/Columns/Dimension.md#isanonymousallowed) &mdash; *Method in class* [`Dimension`](Piwik/Columns/Dimension.md)
 - [`isValid()`](Piwik/Columns/Discriminator.md#isvalid) &mdash; *Method in class* [`Discriminator`](Piwik/Columns/Discriminator.md)
 - [`isPhpCliMode()`](Piwik/Common.md#isphpclimode) &mdash; *Method in class* [`Common`](Piwik/Common.md)
+- [`isLocked()`](Piwik/Concurrency/Lock.md#islocked) &mdash; *Method in class* [`Lock`](Piwik/Concurrency/Lock.md)
 - [`isEqual()`](Piwik/DataTable.md#isequal) &mdash; *Method in class* [`DataTable`](Piwik/DataTable.md)
 - [`isSubtableLoaded()`](Piwik/DataTable/Row.md#issubtableloaded) &mdash; *Method in class* [`Row`](Piwik/DataTable/Row.md)
 - [`isSummaryRow()`](Piwik/DataTable/Row.md#issummaryrow) &mdash; *Method in class* [`Row`](Piwik/DataTable/Row.md)
@@ -1196,14 +1200,14 @@ Index
 
 ## L
 
-- [`LogAggregator`](Piwik/DataAccess/LogAggregator.md) &mdash; *Class in namespace* `Piwik\DataAccess`- [`Limit`](Piwik/DataTable/Filter/Limit.md) &mdash; *Class in namespace* `Piwik\DataTable\Filter`- [`$limit`](Piwik/DataTable/Filter/Limit.md#$limit) &mdash; *Property in class* [`Limit`](Piwik/DataTable/Filter/Limit.md)
+- [`Lock`](Piwik/Concurrency/Lock.md) &mdash; *Class in namespace* `Piwik\Concurrency`- [`LockFactory`](Piwik/Concurrency/LockFactory.md) &mdash; *Class in namespace* `Piwik\Concurrency`- [`LogAggregator`](Piwik/DataAccess/LogAggregator.md) &mdash; *Class in namespace* `Piwik\DataAccess`- [`Limit`](Piwik/DataTable/Filter/Limit.md) &mdash; *Class in namespace* `Piwik\DataTable\Filter`- [`$limit`](Piwik/DataTable/Filter/Limit.md#$limit) &mdash; *Property in class* [`Limit`](Piwik/DataTable/Filter/Limit.md)
 - [`lastWeek()`](Piwik/Date.md#lastweek) &mdash; *Method in class* [`Date`](Piwik/Date.md)
 - [`lastMonth()`](Piwik/Date.md#lastmonth) &mdash; *Method in class* [`Date`](Piwik/Date.md)
 - [`lastYear()`](Piwik/Date.md#lastyear) &mdash; *Method in class* [`Date`](Piwik/Date.md)
 - [`$lockPrivilegeGranted`](Piwik/Db.md#$lockprivilegegranted) &mdash; *Property in class* [`Db`](Piwik/Db.md)
 - [`lockTables()`](Piwik/Db.md#locktables) &mdash; *Method in class* [`Db`](Piwik/Db.md)
 - [`LanguageDataProvider`](Piwik/Intl/Data/Provider/LanguageDataProvider.md) &mdash; *Class in namespace* `Piwik\Intl\Data\Provider`- [`Log`](Piwik/Log.md) &mdash; *Class in namespace* `Piwik`- [`LoggerInterface`](Piwik/Log/LoggerInterface.md) &mdash; *Class in namespace* [`Piwik\Log`](Piwik/Log)- [`loadAllPluginsAndGetTheirInfo()`](Piwik/Plugin/Manager.md#loadallpluginsandgettheirinfo) &mdash; *Method in class* [`Manager`](Piwik/Plugin/Manager.md)
-- [`LocationProvider`](Piwik/Plugins/UserCountry/LocationProvider.md) &mdash; *Class in namespace* `Piwik\Plugins\UserCountry`- [`LogTable`](Piwik/Tracker/LogTable.md) &mdash; *Class in namespace* `Piwik\Tracker`
+- [`Lock`](Piwik/Plugins/QueuedTracking/Queue/Lock.md) &mdash; *Class in namespace* `Piwik\Plugins\QueuedTracking\Queue`- [`LocationProvider`](Piwik/Plugins/UserCountry/LocationProvider.md) &mdash; *Class in namespace* `Piwik\Plugins\UserCountry`- [`LogTable`](Piwik/Tracker/LogTable.md) &mdash; *Class in namespace* `Piwik\Tracker`
 ## M
 
 - [`make()`](Piwik/ArchiveProcessor/Record.md#make) &mdash; *Method in class* [`Record`](Piwik/ArchiveProcessor/Record.md)
@@ -1553,7 +1557,7 @@ Index
 - [`setDefaultViewDataTable()`](Piwik/Report/ReportWidgetConfig.md#setdefaultviewdatatable) &mdash; *Method in class* [`ReportWidgetConfig`](Piwik/Report/ReportWidgetConfig.md)
 - [`Schedule`](Piwik/Scheduler/Schedule/Schedule.md) &mdash; *Class in namespace* `Piwik\Scheduler\Schedule`- [`setHour()`](Piwik/Scheduler/Schedule/Schedule.md#sethour) &mdash; *Method in class* [`Schedule`](Piwik/Scheduler/Schedule/Schedule.md)
 - [`setTimezone()`](Piwik/Scheduler/Schedule/Schedule.md#settimezone) &mdash; *Method in class* [`Schedule`](Piwik/Scheduler/Schedule/Schedule.md)
-- [`SpecificTime`](Piwik/Scheduler/Schedule/SpecificTime.md) &mdash; *Class in namespace* `Piwik\Scheduler\Schedule`- [`Scheduler`](Piwik/Scheduler/Scheduler.md) &mdash; *Class in namespace* `Piwik\Scheduler`- [`Segment`](Piwik/Segment.md) &mdash; *Class in namespace* `Piwik`- [`SegmentsList`](Piwik/Segment/SegmentsList.md) &mdash; *Class in namespace* [`Piwik\Segment`](Piwik/Segment)- [`SettingsPiwik`](Piwik/SettingsPiwik.md) &mdash; *Class in namespace* `Piwik`- [`SettingsServer`](Piwik/SettingsServer.md) &mdash; *Class in namespace* `Piwik`- [`SystemConfigSetting`](Piwik/Settings/Plugin/SystemConfigSetting.md) &mdash; *Class in namespace* `Piwik\Settings\Plugin`- [`SystemSetting`](Piwik/Settings/Plugin/SystemSetting.md) &mdash; *Class in namespace* `Piwik\Settings\Plugin`- [`Setting`](Piwik/Settings/Setting.md) &mdash; *Class in namespace* `Piwik\Settings`- [`setConfigureCallback()`](Piwik/Settings/Setting.md#setconfigurecallback) &mdash; *Method in class* [`Setting`](Piwik/Settings/Setting.md)
+- [`SpecificTime`](Piwik/Scheduler/Schedule/SpecificTime.md) &mdash; *Class in namespace* `Piwik\Scheduler\Schedule`- [`ScheduledTaskLock`](Piwik/Scheduler/ScheduledTaskLock.md) &mdash; *Class in namespace* `Piwik\Scheduler`- [`Scheduler`](Piwik/Scheduler/Scheduler.md) &mdash; *Class in namespace* `Piwik\Scheduler`- [`Segment`](Piwik/Segment.md) &mdash; *Class in namespace* `Piwik`- [`SegmentsList`](Piwik/Segment/SegmentsList.md) &mdash; *Class in namespace* [`Piwik\Segment`](Piwik/Segment)- [`SettingsPiwik`](Piwik/SettingsPiwik.md) &mdash; *Class in namespace* `Piwik`- [`SettingsServer`](Piwik/SettingsServer.md) &mdash; *Class in namespace* `Piwik`- [`SystemConfigSetting`](Piwik/Settings/Plugin/SystemConfigSetting.md) &mdash; *Class in namespace* `Piwik\Settings\Plugin`- [`SystemSetting`](Piwik/Settings/Plugin/SystemSetting.md) &mdash; *Class in namespace* `Piwik\Settings\Plugin`- [`Setting`](Piwik/Settings/Setting.md) &mdash; *Class in namespace* `Piwik\Settings`- [`setConfigureCallback()`](Piwik/Settings/Setting.md#setconfigurecallback) &mdash; *Method in class* [`Setting`](Piwik/Settings/Setting.md)
 - [`setDefaultValue()`](Piwik/Settings/Setting.md#setdefaultvalue) &mdash; *Method in class* [`Setting`](Piwik/Settings/Setting.md)
 - [`setIsWritableByCurrentUser()`](Piwik/Settings/Setting.md#setiswritablebycurrentuser) &mdash; *Method in class* [`Setting`](Piwik/Settings/Setting.md)
 - [`save()`](Piwik/Settings/Setting.md#save) &mdash; *Method in class* [`Setting`](Piwik/Settings/Setting.md)
@@ -1666,6 +1670,7 @@ Index
 - [`Updater`](Piwik/Columns/Updater.md) &mdash; *Class in namespace* `Piwik\Columns`- [`unprefixTable()`](Piwik/Common.md#unprefixtable) &mdash; *Method in class* [`Common`](Piwik/Common.md)
 - [`unsanitizeInputValue()`](Piwik/Common.md#unsanitizeinputvalue) &mdash; *Method in class* [`Common`](Piwik/Common.md)
 - [`unsanitizeInputValues()`](Piwik/Common.md#unsanitizeinputvalues) &mdash; *Method in class* [`Common`](Piwik/Common.md)
+- [`unlock()`](Piwik/Concurrency/Lock.md#unlock) &mdash; *Method in class* [`Lock`](Piwik/Concurrency/Lock.md)
 - [`unlockAllTables()`](Piwik/Db.md#unlockalltables) &mdash; *Method in class* [`Db`](Piwik/Db.md)
 - [`UnexpectedWebsiteFoundException`](Piwik/Exception/UnexpectedWebsiteFoundException.md) &mdash; *Class in namespace* `Piwik\Exception`- [`unlinkRecursive()`](Piwik/Filesystem.md#unlinkrecursive) &mdash; *Method in class* [`Filesystem`](Piwik/Filesystem.md)
 - [`uninstall()`](Piwik/Plugin.md#uninstall) &mdash; *Method in class* [`Plugin`](Piwik/Plugin.md)

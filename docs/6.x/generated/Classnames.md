@@ -25,6 +25,8 @@
 ## Columns\MetricsList
 ## Columns\Updater
 ## Common
+## Concurrency\Lock
+## Concurrency\LockFactory
 ## Config
 ## Container\Container
 ## Container\StaticContainer
@@ -228,6 +230,7 @@
 ## Plugins\PagePerformance\Columns\Metrics\AverageTimeOnLoad
 ## Plugins\PagePerformance\Columns\Metrics\AverageTimeServer
 ## Plugins\PagePerformance\Columns\Metrics\AverageTimeTransfer
+## Plugins\QueuedTracking\Queue\Lock
 ## Plugins\Referrers\Columns\Metrics\VisitorsFromReferrerPercent
 ## Plugins\TagManager\MenuTagManager
 ## Plugins\TagManager\Template\BaseTemplate
@@ -250,6 +253,7 @@
 ## Scheduler\Schedule\Schedule
 ## Scheduler\Schedule\SpecificTime
 ## Scheduler\Schedule\Weekly
+## Scheduler\ScheduledTaskLock
 ## Scheduler\Scheduler
 ## Scheduler\Task
 ## Segment
