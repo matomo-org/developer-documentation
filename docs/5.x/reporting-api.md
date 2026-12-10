@@ -59,7 +59,7 @@ _referrerName==Google,referrerName==Bing;country==IN_
 *   **format**; defines the format of the output.
 
     *   xml
-    *   json (if you want to do [cross domain request in ajax](https://bob.pythonmac.org/archives/2005/12/05/remote-json-jsonp/) and get json data, you can wrap the json data around a function call by using the **jsoncallback** parameter)
+    *   json (if you want to do [cross domain request in ajax](https://bob.pythonmac.org/archives/2005/12/05/remote-json-jsonp/) and get json data, you can wrap the json data around a function call by using the **jsoncallback** parameter, or its alias **callback**, which takes precedence when both are set. The function name may only contain letters, digits, `_` and `.`, otherwise the json data is returned unwrapped)
     *   csv (comma-separated values)
     *   tsv (tab-separated values, similar to CSV but loads properly in Excel)
     *   html
@@ -96,6 +96,12 @@ Here is an overview of the parameters you can add to any API request, where appl
 
 *   **show_dimensions**; some reports contain different dimensions on each level. When such a report is requested flat, all dimensions will be combined into the label column. If you need each dimension as a separate column, you can send `show_dimensions=1` with the request to achieve that. This parameter has no effect if the report is not requested flat, or when the same dimension is used across all report levels. (Available as of Matomo 5.4.0)
 
+*   **keep_flattened_dimension_columns**; when a report is requested with `flat=1&show_dimensions=1`, one column is added per dimension. Those column names only exist after flattening, so they cannot be listed in a `showColumns` allowlist and would be dropped. Set `keep_flattened_dimension_columns=1` to re-add them after flattening. Defaults to `0`, so `showColumns` on its own behaves as before. (Available as of Matomo 5.14.0)
+
+*   **include_aggregate_rows**; only applies when a report is requested with `flat=1`. By default, a flattened report only contains the rows of the deepest level (rows without a subtable). Set `include_aggregate_rows=1` to also keep the parent rows, which hold the aggregated values of their subtable. Each row then gets an `is_aggregate` metadata: `1` for a parent row, `0` for a row of the deepest level. Defaults to `0`.
+
+*   **totals**; defaults to `1`: the totals of the report are calculated, eg. they are returned as `reportTotal` by `API.getProcessedReport`. Set `totals=0` to skip calculating them.
+
 *   **label**; this parameter can be used to search only for the row matching a given label. When specified, the report data will be filtered and return only the row where the row label matches the specified parameter. For example, you can set &label=Nice%20Keyword to keep only the row with a label "Nice Keyword".
 There are also generic filters you can choose to apply on all APIs that return web analytics reports. For example, there is a filter for sorting by column, define start and number of rows to return, a filter to only return rows matching a given string,
 
@@ -104,6 +110,12 @@ There are also generic filters you can choose to apply on all APIs that return w
     Note: If you want to pivot against a dimension that is not the dimension of a report's subtable, you must set the **pivot_by_filter_enable_fetch_by_segment** INI config variable to 1. Using segments will allow you to pivot by any dimension, but currently, it will be slow.
 *   **pivotByColumn**; specifies which column should be displayed in a pivoted report. Should be used with **pivotBy** and set to a column name, for example, **nb_visits**.
 *   **pivotByColumnLimit**; The maximum number of columns that should be displayed in a pivot table. All other columns are aggregated into an 'Others' column.
+
+*   **compare**; set `compare=1` to compare the report with the same report for other segments and/or other periods, given in **compareSegments**, **comparePeriods** and **compareDates**. Each row of the report then contains a `comparisons` table with one row per comparison series: the report's own `segment`, `period` and `date` come first, then every combination of the compared periods and segments (for each period, every segment). Each comparison row has the metadata `compareSegment`, `compareSegmentPretty`, `comparePeriod`, `compareDate`, `comparePeriodPretty` and `compareSeriesPretty`. Without `compare=1`, the compare parameters below are ignored.
+*   **compareSegments**; an array of segment definitions to compare with the request's `segment`, eg. `compareSegments[]=browserCode==FF&compareSegments[]=deviceType==smartphone`. An empty value compares with all visits. By default, up to 5 segments can be compared in addition to the request's `segment` (INI config setting `[General] data_comparison_segment_limit`).
+*   **comparePeriods** and **compareDates**; arrays of periods and dates to compare with the request's `period` and `date`, eg. `comparePeriods[]=month&compareDates[]=2024-01-01`. Both arrays must have the same number of entries, the n-th period is used with the n-th date. If the request is for multiple periods (eg. `date=last7`), the compared periods must be multiple periods too, and if it is for a single period, so must they be. By default, up to 5 periods can be compared in addition to the request's period (INI config setting `[General] data_comparison_period_limit`). When periods are compared, the comparison rows of every period but the first get, for each column, a `{column}_change` column (the change from the first period, in percent) and a `{column}_change_from` column (the change the other way round).
+*   **invert_compare_change_compute**; only when comparing exactly two periods. If set to `1`, the `_change` and `_change_from` columns are added to the comparison rows of the first period (compared with the second period) instead of those of the second period. Defaults to `0`.
+*   **comparisonIdSubtables**; required when comparing a subtable (a request with **idSubtable**): a JSON encoded array with the idSubtable to use for each comparison series, in the order of the series (see **compare**), eg. `comparisonIdSubtables=[12,15,-1]`. Use `-1` for a series that has no subtable for this row.
 
 *   **filter\_offset**; defines the offset of the starting row being returned
 *   **filter\_truncate**; if set, will truncate the table after $filter\_truncate rows. The last row will be named 'Others' (localized in the requested language) and the columns will be an aggregate of statistics of all truncated rows.
@@ -115,6 +127,9 @@ There are also generic filters you can choose to apply on all APIs that return w
 *   **filter\_excludelowpop\_value**; defines the minimum value for the **filter_excludelowpop** column
 *   **hideColumns**; a comma separated list of columns. If set, removes those columns from the result. This can be used to reduce the amount of data transferred.
 *   **showColumns**; a comma separated list of columns. If set, removes all columns in the result that are not found in this list. This can be used to reduce the amount of data transferred.
+*   **hideColumnsRecursively**; if set to 1, the columns listed in **hideColumns** are also removed from the arrays nested in a row (eg. from each entry of `actionDetails` in `Live.getLastVisitsDetails`). Defaults to 1 for the reports of the Live plugin (eg. `Live.getLastVisitsDetails`) and to 0 otherwise.
+*   **showRawMetrics**; when neither **hideColumns** nor **showColumns** is set, the temporary columns that are only needed to calculate processed metrics are removed from the result. Set `showRawMetrics=1` to keep them. Defaults to 0.
+*   **hideIdSubDatable**; if set to 1, the `idsubdatatable` of each row is not included in the output. Defaults to 0.
 *   **convertToUnicode**; this parameter only applies when the **format** is csv or tsv. By default (when set to 1), the output is sent in UTF-16LE encoding. If set to 0, then the output will be sent encoded in UTF-8.
 
 *   **filter\_column\_recursive**; defines the column to be searched for when recursively searching for a pattern _filter\_pattern\_recursive_

@@ -68,24 +68,26 @@ This is the list of filters in the order in which they are applied:
 
 1. **Flattener**: Merges an entire `DataTable` hierarchy into one `DataTable`, adding rows of subtables to their parent rows.
     - `flat`: set to `1` to apply the filter
-2. **[Pattern](/api-reference/Piwik/DataTable/Filter/Pattern)**: Removes rows of a `DataTable` that do not match a regex pattern.
-    - `filter_pattern`: [regular expression](https://www.phpliveregex.com) (the filter is applied if set)
-    - `filter_column`: column to apply the regex pattern to (`label` column by default)
-3. **[PatternRecursive](/api-reference/Piwik/DataTable/Filter/PatternRecursive)**: Removes rows of a `DataTable` for which the row and all subtables of the row do not match a regex pattern.
-    - `filter_pattern_recursive`: [regular expression](https://www.phpliveregex.com) (the filter is applied if set)
-    - `filter_column_recursive`: column to apply the regex pattern to (`label` column by default)
-4. **[ExcludeLowPopulation](/api-reference/Piwik/DataTable/Filter/ExcludeLowPopulation)**: Removes all rows that contain a specific column whose value is lower than a minimum threshold value.
-    - `filter_excludelowpop`: column to filter (the filter is applied if set)
-    - `filter_excludelowpop_value`: minimum threshold value (defaults to `0`)
-5. **[AddColumnsProcessedMetrics](/api-reference/Piwik/DataTable/Filter/AddColumnsProcessedMetrics)**: Adds some universal processed metrics to each row of the report.
-    - `filter_add_columns_when_show_all_columns`: set to `1` to apply the filter
-6. **[AddColumnsProcessedMetricsGoal](/api-reference/Piwik/DataTable/Filter/AddColumnsProcessedMetricsGoal)**: Adds processed metrics to each row for each goal of a site.
+    - `include_aggregate_rows`: set to `1` to keep the parent rows as well, each row gets an `is_aggregate` metadata (`1` for parent rows, `0` otherwise)
+    - `show_dimensions`: set to `1` to add one column per dimension when the report has different dimensions on its levels
+2. **[AddColumnsProcessedMetrics](/api-reference/Piwik/DataTable/Filter/AddColumnsProcessedMetrics)**: Adds some universal processed metrics to each row of the report.
+    - `filter_add_columns_when_show_all_columns`: the filter is applied if set. If set to `1`, rows without visits and actions are removed as well, if set to `0` they are kept
+3. **[AddColumnsProcessedMetricsGoal](/api-reference/Piwik/DataTable/Filter/AddColumnsProcessedMetricsGoal)**: Adds processed metrics to each row for each goal of a site.
     - `filter_update_columns_when_show_all_goals`: set to `1` to apply the filter
     - `idGoal`: ID of a goal or one of these special values:
         - `AddColumnsProcessedMetricsGoal::GOALS_OVERVIEW` (default): adds metrics for the goals overview and not individual goals
         - `AddColumnsProcessedMetricsGoal::GOALS_MINIMAL_REPORT`: add just one metric: `revenue_per_visit` (no per-goal metrics will be added)
         - `AddColumnsProcessedMetricsGoal::GOALS_FULL_TABLE`: displays per-goal metrics for every goal of the site including the ecommerce goal
     - `filter_show_goal_columns_process_goals`: Includes process goals using goal identifiers. Metrics are exported to additional columns for the specified goals and in the respective order listed.
+4. **[Pattern](/api-reference/Piwik/DataTable/Filter/Pattern)**: Removes rows of a `DataTable` that do not match a regex pattern.
+    - `filter_pattern`: [regular expression](https://www.phpliveregex.com) (the filter is applied if set)
+    - `filter_column`: column to apply the regex pattern to (`label` column by default)
+5. **[PatternRecursive](/api-reference/Piwik/DataTable/Filter/PatternRecursive)**: Removes rows of a `DataTable` for which the row and all subtables of the row do not match a regex pattern.
+    - `filter_pattern_recursive`: [regular expression](https://www.phpliveregex.com) (the filter is applied if set)
+    - `filter_column_recursive`: column to apply the regex pattern to (`label` column by default)
+6. **[ExcludeLowPopulation](/api-reference/Piwik/DataTable/Filter/ExcludeLowPopulation)**: Removes all rows that contain a specific column whose value is lower than a minimum threshold value.
+    - `filter_excludelowpop`: column to filter (the filter is applied if set)
+    - `filter_excludelowpop_value`: minimum threshold value (defaults to `0`)
 7. **[Sort](/api-reference/Piwik/DataTable/Filter/Sort)**: Sorts the rows.
     - `filter_sort_column`: column to sort (the filter is applied if set)
     - `filter_sort_order`: `'desc'` or `'asc'`
@@ -95,12 +97,21 @@ This is the list of filters in the order in which they are applied:
     - `filter_limit`: size of the range (the filter is applied if set)
     - `filter_offset`: starting row index of the range
     - `keep_summary_row`: if set to `1`, the summary row is kept in the report
-10. **SafeDecodeLabel**: Urldecodes and then sanitizes `label` column values. This filter is always applied.
-11. **Queued Filters**: All of a `DataTable`'s queued filters are applied at this point.
+10. **Data comparison**: Adds to each row a `comparisons` table with the row's values for other segments and/or periods (see the [Reporting API reference](/api-reference/reporting-api)).
+    - `compare`: set to `1` to apply the comparison
+    - `compareSegments`: array of segments to compare with the request's `segment`
+    - `comparePeriods` and `compareDates`: arrays of periods and dates (same number of entries) to compare with the request's `period` and `date`
+    - `invert_compare_change_compute`: when comparing two periods, set to `1` to add the `_change` columns to the first period's comparison rows instead of the second's
+    - `comparisonIdSubtables`: JSON array of the idSubtable to use for each comparison series, required when `idSubtable` is set
+11. **SafeDecodeLabel**: Urldecodes and then sanitizes `label` column values. This filter is always applied.
+12. **Queued Filters**: All of a `DataTable`'s queued filters are applied at this point.
     - `disable_queued_filters`: if set to `1`, queued filters will not be applied
-12. **[ColumnDelete](/api-reference/Piwik/DataTable/Filter/ColumnDelete)**: Removes columns based on an exclusion or inclusion list.
+13. **[ColumnDelete](/api-reference/Piwik/DataTable/Filter/ColumnDelete)**: Removes columns based on an exclusion or inclusion list.
     - `hideColumns` or `showColumns`: comma separated list of column names to hide or keep (the filter is applied if one is set)
-13. **LabelFilter**: This filter will remove all rows except the one (or ones) specified by the `label` query parameter. Only applied if the `label` query parameter is set.
+    - `hideColumnsRecursively`: if set to `1`, `hideColumns` also removes the columns from arrays nested in a row (defaults to `1` for the reports of the Live plugin, `0` otherwise)
+    - `keep_flattened_dimension_columns`: if set to `1`, the dimension columns added by `flat=1&show_dimensions=1` are kept even if `showColumns` does not list them
+    - `showRawMetrics`: if neither `hideColumns` nor `showColumns` is set, the temporary metrics used to calculate processed metrics are removed unless `showRawMetrics` is set to `1`
+14. **LabelFilter**: This filter will remove all rows except the one (or ones) specified by the `label` query parameter. Only applied if the `label` query parameter is set.
     - `label`: can be a single value or a path to a row in a subtable. To descend into subtables, the value should contain the `>` character, for example, `urldir>urlsubdir>index`. Can also be an array of values, for example, `label[]=arg1&label[]=arg2`.
 
 ### Other special query parameters
@@ -109,6 +120,7 @@ There are some other special query parameters that affect the way reports are pr
 
 - `disable_generic_filters`: If set to `1`, the filters numbered 2 - 9 above will not be applied. Defaults to `0` so if this parameter is absent, the filters will be applied.
 - `format`: Determines the [output format](#output-formats) of the return value. This affects all return values regardless of whether it is a report or a scalar value.
+- `totals`: Defaults to `1`, so the report totals are calculated (before the filters above are applied) and stored in the `totals` metadata of the report. Set to `0` to skip calculating them.
 
 ## Output formats
 
@@ -119,7 +131,6 @@ The output of a Reporting API request is a serialized string of the API method's
 - **[csv](https://demo.matomo.org/index.php?module=API&method=UserCountry.getCity&format=csv&idSite=62&period=day&date=yesterday&expanded=1)**
 - **[tsv](https://demo.matomo.org/index.php?module=API&method=UserCountry.getCity&format=tsv&idSite=62&period=day&date=yesterday&expanded=1)** _(Excel)_
 - **[html](https://demo.matomo.org/index.php?module=API&method=UserCountry.getCity&format=html&idSite=62&period=day&date=yesterday&expanded=1)** _(simple HTML representation, does not use [report visualizations](/guides/visualizing-report-data))_
-- **[php](https://demo.matomo.org/index.php?module=API&method=UserCountry.getCity&format=php&idSite=62&period=day&date=yesterday&expanded=1)** _(serialized PHP array)_
 
 There is a special output format value, **original**, that can be used when requesting data from within Matomo using [`Piwik\API\Request`](/api-reference/Piwik/API/Request). This format will force the result to be returned as unprocessed and unserialized data. It should only be used when calling the API within Matomo in PHP.
 
