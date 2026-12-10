@@ -21,7 +21,7 @@ Did you know? You can [extend the database](/guides/extending-database) with a p
 
 <a href="/img/6.x/matomo-entity-diagram.png"><img src="/img/matomo-entity-diagram.png" alt="Matomo database entity diagram"/></a>
 
-**Note:** This entity diagram shows the schema of a clean installation of Matomo 6.1.0-b2 with the plugins that are enabled by default. Tables and columns added by other plugins (for example the premium features described below) are not included, and the archive tables are shown once as `archive_numeric_{year}_{month}` and `archive_blob_{year}_{month}`. Column types are shown abbreviated, without attributes such as `UNSIGNED`. Click the image to view it in full size.
+**Note:** This entity diagram shows the schema of a clean installation of Matomo 6.1.0-b3 with the plugins that are enabled by default. Tables and columns added by other plugins (for example the premium features described below) are not included, and the archive tables are shown once as `archive_numeric_{year}_{month}` and `archive_blob_{year}_{month}`. Column types are shown abbreviated, without attributes such as `UNSIGNED`. Click the image to view it in full size.
 
 All table names on this page are shown without the table prefix configured in `config/config.ini.php` (`tables_prefix`, which the installer suggests as `matomo_`). The authoritative definitions of core tables live in [core/Db/Schema/Mysql.php](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Db/Schema/Mysql.php); most columns of the `log_*` tables are added by [dimensions](/guides/dimensions), so the exact set of columns depends on which plugins are activated.
 
@@ -95,7 +95,7 @@ Each visit contains the following information:
 - `campaign_placement`: the campaign placement (requires the [MarketingCampaignsReporting plugin](https://plugins.matomo.org/MarketingCampaignsReporting))
 - `config_id`: a hash of all the visit's configuration options, including the OS, browser name, browser version, browser language, IP address and  all browser plugin information
 - `profilable`: either 0 or 1. If no visitorId or userId was used, then the value is `0`. This means no profile can be created for this specific visitor meaning visitor profile would in most cases only show one visit, features like new/returning visit won't work for this visitor etc.
-- `consent`: `1` if the visitor gave consent during this visit, `NULL` if unknown. A refusal is not recorded, so `NULL` does not mean consent was refused. In Matomo 6.1.0-b2 the column and the `consentState` segment exist, but the tracker does not set the column yet. In later 6.x versions it is set to `1` only when consent-aware analytics is enabled for the website (and cookieless tracking is not forced) and a request of the visit reports consent (`consent=1`, which the JavaScript tracker sends after `setConsentGiven()` or `rememberConsentGiven()`). See [Hybrid Tracking](/guides/tracking-consent-hybrid).
+- `consent`: `1` if the visitor gave consent during this visit, `NULL` if unknown. A refusal is not recorded, so `NULL` does not mean consent was refused. It is set to `1` only when consent-aware analytics is enabled for the website (and cookieless tracking is not forced) and a request of the visit reports consent (`consent=1`, which the JavaScript tracker sends after `setConsentGiven()` or `rememberConsentGiven()`). Once set, it is kept for the rest of the visit. If a compliance policy restricts what is tracked without consent and consent is reported after the visitor has left the page the visit started on, a new visit is started instead. (In Matomo 6.1.0-b2 the column and the `consentState` segment existed, but the tracker did not set the column yet.) See [Hybrid Tracking](/guides/tracking-consent-hybrid).
 - `ai_agent_name`: the ID of the AI agent that made this visit on behalf of a user (eg, `ChatGPT` or `NovaAct`), or `NULL` if no AI agent was detected. A change of AI agent starts a new visit. Set by the [AIAgents](https://github.com/matomo-org/matomo/tree/6.x-dev/plugins/AIAgents) plugin.
 - `config_os`: a short string identifiying the operating system used to make this visit. See [Device Detector](https://github.com/matomo-org/device-detector) for more info
 - `config_os_version`: a string identifying the version of the operating system used to make this visit
@@ -357,7 +357,7 @@ An ecommerce item is an item that was sold in an ecommerce order or abandoned in
 
 Ecommerce items are stored in the `log_conversion_item` table and consist of the following information:
 
-- `server_time`: <!-- TODO: time of visit action? or time ecommerce item was added? -->
+- `server_time`: the datetime of the ecommerce order or abandoned cart this item belongs to, in the UTC timezone (copied from `log_conversion.server_time`)
 - `idorder`: the ID of the order that this ecommerce item is a part of
 - `idaction_sku`: the ID of the action type entity that contains the item's SKU
 - `idaction_name`: the ID of the action type entity that contains the ecommerce item's name
@@ -980,7 +980,7 @@ It doesn't mean the user watched the full 15s/30s segment, but at least 1s withi
 - `segment_30`: `1` if at least 1 second within this segment from 15s-30s was watched or listened to. `0` otherwise.
 - `segment_45`: `1` if at least 1 second within this segment from 30s-45s was watched or listened to. `0` otherwise.
 - `segment_...`: 
-- `segment_7170`: `1` if at least 1 second within this segment from 7140s-7200s was watched or listened to. `0` otherwise.
+- `segment_7170`: `1` if at least 1 second within this segment from 7140s-7170s was watched or listened to. `0` otherwise.
 - `segment_7200`: `1` if at least 1 second within this segment from 7170s-7200s was watched or listened to. `0` otherwise.
 
 

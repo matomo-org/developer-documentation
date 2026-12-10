@@ -26,6 +26,7 @@
 ## Columns\Updater
 ## Common
 ## Config
+## Container\Container
 ## Container\StaticContainer
 ## DI
 ## DataAccess\ArchivingDbAdapter

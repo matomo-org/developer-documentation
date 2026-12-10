@@ -21,7 +21,7 @@ Did you know? You can [extend the database](/guides/extending-database) with a p
 
 <a href="/img/5.x/matomo-entity-diagram.png"><img src="/img/matomo-entity-diagram.png" alt="Matomo database entity diagram"/></a>
 
-**Note:** This entity diagram shows the schema of a clean installation of Matomo 5.14 (5.x-dev) with the plugins that are enabled by default. Tables and columns added by other plugins (for example the premium features described below) are not included, and the archive tables are shown once as `archive_numeric_{year}_{month}` and `archive_blob_{year}_{month}`. Column types are shown abbreviated, without attributes such as `UNSIGNED`. Click the image to view it in full size.
+**Note:** This entity diagram shows the schema of a clean installation of Matomo 5.14.5-alpha with the plugins that are enabled by default. Tables and columns added by other plugins (for example the premium features described below) are not included, and the archive tables are shown once as `archive_numeric_{year}_{month}` and `archive_blob_{year}_{month}`. Column types are shown abbreviated, without attributes such as `UNSIGNED`. Click the image to view it in full size.
 
 All table names on this page are shown without the table prefix configured in `config/config.ini.php` (`tables_prefix`, which the installer suggests as `matomo_`). The authoritative definitions of core tables live in [core/Db/Schema/Mysql.php](https://github.com/matomo-org/matomo/blob/5.x-dev/core/Db/Schema/Mysql.php); most columns of the `log_*` tables are added by [dimensions](/guides/dimensions), so the exact set of columns depends on which plugins are activated.
 
@@ -332,7 +332,7 @@ An ecommerce item is an item that was sold in an ecommerce order or abandoned in
 
 Ecommerce items are stored in the `log_conversion_item` table and consist of the following information:
 
-- `server_time`: <!-- TODO: time of visit action? or time ecommerce item was added? -->
+- `server_time`: the datetime of the ecommerce order or abandoned cart this item belongs to, in the UTC timezone (copied from `log_conversion.server_time`)
 - `idorder`: the ID of the order that this ecommerce item is a part of
 - `idaction_sku`: the ID of the action type entity that contains the item's SKU
 - `idaction_name`: the ID of the action type entity that contains the ecommerce item's name
@@ -923,7 +923,7 @@ It doesn't mean the user watched the full 15s/30s segment, but at least 1s withi
 - `segment_30`: `1` if at least 1 second within this segment from 15s-30s was watched or listened to. `0` otherwise.
 - `segment_45`: `1` if at least 1 second within this segment from 30s-45s was watched or listened to. `0` otherwise.
 - `segment_...`: 
-- `segment_7170`: `1` if at least 1 second within this segment from 7140s-7200s was watched or listened to. `0` otherwise.
+- `segment_7170`: `1` if at least 1 second within this segment from 7140s-7170s was watched or listened to. `0` otherwise.
 - `segment_7200`: `1` if at least 1 second within this segment from 7170s-7200s was watched or listened to. `0` otherwise.
 
 

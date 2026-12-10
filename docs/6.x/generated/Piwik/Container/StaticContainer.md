@@ -6,7 +6,8 @@ StaticContainer
 Static access to the DI container.
 
 Prefer constructor injection where core creates the class through the container (controllers, API classes,
-Tasks, RecordBuilders).
+Tasks, RecordBuilders). For the other container methods, get the [Container](/api-reference/Piwik/Container/Container) itself with
+`StaticContainer::get(Container::class)`.
 
 Methods
 -------
@@ -19,7 +20,9 @@ The class defines the following methods:
 <a name="get" id="get"></a>
 ### `get()`
 
-Returns the container entry registered under the given name, such as a class or interface name.
+Returns the container entry registered under the given name, such as a class or interface name. See
+[Container::get()](/api-reference/Piwik/Container/Container#get), including the exceptions it throws; this method also throws an exception if the
+container has not been created yet.
 
 #### Signature
 

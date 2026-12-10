@@ -3,4 +3,4 @@
 DependencyException
 ===================
 
-Thrown when a container entry exists but cannot be created, e.g.
+Thrown when a container entry, or the class or interface of that name, cannot be resolved, e.g.
