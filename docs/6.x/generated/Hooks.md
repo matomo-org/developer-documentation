@@ -4714,7 +4714,7 @@ Usages:
 
 ### Template.beforeGoalListActionsBody
 
-*Defined in [Piwik/Plugins/Goals/Controller](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Goals/Controller.php) in line [165](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Goals/Controller.php#L165)*
+*Defined in [Piwik/Plugins/Goals/Controller](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Goals/Controller.php) in line [166](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Goals/Controller.php#L166)*
 
 
 
@@ -4724,7 +4724,7 @@ Callback Signature:
 
 ### Template.beforeGoalListActionsHead
 
-*Defined in [Piwik/Plugins/Goals/Controller](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Goals/Controller.php) in line [174](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Goals/Controller.php#L174)*
+*Defined in [Piwik/Plugins/Goals/Controller](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Goals/Controller.php) in line [175](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Goals/Controller.php#L175)*
 
 
 
@@ -4734,7 +4734,7 @@ Callback Signature:
 
 ### Template.endGoalEditTable
 
-*Defined in [Piwik/Plugins/Goals/Controller](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Goals/Controller.php) in line [180](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Goals/Controller.php#L180)*
+*Defined in [Piwik/Plugins/Goals/Controller](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Goals/Controller.php) in line [181](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/Goals/Controller.php#L181)*
 
 
 
