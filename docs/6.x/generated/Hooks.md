@@ -3986,7 +3986,7 @@ Usages:
 
 ### ScheduledTasks.execute
 
-*Defined in [Piwik/Scheduler/Scheduler](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Scheduler/Scheduler.php) in line [351](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Scheduler/Scheduler.php#L351)*
+*Defined in [Piwik/Scheduler/Scheduler](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Scheduler/Scheduler.php) in line [353](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Scheduler/Scheduler.php#L353)*
 
 Triggered directly before a scheduled task is executed
 
@@ -4002,7 +4002,7 @@ Usages:
 
 ### ScheduledTasks.execute.end
 
-*Defined in [Piwik/Scheduler/Scheduler](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Scheduler/Scheduler.php) in line [380](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Scheduler/Scheduler.php#L380)*
+*Defined in [Piwik/Scheduler/Scheduler](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Scheduler/Scheduler.php) in line [382](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Scheduler/Scheduler.php#L382)*
 
 Triggered after a scheduled task is successfully executed. You can use the event to execute for example another task whenever a specific task is executed or to clean up
 certain resources.
@@ -4019,7 +4019,7 @@ Usages:
 
 ### ScheduledTasks.shouldExecuteTask
 
-*Defined in [Piwik/Scheduler/Scheduler](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Scheduler/Scheduler.php) in line [170](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Scheduler/Scheduler.php#L170)*
+*Defined in [Piwik/Scheduler/Scheduler](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Scheduler/Scheduler.php) in line [172](https://github.com/matomo-org/matomo/blob/6.x-dev/core/Scheduler/Scheduler.php#L172)*
 
 Triggered before a task is executed. A plugin can listen to it and modify whether a specific task should be executed or not. This way
 you can force certain tasks to be executed more often or for example to be never executed.
