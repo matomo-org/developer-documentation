@@ -4224,7 +4224,7 @@ Callback Signature:
 
 ### SitesManager.addSite.end
 
-*Defined in [Piwik/Plugins/SitesManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/API.php) in line [934](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/API.php#L934)*
+*Defined in [Piwik/Plugins/SitesManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/API.php) in line [938](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/API.php#L938)*
 
 Triggered after a site has been added.
 
@@ -4240,7 +4240,7 @@ Usages:
 
 ### SitesManager.deleteSite.end
 
-*Defined in [Piwik/Plugins/SitesManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/API.php) in line [1077](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/API.php#L1077)*
+*Defined in [Piwik/Plugins/SitesManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/API.php) in line [1081](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/API.php#L1081)*
 
 Triggered after a site has been deleted. Plugins can use this event to remove site specific values or settings, such as removing all
 goals that belong to a specific website. If you store any data related to a website you
@@ -4258,7 +4258,7 @@ Usages:
 
 ### SitesManager.getImageTrackingCode
 
-*Defined in [Piwik/Plugins/SitesManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/API.php) in line [260](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/API.php#L260)*
+*Defined in [Piwik/Plugins/SitesManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/API.php) in line [264](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/API.php#L264)*
 
 Triggered when generating image link tracking code server side. Plugins can use
 this event to customise the image tracking code that is displayed to the
@@ -4280,7 +4280,7 @@ Callback Signature:
 
 ### SitesManager.getMessagesToWarnOnSiteRemoval
 
-*Defined in [Piwik/Plugins/SitesManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/API.php) in line [553](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/API.php#L553)*
+*Defined in [Piwik/Plugins/SitesManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/API.php) in line [557](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/SitesManager/API.php#L557)*
 
 Triggered before a modal to delete a measurable is displayed A plugin can listen to it and add additional information to be displayed in the measurable delete modal body
 
