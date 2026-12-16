@@ -134,7 +134,7 @@ The class defines the following methods:
 #### Signature
 
 
-- *Returns:*  `int`|`string` &mdash;
+- *Returns:*  `int`|`string`|`null` &mdash;
     
 
 <a name="getmaxrowsintable" id="getmaxrowsintable"></a>
