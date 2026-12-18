@@ -3124,7 +3124,7 @@ Usages:
 
 ### PluginManager.pluginActivated
 
-*Defined in [Piwik/Plugins/TagManager/tests/Integration/Context/](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/tests/Integration/Context/WebContextTest.php) in line [144](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/tests/Integration/Context/WebContextTest.php#L144)*
+*Defined in [Piwik/Plugins/TagManager/tests/Integration/Context/](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/tests/Integration/Context/WebContextTest.php) in line [150](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/tests/Integration/Context/WebContextTest.php#L150)*
 
 
 
@@ -4513,7 +4513,7 @@ Callback Signature:
 
 ### TagManager.deleteContainer.end
 
-*Defined in [Piwik/Plugins/TagManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php) in line [1339](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php#L1339)*
+*Defined in [Piwik/Plugins/TagManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php) in line [1348](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php#L1348)*
 
 
 
@@ -4523,7 +4523,7 @@ Callback Signature:
 
 ### TagManager.deleteContainerTag.end
 
-*Defined in [Piwik/Plugins/TagManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php) in line [634](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php#L634)*
+*Defined in [Piwik/Plugins/TagManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php) in line [643](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php#L643)*
 
 
 
@@ -4533,7 +4533,7 @@ Callback Signature:
 
 ### TagManager.deleteContainerTrigger.end
 
-*Defined in [Piwik/Plugins/TagManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php) in line [859](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php#L859)*
+*Defined in [Piwik/Plugins/TagManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php) in line [868](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php#L868)*
 
 
 
@@ -4543,7 +4543,7 @@ Callback Signature:
 
 ### TagManager.deleteContainerVariable.end
 
-*Defined in [Piwik/Plugins/TagManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php) in line [1068](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php#L1068)*
+*Defined in [Piwik/Plugins/TagManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php) in line [1077](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php#L1077)*
 
 
 
@@ -4553,7 +4553,7 @@ Callback Signature:
 
 ### TagManager.deleteContainerVersion.end
 
-*Defined in [Piwik/Plugins/TagManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php) in line [1288](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php#L1288)*
+*Defined in [Piwik/Plugins/TagManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php) in line [1297](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php#L1297)*
 
 
 
@@ -4626,7 +4626,7 @@ Callback Signature:
 
 ### TagManager.pauseContainerTag.end
 
-*Defined in [Piwik/Plugins/TagManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php) in line [665](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php#L665)*
+*Defined in [Piwik/Plugins/TagManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php) in line [674](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php#L674)*
 
 
 
@@ -4650,7 +4650,7 @@ Usages:
 
 ### TagManager.resumeContainerTag.end
 
-*Defined in [Piwik/Plugins/TagManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php) in line [700](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php#L700)*
+*Defined in [Piwik/Plugins/TagManager/API](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php) in line [709](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/API.php#L709)*
 
 
 
@@ -5479,7 +5479,7 @@ Usages:
 
 ### UsersManager.deleteUser
 
-*Defined in [Piwik/Plugins/TagManager/tests/Integration/APITest](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/tests/Integration/APITest.php) in line [2111](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/tests/Integration/APITest.php#L2111)*
+*Defined in [Piwik/Plugins/TagManager/tests/Integration/APITest](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/tests/Integration/APITest.php) in line [2314](https://github.com/matomo-org/matomo/blob/6.x-dev/plugins/TagManager/tests/Integration/APITest.php#L2314)*
 
 
 
