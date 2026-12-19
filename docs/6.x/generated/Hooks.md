@@ -1151,7 +1151,7 @@ Callback Signature:
 
 ### CliMulti.supportsAsync
 
-*Defined in [Piwik/CliMulti](https://github.com/matomo-org/matomo/blob/6.x-dev/core/CliMulti.php) in line [399](https://github.com/matomo-org/matomo/blob/6.x-dev/core/CliMulti.php#L399)*
+*Defined in [Piwik/CliMulti](https://github.com/matomo-org/matomo/blob/6.x-dev/core/CliMulti.php) in line [404](https://github.com/matomo-org/matomo/blob/6.x-dev/core/CliMulti.php#L404)*
 
 Triggered to allow plugins to force the usage of async cli multi execution or to disable it. **Example**
 
