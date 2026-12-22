@@ -99,6 +99,37 @@ Read also the **[JavaScript Tracking Client](/guides/tracking-javascript-guide)*
 *   `setIgnoreCampaignAttributionForSources( string | array )` - Set sources whose campaign values in the current URL should be ignored for attribution. Matching campaign parameters are still kept in the tracked URL/request. This method is available as of Matomo 5.12.
 *   `getIgnoreCampaignAttributionForSources()` - Retrieve the sources whose campaign values should be ignored for attribution. This method is available as of Matomo 5.12.
 
+### Custom campaign keys for Marketing Campaigns Reporting
+
+Configure these keys before the first tracking call. Each method accepts one URL parameter name or an array of names. A second call replaces the custom names for that dimension. Use an empty array to clear them. The tracker still recognises built-in campaign keys.
+
+| JavaScript method | Marketing Campaigns Reporting setting |
+| --- | --- |
+| `setCampaignSourceKey` | `campaign_source` |
+| `setCampaignMediumKey` | `campaign_medium` |
+| `setCampaignContentKey` | `campaign_content` |
+| `setCampaignIdKey` | `campaign_id` |
+| `setCampaignGroupKey` | `campaign_group` |
+| `setCampaignPlacementKey` | `campaign_placement` |
+
+For example, a link might use `?origin=newsletter&channel=email`. Configure the tracker to recognise those keys when detecting a campaign or removing campaign data from page and referrer URLs.
+
+```js
+_paq.push(['setCampaignSourceKey', ['origin', 'mtm_source', 'pk_source', 'utm_source']]);
+_paq.push(['setCampaignMediumKey', ['channel', 'mtm_medium', 'pk_medium', 'utm_medium']]);
+_paq.push(['trackPageView']);
+```
+
+The tracker leaves the URL keys unchanged when reporting is allowed. To populate the source and medium columns, enable [Marketing Campaigns Reporting](https://plugins.matomo.org/MarketingCampaignsReporting) and [configure the same keys on the server](https://matomo.org/faq/how-to/faq_120/). The plugin reads the first matching value in its configured order. Include the standard keys you still use because each server setting replaces its defaults.
+
+```ini
+[MarketingCampaignsReporting]
+campaign_source = "origin,mtm_source,pk_source,utm_source"
+campaign_medium = "channel,mtm_medium,pk_medium,utm_medium"
+```
+
+The additional dimensions do not become campaign names or keywords in the attribution cookie. Use `setCampaignNameKey` and `setCampaignKeywordKey` to configure those separately.
+
 ### Ecommerce
 
 Piwik provides [ecommerce analytics](https://matomo.org/docs/ecommerce-analytics/) that let you measure items added to carts, and learn detailed metrics about abandoned carts and purchased orders. [For examples and more information click here](https://matomo.org/docs/ecommerce-analytics/#example-of-tracking-the-ecommerce-order).
