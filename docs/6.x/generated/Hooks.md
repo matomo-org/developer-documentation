@@ -1324,7 +1324,7 @@ Callback Signature:
 
 ### Controller.$module.$action
 
-*Defined in [Piwik/FrontController](https://github.com/matomo-org/matomo/blob/6.x-dev/core/FrontController.php) in line [693](https://github.com/matomo-org/matomo/blob/6.x-dev/core/FrontController.php#L693)*
+*Defined in [Piwik/FrontController](https://github.com/matomo-org/matomo/blob/6.x-dev/core/FrontController.php) in line [694](https://github.com/matomo-org/matomo/blob/6.x-dev/core/FrontController.php#L694)*
 
 Triggered directly before controller actions are dispatched. This event exists for convenience and is triggered directly after the [Request.dispatch](/api-reference/events#requestdispatch)
 event is triggered.
@@ -1340,7 +1340,7 @@ Callback Signature:
 
 ### Controller.$module.$action.end
 
-*Defined in [Piwik/FrontController](https://github.com/matomo-org/matomo/blob/6.x-dev/core/FrontController.php) in line [710](https://github.com/matomo-org/matomo/blob/6.x-dev/core/FrontController.php#L710)*
+*Defined in [Piwik/FrontController](https://github.com/matomo-org/matomo/blob/6.x-dev/core/FrontController.php) in line [711](https://github.com/matomo-org/matomo/blob/6.x-dev/core/FrontController.php#L711)*
 
 Triggered after a controller action is successfully called. This event exists for convenience and is triggered immediately before the [Request.dispatch.end](/api-reference/events#requestdispatchend)
 event is triggered.
@@ -3105,7 +3105,7 @@ Usages:
 
 ### Platform.initialized
 
-*Defined in [Piwik/FrontController](https://github.com/matomo-org/matomo/blob/6.x-dev/core/FrontController.php) in line [486](https://github.com/matomo-org/matomo/blob/6.x-dev/core/FrontController.php#L486)*
+*Defined in [Piwik/FrontController](https://github.com/matomo-org/matomo/blob/6.x-dev/core/FrontController.php) in line [487](https://github.com/matomo-org/matomo/blob/6.x-dev/core/FrontController.php#L487)*
 
 Triggered after the platform is initialized and after the user has been authenticated, but
 before the platform has handled the request. Piwik uses this event to check for updates to Piwik.
@@ -3493,7 +3493,7 @@ Callback Signature:
 
 ### Request.dispatch
 
-*Defined in [Piwik/FrontController](https://github.com/matomo-org/matomo/blob/6.x-dev/core/FrontController.php) in line [671](https://github.com/matomo-org/matomo/blob/6.x-dev/core/FrontController.php#L671)*
+*Defined in [Piwik/FrontController](https://github.com/matomo-org/matomo/blob/6.x-dev/core/FrontController.php) in line [672](https://github.com/matomo-org/matomo/blob/6.x-dev/core/FrontController.php#L672)*
 
 Triggered directly before controller actions are dispatched. This event can be used to modify the parameters passed to one or more controller actions
 and can be used to change the controller action being dispatched to.
@@ -3524,7 +3524,7 @@ Callback Signature:
 
 ### Request.dispatch.end
 
-*Defined in [Piwik/FrontController](https://github.com/matomo-org/matomo/blob/6.x-dev/core/FrontController.php) in line [720](https://github.com/matomo-org/matomo/blob/6.x-dev/core/FrontController.php#L720)*
+*Defined in [Piwik/FrontController](https://github.com/matomo-org/matomo/blob/6.x-dev/core/FrontController.php) in line [721](https://github.com/matomo-org/matomo/blob/6.x-dev/core/FrontController.php#L721)*
 
 Triggered after a controller action is successfully called. This event can be used to modify controller action output (if any) before the output is returned.
 
@@ -3636,7 +3636,7 @@ Usages:
 
 ### Request.initAuthenticationObject
 
-*Defined in [Piwik/FrontController](https://github.com/matomo-org/matomo/blob/6.x-dev/core/FrontController.php) in line [834](https://github.com/matomo-org/matomo/blob/6.x-dev/core/FrontController.php#L834)*
+*Defined in [Piwik/FrontController](https://github.com/matomo-org/matomo/blob/6.x-dev/core/FrontController.php) in line [835](https://github.com/matomo-org/matomo/blob/6.x-dev/core/FrontController.php#L835)*
 
 Triggered before the user is authenticated, when the global authentication object
 should be created. Plugins that provide their own authentication implementation should use this event

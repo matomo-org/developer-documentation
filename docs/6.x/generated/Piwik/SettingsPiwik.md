@@ -22,6 +22,8 @@ The class defines the following methods:
 
 Returns the URL to this Piwik instance, eg. **https://demo.piwik.org/** or **https://example.org/piwik/**.
 
+The stored URL, which CLI requests return, is only updated during a request authenticated as a superuser.
+
 #### Signature
 
 
