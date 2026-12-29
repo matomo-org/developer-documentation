@@ -114,11 +114,19 @@ Next, we will install all the libraries that Matomo needs using Composer.
 
 Now that you've got a copy of Matomo, you'll need to point your web server to it. If you use Apache or Nginx, the specific instructions for configuring your web server depend on the web server itself.
 
-If your PHP version is 8.1 or greater, you can also use [PHP's built-in web server](https://www.php.net/manual/en/features.commandline.webserver.php) which requires no installation. Simply run the following command:
+If you are using a currently supported version of PHP that is compatible with Matomo, you can also use [PHP's built-in web server](https://www.php.net/manual/en/features.commandline.webserver.php) which requires no installation. Simply run the following command:
 
     $ php -S 0.0.0.0:8000
 
 Matomo should now be available at [http://localhost:8000/](http://localhost:8000/). To stop the web server, just hit `Ctrl+C`. Remember that PHP's built in web server is only suitable for development. It should **never** be used in production.
+
+**Note:** PHP's built-in development server runs as a single-threaded process by default. When generating test tracking data using the Visitor Generator, you may experience timeouts because the server cannot process concurrent requests.
+
+To allow concurrent requests, stop the web server and restart it with multiple worker processes:
+
+    PHP_CLI_SERVER_WORKERS=8 php -S 0.0.0.0:8000
+
+Multiple worker processes are not supported by PHP's built-in web server on Windows. Alternatively, use a web server that supports concurrent requests, such as Apache or Nginx.
 
 ### Install MySQL and create a database
 
