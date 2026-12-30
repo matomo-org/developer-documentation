@@ -1652,7 +1652,7 @@ Callback Signature:
 
 ### CronArchive.end
 
-*Defined in [Piwik/CronArchive](https://github.com/matomo-org/matomo/blob/6.x-dev/core/CronArchive.php) in line [876](https://github.com/matomo-org/matomo/blob/6.x-dev/core/CronArchive.php#L876)*
+*Defined in [Piwik/CronArchive](https://github.com/matomo-org/matomo/blob/6.x-dev/core/CronArchive.php) in line [885](https://github.com/matomo-org/matomo/blob/6.x-dev/core/CronArchive.php#L885)*
 
 This event is triggered after archiving.
 
@@ -1664,7 +1664,7 @@ Callback Signature:
 
 ### CronArchive.filterWebsiteIds
 
-*Defined in [Piwik/CronArchive](https://github.com/matomo-org/matomo/blob/6.x-dev/core/CronArchive.php) in line [1062](https://github.com/matomo-org/matomo/blob/6.x-dev/core/CronArchive.php#L1062)*
+*Defined in [Piwik/CronArchive](https://github.com/matomo-org/matomo/blob/6.x-dev/core/CronArchive.php) in line [1111](https://github.com/matomo-org/matomo/blob/6.x-dev/core/CronArchive.php#L1111)*
 
 Triggered by the **core:archive** console command so plugins can modify the priority of
 websites that the archiving process will be launched for. Plugins can use this hook to add websites to archive, remove websites to archive, or change
@@ -1694,7 +1694,7 @@ Callback Signature:
 
 ### CronArchive.init.finish
 
-*Defined in [Piwik/CronArchive](https://github.com/matomo-org/matomo/blob/6.x-dev/core/CronArchive.php) in line [398](https://github.com/matomo-org/matomo/blob/6.x-dev/core/CronArchive.php#L398)*
+*Defined in [Piwik/CronArchive](https://github.com/matomo-org/matomo/blob/6.x-dev/core/CronArchive.php) in line [405](https://github.com/matomo-org/matomo/blob/6.x-dev/core/CronArchive.php#L405)*
 
 This event is triggered after a CronArchive instance is initialized.
 
@@ -1708,7 +1708,7 @@ Callback Signature:
 
 ### CronArchive.init.start
 
-*Defined in [Piwik/CronArchive](https://github.com/matomo-org/matomo/blob/6.x-dev/core/CronArchive.php) in line [354](https://github.com/matomo-org/matomo/blob/6.x-dev/core/CronArchive.php#L354)*
+*Defined in [Piwik/CronArchive](https://github.com/matomo-org/matomo/blob/6.x-dev/core/CronArchive.php) in line [361](https://github.com/matomo-org/matomo/blob/6.x-dev/core/CronArchive.php#L361)*
 
 This event is triggered during initializing archiving.
 
